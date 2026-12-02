@@ -1,0 +1,7 @@
+{"form":"vlut_block4_mem_partials","nc":128,"partials_kb":8,"clock_ghz":1.5091,"products_per_cycle":39.578}
+{"form":"vlut_block4_mem_partials","nc":1024,"partials_kb":64,"clock_ghz":1.5091,"products_per_cycle":34.994}
+{"form":"vlut_block4_mem_partials","nc":2048,"partials_kb":128,"clock_ghz":1.5091,"products_per_cycle":34.590}
+{"form":"vlut_block4_mem_partials","nc":8192,"partials_kb":512,"clock_ghz":1.5091,"products_per_cycle":34.434}
+{"form":"reglut_ldr_q_W8","footprint_kb":15.2,"clock_ghz":1.5091,"xfer128_per_cycle":0.8632,"lookup_instr_per_cycle":0.8632,"products_per_cycle_g5":34.527}
+{"form":"reglut_ldr_q_W8","footprint_kb":30.4,"clock_ghz":1.5092,"xfer128_per_cycle":0.9323,"lookup_instr_per_cycle":0.9323,"products_per_cycle_g5":37.293}
+{"form":"reglut_ld1x2_W16","footprint_kb":30.4,"clock_ghz":1.5091,"xfer128_per_cycle":0.9068,"lookup_instr_per_cycle":0.4534,"products_per_cycle_g5":36.272}

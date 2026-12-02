@@ -1,0 +1,61 @@
+{
+ "label": "measured, M1 Pro new unit, 2026-11-28, Litespark-Inference 1.0.3 torchless NEON (int4 embedding), BitNet 2B4T rev 2766813, forward_prefill wall time, 5 reps x 3 sessions (N order reversed in s2), median per session then median",
+ "4T_openmp": {
+  "8": {
+   "sessions": [
+    87.68,
+    88.04,
+    88.37
+   ],
+   "median": 88.04,
+   "spread": 1.008
+  },
+  "64": {
+   "sessions": [
+    86.14,
+    86.25,
+    86.36
+   ],
+   "median": 86.25,
+   "spread": 1.003
+  },
+  "512": {
+   "sessions": [
+    83.16,
+    83.05,
+    82.97
+   ],
+   "median": 83.05,
+   "spread": 1.002
+  }
+ },
+ "1T_no_openmp": {
+  "8": {
+   "sessions": [
+    39.47,
+    39.5,
+    39.47
+   ],
+   "median": 39.47,
+   "spread": 1.001
+  },
+  "64": {
+   "sessions": [
+    30.6,
+    30.66,
+    30.64
+   ],
+   "median": 30.64,
+   "spread": 1.002
+  },
+  "512": {
+   "sessions": [
+    29.82,
+    29.88,
+    29.75
+   ],
+   "median": 29.82,
+   "spread": 1.004
+  }
+ }
+}

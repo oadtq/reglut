@@ -1,0 +1,20 @@
+--- a/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.c
++++ b/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.c
+@@ -941,7 +941,7 @@
+ 
+     double max = eps;
+     for (int i = 0; i < n; i++) {
+-        max = MAX(max, (double)x[i]);
++        max = MAX(max, fabs((double)x[i])); // research fix: absmax (upstream used signed max, clipping large negatives)
+     }
+     const double s = max / 127;
+     const double is = 1e0 / MAX(s, eps);
+@@ -965,7 +965,7 @@
+ 
+     double max = eps;
+     for (int i = 0; i < n; i++) {
+-        max = MAX(max, (double)x[i]);
++        max = MAX(max, fabs((double)x[i])); // research fix: absmax (upstream used signed max, clipping large negatives)
+     }
+     const double s = max / 127;
+     const double is = 1e0 / MAX(s, eps);

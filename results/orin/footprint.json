@@ -1,0 +1,109 @@
+{
+ "label": "measured, Jetson Orin Nano, Falcon3-1B, GT16 build for reg/sdot, 6 threads, 3 reps; max RSS from GNU time -v; repack time from the kernel's own log",
+ "raw": {
+  "tq2": [
+   {
+    "wall_s": 1.1437926292419434,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 717926400,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 1.1394248008728027,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 717930496,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 1.1368091106414795,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 717316096,
+    "peak_footprint_bytes": null
+   }
+  ],
+  "vlut": [
+   {
+    "wall_s": 1.1793673038482666,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 709746688,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 1.230346918106079,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 710021120,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 1.1739659309387207,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 710721536,
+    "peak_footprint_bytes": null
+   }
+  ],
+  "reg": [
+   {
+    "wall_s": 4.1921706199646,
+    "repack_s": 3.2069637775421143,
+    "n_repack": 123,
+    "first_repack_at_s": 0.6901476383209229,
+    "max_rss_bytes": 939954176,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 4.186153888702393,
+    "repack_s": 3.2063612937927246,
+    "n_repack": 123,
+    "first_repack_at_s": 0.6890621185302734,
+    "max_rss_bytes": 939651072,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 4.194764614105225,
+    "repack_s": 3.213367223739624,
+    "n_repack": 123,
+    "first_repack_at_s": 0.6906383037567139,
+    "max_rss_bytes": 939409408,
+    "peak_footprint_bytes": null
+   }
+  ],
+  "sdot": [
+   {
+    "wall_s": 3.4558444023132324,
+    "repack_s": 2.4700422286987305,
+    "n_repack": 123,
+    "first_repack_at_s": 0.6848440170288086,
+    "max_rss_bytes": 988839936,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 3.4542324542999268,
+    "repack_s": 2.464535713195801,
+    "n_repack": 123,
+    "first_repack_at_s": 0.6877620220184326,
+    "max_rss_bytes": 989569024,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 3.4497671127319336,
+    "repack_s": 2.460170030593872,
+    "n_repack": 123,
+    "first_repack_at_s": 0.6877672672271729,
+    "max_rss_bytes": 989298688,
+    "peak_footprint_bytes": null
+   }
+  ]
+ }
+}

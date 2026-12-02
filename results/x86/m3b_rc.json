@@ -1,0 +1,129 @@
+{
+ "label": "measured, i7-1265U under WSL2, 2 threads unpinned; package power and relative clock are Windows-side counters; prefill of 512 tokens, tokens/s; best reg-lut over rl16c/rl8",
+ "cells": {
+  "q4_0": {
+   "median": 30.023,
+   "min": 29.997,
+   "max": 31.541,
+   "sessions": [
+    30.023,
+    31.541,
+    29.997
+   ],
+   "pkg_W": 13.3,
+   "rel_clock": 158
+  },
+  "tq2": {
+   "median": 36.828,
+   "min": 33.943,
+   "max": 37.153,
+   "sessions": [
+    37.153,
+    36.828,
+    33.943
+   ],
+   "pkg_W": 13.4,
+   "rel_clock": 157
+  },
+  "i2s": {
+   "median": 48.964,
+   "min": 48.724,
+   "max": 49.433,
+   "sessions": [
+    49.433,
+    48.724,
+    48.964
+   ],
+   "pkg_W": 14.2,
+   "rel_clock": 166
+  },
+  "rl8": {
+   "median": 54.281,
+   "min": 54.059,
+   "max": 56.431,
+   "sessions": [
+    56.431,
+    54.059,
+    54.281
+   ],
+   "pkg_W": 14.5,
+   "rel_clock": 173
+  },
+  "rl16c": {
+   "median": 65.361,
+   "min": 64.061,
+   "max": 67.505,
+   "sessions": [
+    64.061,
+    65.361,
+    67.505
+   ],
+   "pkg_W": 14.8,
+   "rel_clock": 178
+  },
+  "vlut4": {
+   "median": 60.897,
+   "min": 58.322,
+   "max": 61.26,
+   "sessions": [
+    58.322,
+    60.897,
+    61.26
+   ],
+   "pkg_W": 14.3,
+   "rel_clock": 183
+  }
+ },
+ "ratios": {
+  "best_reglut_over_tq2": {
+   "median": 1.775,
+   "min": 1.724,
+   "max": 1.989,
+   "sessions": [
+    1.724,
+    1.775,
+    1.989
+   ]
+  },
+  "best_reglut_over_vlut4": {
+   "median": 1.098,
+   "min": 1.073,
+   "max": 1.102,
+   "sessions": [
+    1.098,
+    1.073,
+    1.102
+   ]
+  },
+  "best_reglut_over_i2s": {
+   "median": 1.341,
+   "min": 1.296,
+   "max": 1.379,
+   "sessions": [
+    1.296,
+    1.341,
+    1.379
+   ]
+  },
+  "best_reglut_over_q4_0": {
+   "median": 2.134,
+   "min": 2.072,
+   "max": 2.25,
+   "sessions": [
+    2.134,
+    2.072,
+    2.25
+   ]
+  },
+  "best_reglut_over_best_published": {
+   "median": 1.098,
+   "min": 1.073,
+   "max": 1.102,
+   "sessions": [
+    1.098,
+    1.073,
+    1.102
+   ]
+  }
+ }
+}

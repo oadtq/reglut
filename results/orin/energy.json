@@ -1,0 +1,138 @@
+{
+ "label": "measured, Jetson Orin Nano 8GB, steady state = last 70% of 20 timed reps; power: tegrastats 200 ms (VDD_IN board input, VDD_CPU_GPU_CV shared CPU+GPU rail); time: llama-bench p512, Falcon3-1B",
+ "env": [
+  "ARMv8 Processor rev 1 (v8l)",
+  "# R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025",
+  "NV Power Mode: 15W",
+  "1510400",
+  "c++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+  "Linux 5.15.148-tegra aarch64",
+  " 22:12:39 up  2:50,  0 users,  load average: 0,00, 0,58, 1,45",
+  "threads 6"
+ ],
+ "idle_W": {
+  "idle_s1": {
+   "VDD_IN": 4.881,
+   "VDD_CPU_GPU_CV": 0.954,
+   "VDD_SOC": 1.4
+  },
+  "idle_s2": {
+   "VDD_IN": 4.95,
+   "VDD_CPU_GPU_CV": 0.958,
+   "VDD_SOC": 1.4
+  }
+ },
+ "cells": {
+  "tq2": [
+   {
+    "session": 1,
+    "tok_s": 65.15,
+    "n_samples": 525,
+    "VDD_IN_W": 8.237,
+    "VDD_CPU_GPU_CV_W": 3.928,
+    "VDD_SOC_W": 1.471,
+    "mJ_per_tok_VDD_IN": 126.43,
+    "mJ_per_tok_CPU_GPU_CV": 60.3,
+    "mJ_per_tok_VDD_IN_above_idle": 51.51
+   },
+   {
+    "session": 2,
+    "tok_s": 65.11,
+    "n_samples": 524,
+    "VDD_IN_W": 8.266,
+    "VDD_CPU_GPU_CV_W": 3.941,
+    "VDD_SOC_W": 1.471,
+    "mJ_per_tok_VDD_IN": 126.96,
+    "mJ_per_tok_CPU_GPU_CV": 60.53,
+    "mJ_per_tok_VDD_IN_above_idle": 50.92
+   }
+  ],
+  "vlut": [
+   {
+    "session": 1,
+    "tok_s": 143.83,
+    "n_samples": 228,
+    "VDD_IN_W": 9.131,
+    "VDD_CPU_GPU_CV_W": 4.469,
+    "VDD_SOC_W": 1.589,
+    "mJ_per_tok_VDD_IN": 63.49,
+    "mJ_per_tok_CPU_GPU_CV": 31.07,
+    "mJ_per_tok_VDD_IN_above_idle": 29.55
+   },
+   {
+    "session": 2,
+    "tok_s": 143.73,
+    "n_samples": 229,
+    "VDD_IN_W": 9.137,
+    "VDD_CPU_GPU_CV_W": 4.47,
+    "VDD_SOC_W": 1.588,
+    "mJ_per_tok_VDD_IN": 63.57,
+    "mJ_per_tok_CPU_GPU_CV": 31.1,
+    "mJ_per_tok_VDD_IN_above_idle": 29.13
+   }
+  ],
+  "reg": [
+   {
+    "session": 1,
+    "tok_s": 161.43,
+    "n_samples": 204,
+    "VDD_IN_W": 9.501,
+    "VDD_CPU_GPU_CV_W": 4.889,
+    "VDD_SOC_W": 1.563,
+    "mJ_per_tok_VDD_IN": 58.85,
+    "mJ_per_tok_CPU_GPU_CV": 30.29,
+    "mJ_per_tok_VDD_IN_above_idle": 28.62
+   },
+   {
+    "session": 2,
+    "tok_s": 161.84,
+    "n_samples": 204,
+    "VDD_IN_W": 9.494,
+    "VDD_CPU_GPU_CV_W": 4.88,
+    "VDD_SOC_W": 1.576,
+    "mJ_per_tok_VDD_IN": 58.66,
+    "mJ_per_tok_CPU_GPU_CV": 30.16,
+    "mJ_per_tok_VDD_IN_above_idle": 28.08
+   }
+  ],
+  "q4": [
+   {
+    "session": 1,
+    "tok_s": 128.7,
+    "n_samples": 262,
+    "VDD_IN_W": 8.145,
+    "VDD_CPU_GPU_CV_W": 3.723,
+    "VDD_SOC_W": 1.51,
+    "mJ_per_tok_VDD_IN": 63.29,
+    "mJ_per_tok_CPU_GPU_CV": 28.92,
+    "mJ_per_tok_VDD_IN_above_idle": 25.36
+   },
+   {
+    "session": 2,
+    "tok_s": 128.71,
+    "n_samples": 257,
+    "VDD_IN_W": 8.154,
+    "VDD_CPU_GPU_CV_W": 3.725,
+    "VDD_SOC_W": 1.51,
+    "mJ_per_tok_VDD_IN": 63.35,
+    "mJ_per_tok_CPU_GPU_CV": 28.94,
+    "mJ_per_tok_VDD_IN_above_idle": 24.89
+   }
+  ]
+ },
+ "ratio_reg_over__mJ_per_tok_VDD_IN": {
+  "tq2": 0.464,
+  "vlut": 0.925,
+  "q4": 0.928
+ },
+ "ratio_reg_over__mJ_per_tok_CPU_GPU_CV": {
+  "tq2": 0.5,
+  "vlut": 0.972,
+  "q4": 1.045
+ },
+ "ratio_reg_over__mJ_per_tok_VDD_IN_above_idle": {
+  "tq2": 0.554,
+  "vlut": 0.966,
+  "q4": 1.128
+ }
+}

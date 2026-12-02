@@ -1,0 +1,381 @@
+{
+ "label": "measured, i7-1265U under WSL2, 2 threads unpinned; package power and relative clock are Windows-side counters; Falcon3-7B target + 1B draft, 128 new tokens, 3 prompts",
+ "settings": {
+  "d3": {
+   "tq2": {
+    "tps": {
+     "median": 4.532,
+     "min": 4.513,
+     "max": 4.552,
+     "sessions": [
+      4.552,
+      4.513
+     ]
+    },
+    "accept_rate": 0.4733,
+    "spec_over_plain": {
+     "median": 0.619,
+     "min": 0.615,
+     "max": 0.624,
+     "sessions": [
+      0.624,
+      0.615
+     ]
+    },
+    "runs": [
+     {
+      "s": 1,
+      "p": 0,
+      "tps": 4.917,
+      "n_dec": 132.0,
+      "sec": 26.845,
+      "n_drafted": 153.0,
+      "n_accept": 81.0
+     },
+     {
+      "s": 1,
+      "p": 1,
+      "tps": 4.302,
+      "n_dec": 130.0,
+      "sec": 30.216,
+      "n_drafted": 174.0,
+      "n_accept": 72.0
+     },
+     {
+      "s": 1,
+      "p": 2,
+      "tps": 4.473,
+      "n_dec": 130.0,
+      "sec": 29.061,
+      "n_drafted": 159.0,
+      "n_accept": 77.0
+     },
+     {
+      "s": 2,
+      "p": 0,
+      "tps": 4.812,
+      "n_dec": 132.0,
+      "sec": 27.429,
+      "n_drafted": 153.0,
+      "n_accept": 81.0
+     },
+     {
+      "s": 2,
+      "p": 1,
+      "tps": 4.324,
+      "n_dec": 130.0,
+      "sec": 30.064,
+      "n_drafted": 174.0,
+      "n_accept": 72.0
+     },
+     {
+      "s": 2,
+      "p": 2,
+      "tps": 4.426,
+      "n_dec": 130.0,
+      "sec": 29.374,
+      "n_drafted": 159.0,
+      "n_accept": 77.0
+     }
+    ]
+   },
+   "rl8": {
+    "tps": {
+     "median": 4.408,
+     "min": 4.362,
+     "max": 4.453,
+     "sessions": [
+      4.453,
+      4.362
+     ]
+    },
+    "accept_rate": 0.4926,
+    "spec_over_plain": {
+     "median": 0.591,
+     "min": 0.582,
+     "max": 0.6,
+     "sessions": [
+      0.6,
+      0.582
+     ]
+    },
+    "runs": [
+     {
+      "s": 1,
+      "p": 0,
+      "tps": 4.7,
+      "n_dec": 129.0,
+      "sec": 27.445,
+      "n_drafted": 150.0,
+      "n_accept": 79.0
+     },
+     {
+      "s": 1,
+      "p": 1,
+      "tps": 4.192,
+      "n_dec": 131.0,
+      "sec": 31.25,
+      "n_drafted": 168.0,
+      "n_accept": 75.0
+     },
+     {
+      "s": 1,
+      "p": 2,
+      "tps": 4.501,
+      "n_dec": 129.0,
+      "sec": 28.658,
+      "n_drafted": 153.0,
+      "n_accept": 78.0
+     },
+     {
+      "s": 2,
+      "p": 0,
+      "tps": 4.468,
+      "n_dec": 129.0,
+      "sec": 28.87,
+      "n_drafted": 150.0,
+      "n_accept": 79.0
+     },
+     {
+      "s": 2,
+      "p": 1,
+      "tps": 4.079,
+      "n_dec": 131.0,
+      "sec": 32.115,
+      "n_drafted": 168.0,
+      "n_accept": 75.0
+     },
+     {
+      "s": 2,
+      "p": 2,
+      "tps": 4.575,
+      "n_dec": 129.0,
+      "sec": 28.198,
+      "n_drafted": 153.0,
+      "n_accept": 78.0
+     }
+    ]
+   },
+   "rl8_over_tq2": {
+    "median": 0.972,
+    "min": 0.967,
+    "max": 0.978,
+    "sessions": [
+     0.978,
+     0.967
+    ]
+   },
+   "same_text_tq2_rl8": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  },
+  "p75": {
+   "tq2": {
+    "tps": {
+     "median": 6.099,
+     "min": 6.063,
+     "max": 6.135,
+     "sessions": [
+      6.135,
+      6.063
+     ]
+    },
+    "accept_rate": 0.9321,
+    "spec_over_plain": {
+     "median": 0.833,
+     "min": 0.826,
+     "max": 0.841,
+     "sessions": [
+      0.841,
+      0.826
+     ]
+    },
+    "runs": [
+     {
+      "s": 1,
+      "p": 0,
+      "tps": 5.99,
+      "n_dec": 129.0,
+      "sec": 21.534,
+      "n_drafted": 51.0,
+      "n_accept": 47.0
+     },
+     {
+      "s": 1,
+      "p": 1,
+      "tps": 6.415,
+      "n_dec": 129.0,
+      "sec": 20.11,
+      "n_drafted": 57.0,
+      "n_accept": 57.0
+     },
+     {
+      "s": 1,
+      "p": 2,
+      "tps": 6.019,
+      "n_dec": 129.0,
+      "sec": 21.432,
+      "n_drafted": 54.0,
+      "n_accept": 47.0
+     },
+     {
+      "s": 2,
+      "p": 0,
+      "tps": 6.235,
+      "n_dec": 129.0,
+      "sec": 20.691,
+      "n_drafted": 51.0,
+      "n_accept": 47.0
+     },
+     {
+      "s": 2,
+      "p": 1,
+      "tps": 5.988,
+      "n_dec": 129.0,
+      "sec": 21.544,
+      "n_drafted": 57.0,
+      "n_accept": 57.0
+     },
+     {
+      "s": 2,
+      "p": 2,
+      "tps": 5.972,
+      "n_dec": 129.0,
+      "sec": 21.6,
+      "n_drafted": 54.0,
+      "n_accept": 47.0
+     }
+    ]
+   },
+   "rl8": {
+    "tps": {
+     "median": 5.309,
+     "min": 5.228,
+     "max": 5.389,
+     "sessions": [
+      5.228,
+      5.389
+     ]
+    },
+    "accept_rate": 0.9392,
+    "spec_over_plain": {
+     "median": 0.712,
+     "min": 0.705,
+     "max": 0.719,
+     "sessions": [
+      0.705,
+      0.719
+     ]
+    },
+    "runs": [
+     {
+      "s": 1,
+      "p": 0,
+      "tps": 4.74,
+      "n_dec": 129.0,
+      "sec": 27.216,
+      "n_drafted": 51.0,
+      "n_accept": 42.0
+     },
+     {
+      "s": 1,
+      "p": 1,
+      "tps": 5.782,
+      "n_dec": 129.0,
+      "sec": 22.312,
+      "n_drafted": 49.0,
+      "n_accept": 49.0
+     },
+     {
+      "s": 1,
+      "p": 2,
+      "tps": 5.267,
+      "n_dec": 129.0,
+      "sec": 24.49,
+      "n_drafted": 48.0,
+      "n_accept": 48.0
+     },
+     {
+      "s": 2,
+      "p": 0,
+      "tps": 5.044,
+      "n_dec": 129.0,
+      "sec": 25.573,
+      "n_drafted": 51.0,
+      "n_accept": 42.0
+     },
+     {
+      "s": 2,
+      "p": 1,
+      "tps": 5.704,
+      "n_dec": 129.0,
+      "sec": 22.617,
+      "n_drafted": 49.0,
+      "n_accept": 49.0
+     },
+     {
+      "s": 2,
+      "p": 2,
+      "tps": 5.461,
+      "n_dec": 129.0,
+      "sec": 23.624,
+      "n_drafted": 48.0,
+      "n_accept": 48.0
+     }
+    ]
+   },
+   "rl8_over_tq2": {
+    "median": 0.87,
+    "min": 0.852,
+    "max": 0.889,
+    "sessions": [
+     0.852,
+     0.889
+    ]
+   },
+   "same_text_tq2_rl8": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+   ]
+  }
+ },
+ "plain_decode": {
+  "tq2": {
+   "median": 7.318,
+   "min": 7.299,
+   "max": 7.337,
+   "sessions": [
+    7.299,
+    7.337
+   ]
+  },
+  "rl8": {
+   "median": 7.455,
+   "min": 7.417,
+   "max": 7.493,
+   "sessions": [
+    7.417,
+    7.493
+   ]
+  }
+ },
+ "host": {
+  "pkg_W": [
+   12.21,
+   13.86
+  ],
+  "rel_clock": [
+   142,
+   173
+  ]
+ }
+}

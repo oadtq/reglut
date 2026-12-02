@@ -1,0 +1,98 @@
+{
+ "label": "measured, Jetson Orin Nano 8GB, llama-bench -n 0 -r 3, CPU only; best = max tokens/s over sessions; model falcon3-3b",
+ "env": [
+  "ARMv8 Processor rev 1 (v8l)",
+  "# R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025",
+  "NV Power Mode: 15W",
+  "1510400",
+  "c++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+  "Linux 5.15.148-tegra aarch64",
+  " 04:27:34 up 2 days,  9:05,  0 users,  load average: 5,85, 5,37, 5,05"
+ ],
+ "tok_s": {
+  "6": {
+   "q4": {
+    "512": {
+     "best": 62.33,
+     "median": 62.22,
+     "n_sessions": 2
+    }
+   },
+   "reg16": {
+    "512": {
+     "best": 87.85,
+     "median": 87.2,
+     "n_sessions": 2
+    }
+   },
+   "regbal": {
+    "512": {
+     "best": 91.6,
+     "median": 91.18,
+     "n_sessions": 2
+    }
+   },
+   "tq2": {
+    "512": {
+     "best": 30.86,
+     "median": 30.84,
+     "n_sessions": 2
+    }
+   },
+   "vlut": {
+    "512": {
+     "best": 73.73,
+     "median": 73.67,
+     "n_sessions": 2
+    }
+   }
+  }
+ },
+ "ratios_best": {
+  "6": {
+   "reg16/q4": {
+    "512": 1.409
+   },
+   "reg16/regbal": {
+    "512": 0.959
+   },
+   "reg16/tq2": {
+    "512": 2.846
+   },
+   "reg16/vlut": {
+    "512": 1.192
+   },
+   "regbal/q4": {
+    "512": 1.469
+   },
+   "regbal/reg16": {
+    "512": 1.043
+   },
+   "regbal/tq2": {
+    "512": 2.968
+   },
+   "regbal/vlut": {
+    "512": 1.242
+   }
+  }
+ },
+ "gops_best": {
+  "6": {
+   "q4": {
+    "512": NaN
+   },
+   "reg16": {
+    "512": NaN
+   },
+   "regbal": {
+    "512": NaN
+   },
+   "tq2": {
+    "512": NaN
+   },
+   "vlut": {
+    "512": NaN
+   }
+  }
+ }
+}

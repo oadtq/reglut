@@ -1,0 +1,110 @@
+{
+ "label": "measured, i7-1265U under WSL2, 2 threads unpinned; BitNet b1.58 2B4T rev 276681394656; p512 llama-bench -fa off -r 3, value per session = median of samples_ts, 3 interleaved sessions; perplexity WikiText-2 c256 8 chunks 2T; i2s = bitnet.cpp build-relu2 with --override-kv tokenizer.ggml.pre=str:llama-bpe; q4_0 = patched vlut fork; scripts/x86/bitnet2b4t.sh OUT=bitnet2b4t_rc; best reg-lut over rl16c/rl8",
+ "cells": {
+  "vlut4": {
+   "p512_sessions": [
+    62.551,
+    65.654,
+    63.889
+   ],
+   "p512_median": 63.889,
+   "p512_min": 62.551,
+   "ppl_c256_8chunks": 18.7639
+  },
+  "q4_0": {
+   "p512_sessions": [
+    27.479,
+    25.358,
+    27.866
+   ],
+   "p512_median": 27.479,
+   "p512_min": 25.358,
+   "ppl_c256_8chunks": 19.1953
+  },
+  "i2s": {
+   "p512_sessions": [
+    51.092,
+    50.274,
+    48.705
+   ],
+   "p512_median": 50.274,
+   "p512_min": 48.705,
+   "ppl_c256_8chunks": 18.2502
+  },
+  "rl16c": {
+   "p512_sessions": [
+    64.071,
+    61.376,
+    64.326
+   ],
+   "p512_median": 64.071,
+   "p512_min": 61.376,
+   "ppl_c256_8chunks": 18.7175
+  },
+  "rl8": {
+   "p512_sessions": [
+    59.271,
+    59.574,
+    59.129
+   ],
+   "p512_median": 59.271,
+   "p512_min": 59.129,
+   "ppl_c256_8chunks": 18.7175
+  },
+  "tq2": {
+   "p512_sessions": [
+    37.767,
+    36.354,
+    37.793
+   ],
+   "p512_median": 37.767,
+   "p512_min": 36.354,
+   "ppl_c256_8chunks": 18.7656
+  }
+ },
+ "best_reglut_over": {
+  "vlut4": {
+   "median": 1.007,
+   "min": 0.935,
+   "max": 1.024,
+   "sessions": [
+    1.024,
+    0.935,
+    1.007
+   ]
+  },
+  "q4_0": {
+   "median": 2.332,
+   "min": 2.308,
+   "max": 2.42,
+   "sessions": [
+    2.332,
+    2.42,
+    2.308
+   ]
+  },
+  "i2s": {
+   "median": 1.254,
+   "min": 1.221,
+   "max": 1.321,
+   "sessions": [
+    1.254,
+    1.221,
+    1.321
+   ]
+  },
+  "tq2": {
+   "median": 1.697,
+   "min": 1.688,
+   "max": 1.702,
+   "sessions": [
+    1.697,
+    1.688,
+    1.702
+   ]
+  }
+ },
+ "notes": [
+  "token_embd q4_K in TQ2_0 (also used by reg-lut); q6_K output in TQ2_0, I2_V_4, Q4_0 (RESULTS 2.10)"
+ ]
+}

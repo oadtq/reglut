@@ -1,0 +1,267 @@
+{
+ "label": "measured, Apple M1 Pro (new unit), macOS, CPU only, Falcon3-1B, prefill N = 512, 4 threads; bench/nodetime.cpp (stock eval callback, each node its own graph); per session median of reps, then median / min over sessions",
+ "n": 512,
+ "cells": {
+  "tq2": {
+   "sessions": 3,
+   "Q, O 2048x2048": {
+    "ms_median": 348.0,
+    "ms_min": 346.51,
+    "ms_sessions": [
+     362.54,
+     348.0,
+     346.51
+    ],
+    "gops_median": 444.3
+   },
+   "K, V 1024x2048": {
+    "ms_median": 181.95,
+    "ms_min": 181.29,
+    "ms_sessions": [
+     182.69,
+     181.29,
+     181.95
+    ],
+    "gops_median": 424.9
+   },
+   "up, gate 8192x2048": {
+    "ms_median": 1273.39,
+    "ms_min": 1264.12,
+    "ms_sessions": [
+     1264.12,
+     1273.39,
+     1279.55
+    ],
+    "gops_median": 485.7
+   },
+   "down 2048x8192": {
+    "ms_median": 631.82,
+    "ms_min": 631.59,
+    "ms_sessions": [
+     634.17,
+     631.59,
+     631.82
+    ],
+    "gops_median": 489.4
+   },
+   "total_ms_median": 2821.7,
+   "plain_ms_median": 2733.8,
+   "instrumented_over_plain": 1.032,
+   "matmul_share": 0.873
+  },
+  "i2s": {
+   "sessions": 3,
+   "Q, O 2048x2048": {
+    "ms_median": 698.72,
+    "ms_min": 692.11,
+    "ms_sessions": [
+     701.61,
+     698.72,
+     692.11
+    ],
+    "gops_median": 221.3
+   },
+   "K, V 1024x2048": {
+    "ms_median": 364.64,
+    "ms_min": 353.28,
+    "ms_sessions": [
+     366.08,
+     364.64,
+     353.28
+    ],
+    "gops_median": 212.0
+   },
+   "up, gate 8192x2048": {
+    "ms_median": 2613.6,
+    "ms_min": 2570.31,
+    "ms_sessions": [
+     2615.78,
+     2613.6,
+     2570.31
+    ],
+    "gops_median": 236.6
+   },
+   "down 2048x8192": {
+    "ms_median": 1901.74,
+    "ms_min": 1867.01,
+    "ms_sessions": [
+     1925.75,
+     1901.74,
+     1867.01
+    ],
+    "gops_median": 162.6
+   },
+   "total_ms_median": 5859.7,
+   "plain_ms_median": 5705.7,
+   "instrumented_over_plain": 1.027,
+   "matmul_share": 0.971
+  },
+  "q4_0": {
+   "sessions": 3,
+   "Q, O 2048x2048": {
+    "ms_median": 160.13,
+    "ms_min": 157.82,
+    "ms_sessions": [
+     157.82,
+     208.47,
+     160.13
+    ],
+    "gops_median": 965.6
+   },
+   "K, V 1024x2048": {
+    "ms_median": 82.48,
+    "ms_min": 81.87,
+    "ms_sessions": [
+     82.48,
+     95.33,
+     81.87
+    ],
+    "gops_median": 937.3
+   },
+   "up, gate 8192x2048": {
+    "ms_median": 584.63,
+    "ms_min": 578.53,
+    "ms_sessions": [
+     584.63,
+     749.93,
+     578.53
+    ],
+    "gops_median": 1057.9
+   },
+   "down 2048x8192": {
+    "ms_median": 303.3,
+    "ms_min": 293.02,
+    "ms_sessions": [
+     293.02,
+     375.68,
+     303.3
+    ],
+    "gops_median": 1019.6
+   },
+   "total_ms_median": 1435.0,
+   "plain_ms_median": 1385.8,
+   "instrumented_over_plain": 1.035,
+   "matmul_share": 0.785
+  },
+  "vlut4": {
+   "sessions": 3,
+   "Q, O 2048x2048": {
+    "ms_median": 204.92,
+    "ms_min": 202.06,
+    "ms_sessions": [
+     202.06,
+     217.09,
+     204.92
+    ],
+    "gops_median": 754.5
+   },
+   "K, V 1024x2048": {
+    "ms_median": 128.46,
+    "ms_min": 128.22,
+    "ms_sessions": [
+     128.22,
+     136.17,
+     128.46
+    ],
+    "gops_median": 601.8
+   },
+   "up, gate 8192x2048": {
+    "ms_median": 690.0,
+    "ms_min": 683.25,
+    "ms_sessions": [
+     683.25,
+     803.38,
+     690.0
+    ],
+    "gops_median": 896.3
+   },
+   "down 2048x8192": {
+    "ms_median": 366.43,
+    "ms_min": 357.66,
+    "ms_sessions": [
+     357.66,
+     393.88,
+     366.43
+    ],
+    "gops_median": 843.9
+   },
+   "total_ms_median": 1748.3,
+   "plain_ms_median": 1729.0,
+   "instrumented_over_plain": 1.011,
+   "matmul_share": 0.797
+  },
+  "rl": {
+   "sessions": 3,
+   "Q, O 2048x2048": {
+    "ms_median": 132.29,
+    "ms_min": 131.3,
+    "ms_sessions": [
+     131.3,
+     133.93,
+     132.29
+    ],
+    "gops_median": 1168.8
+   },
+   "K, V 1024x2048": {
+    "ms_median": 79.96,
+    "ms_min": 79.3,
+    "ms_sessions": [
+     79.3,
+     81.09,
+     79.96
+    ],
+    "gops_median": 966.9
+   },
+   "up, gate 8192x2048": {
+    "ms_median": 420.45,
+    "ms_min": 418.34,
+    "ms_sessions": [
+     418.34,
+     428.56,
+     420.45
+    ],
+    "gops_median": 1471.0
+   },
+   "down 2048x8192": {
+    "ms_median": 246.43,
+    "ms_min": 243.67,
+    "ms_sessions": [
+     243.67,
+     251.11,
+     246.43
+    ],
+    "gops_median": 1254.9
+   },
+   "total_ms_median": 1235.5,
+   "plain_ms_median": 1182.7,
+   "instrumented_over_plain": 1.045,
+   "matmul_share": 0.713
+  }
+ },
+ "time_over_reglut": {
+  "tq2": {
+   "Q, O 2048x2048": 2.631,
+   "K, V 1024x2048": 2.276,
+   "up, gate 8192x2048": 3.029,
+   "down 2048x8192": 2.564
+  },
+  "i2s": {
+   "Q, O 2048x2048": 5.282,
+   "K, V 1024x2048": 4.56,
+   "up, gate 8192x2048": 6.216,
+   "down 2048x8192": 7.717
+  },
+  "q4_0": {
+   "Q, O 2048x2048": 1.21,
+   "K, V 1024x2048": 1.032,
+   "up, gate 8192x2048": 1.39,
+   "down 2048x8192": 1.231
+  },
+  "vlut4": {
+   "Q, O 2048x2048": 1.549,
+   "K, V 1024x2048": 1.607,
+   "up, gate 8192x2048": 1.641,
+   "down 2048x8192": 1.487
+  }
+ }
+}

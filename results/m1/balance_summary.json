@@ -1,0 +1,455 @@
+{
+ "label": "measured, Apple M1 Pro (new unit), macOS, CPU only",
+ "units": "tokens/s; median over reps, then over sessions",
+ "machine": [
+  "Apple M1 Pro",
+  "6",
+  "2",
+  "26.1",
+  "Apple clang version 17.0.0 (clang-1700.4.4.1)",
+  "7a813d9c",
+  "56eea9e4b",
+  "339a9cc",
+  "model dir $REGLUT_MODELS/falcon3-1b",
+  "Now drawing from 'AC Power'",
+  " lowpowermode         0",
+  ""
+ ],
+ "unparsed_files": [],
+ "cells": {
+  "t4|N64|q4_0": {
+   "median": 425.614,
+   "min": 424.287,
+   "max": 428.694,
+   "spread": 1.0103868372116045,
+   "sessions": [
+    424.29,
+    428.69,
+    425.61
+   ],
+   "load1_mean": 4.45,
+   "top_other_process_over_20pct": {
+    "WindowServer": 2
+   }
+  },
+  "t4|N64|rl": {
+   "median": 531.331,
+   "min": 520.241,
+   "max": 535.995,
+   "spread": 1.0302821192485792,
+   "sessions": [
+    520.24,
+    536.0,
+    531.33
+   ],
+   "load1_mean": 6.3,
+   "top_other_process_over_20pct": {
+    "WindowServer": 2,
+    "mds_stores": 1
+   }
+  },
+  "t4|N64|rlold": {
+   "median": 529.613,
+   "min": 527.467,
+   "max": 533.753,
+   "spread": 1.0119173332170543,
+   "sessions": [
+    529.61,
+    527.47,
+    533.75
+   ],
+   "load1_mean": 5.53,
+   "top_other_process_over_20pct": {
+    "XprotectService": 1,
+    "WindowServer": 1
+   }
+  },
+  "t4|N64|sh0": {
+   "median": 378.318,
+   "min": 374.779,
+   "max": 381.981,
+   "spread": 1.0192166583506546,
+   "sessions": [
+    378.32,
+    381.98,
+    374.78
+   ],
+   "load1_mean": 4.6,
+   "top_other_process_over_20pct": {
+    "WindowServer": 1
+   }
+  },
+  "t4|N512|q4_0": {
+   "median": 418.541,
+   "min": 417.395,
+   "max": 428.929,
+   "spread": 1.0276332969968496,
+   "sessions": [
+    428.93,
+    418.54,
+    417.39
+   ],
+   "load1_mean": 3.55,
+   "top_other_process_over_20pct": {
+    "ghostty": 1
+   }
+  },
+  "t4|N512|rl": {
+   "median": 515.009,
+   "min": 507.988,
+   "max": 516.159,
+   "spread": 1.0160850256305267,
+   "sessions": [
+    516.16,
+    507.99,
+    515.01
+   ],
+   "load1_mean": 4.06,
+   "top_other_process_over_20pct": {
+    "WindowServer": 2
+   }
+  },
+  "t4|N512|rlold": {
+   "median": 514.644,
+   "min": 512.73,
+   "max": 514.861,
+   "spread": 1.0041561835663995,
+   "sessions": [
+    514.64,
+    514.86,
+    512.73
+   ],
+   "load1_mean": 3.67,
+   "top_other_process_over_20pct": {
+    "WindowServer": 1
+   }
+  },
+  "t4|N512|sh0": {
+   "median": 355.059,
+   "min": 350.271,
+   "max": 357.131,
+   "spread": 1.0195848357414685,
+   "sessions": [
+    357.13,
+    350.27,
+    355.06
+   ],
+   "load1_mean": 3.55,
+   "top_other_process_over_20pct": {
+    "WeatherWidget": 1,
+    "airportd": 1
+   }
+  },
+  "t6|N64|q4_0": {
+   "median": 591.824,
+   "min": 574.28,
+   "max": 592.031,
+   "spread": 1.0309100090548164,
+   "sessions": [
+    574.28,
+    592.03,
+    591.82
+   ],
+   "load1_mean": 2.89,
+   "top_other_process_over_20pct": {}
+  },
+  "t6|N64|rl": {
+   "median": 671.511,
+   "min": 623.277,
+   "max": 688.501,
+   "spread": 1.1046468905478621,
+   "sessions": [
+    671.51,
+    688.5,
+    623.28
+   ],
+   "load1_mean": 3.23,
+   "top_other_process_over_20pct": {
+    "ghostty": 2,
+    "launchd": 1
+   }
+  },
+  "t6|N64|rlold": {
+   "median": 505.022,
+   "min": 419.654,
+   "max": 510.769,
+   "spread": 1.2171193411715366,
+   "sessions": [
+    419.65,
+    510.77,
+    505.02
+   ],
+   "load1_mean": 3.16,
+   "top_other_process_over_20pct": {
+    "biomesyncd": 1
+   }
+  },
+  "t6|N64|sh0": {
+   "median": 423.185,
+   "min": 416.282,
+   "max": 438.23,
+   "spread": 1.0527238746811056,
+   "sessions": [
+    416.28,
+    423.19,
+    438.23
+   ],
+   "load1_mean": 2.9,
+   "top_other_process_over_20pct": {
+    "ghostty": 1,
+    "loginwindow": 1
+   }
+  },
+  "t6|N512|q4_0": {
+   "median": 583.991,
+   "min": 583.44,
+   "max": 587.624,
+   "spread": 1.0071712601124365,
+   "sessions": [
+    583.44,
+    587.62,
+    583.99
+   ],
+   "load1_mean": 3.0,
+   "top_other_process_over_20pct": {
+    "airportd": 1
+   }
+  },
+  "t6|N512|rl": {
+   "median": 664.805,
+   "min": 632.548,
+   "max": 722.02,
+   "spread": 1.141446973194129,
+   "sessions": [
+    632.55,
+    664.8,
+    722.02
+   ],
+   "load1_mean": 3.26,
+   "top_other_process_over_20pct": {
+    "spotlightknowledged": 1,
+    "mds": 1
+   }
+  },
+  "t6|N512|rlold": {
+   "median": 700.619,
+   "min": 700.608,
+   "max": 701.193,
+   "spread": 1.0008349890380928,
+   "sessions": [
+    700.62,
+    701.19,
+    700.61
+   ],
+   "load1_mean": 3.54,
+   "top_other_process_over_20pct": {
+    "duetexpertd": 1
+   }
+  },
+  "t6|N512|sh0": {
+   "median": 380.696,
+   "min": 376.016,
+   "max": 382.234,
+   "spread": 1.0165365303604101,
+   "sessions": [
+    376.02,
+    380.7,
+    382.23
+   ],
+   "load1_mean": 3.25,
+   "top_other_process_over_20pct": {
+    "airportd": 1
+   }
+  }
+ },
+ "ratios": {
+  "t4|N64": {
+   "rl_over_q4_0": {
+    "median": 1.2483870361407285,
+    "min": 1.2261535234405014,
+    "max": 1.2502974149393273,
+    "sessions": [
+     1.226,
+     1.25,
+     1.248
+    ]
+   },
+   "rl_over_rlold": {
+    "median": 0.9954623205864884,
+    "min": 0.9823040597568412,
+    "max": 1.0161678360921158,
+    "sessions": [
+     0.982,
+     1.016,
+     0.995
+    ]
+   },
+   "rl_over_sh0": {
+    "median": 1.4031980648252138,
+    "min": 1.3751420762427375,
+    "max": 1.4177181752446109,
+    "sessions": [
+     1.375,
+     1.403,
+     1.418
+    ]
+   },
+   "rl_over_best_published": {
+    "median": 0.9954623205864884,
+    "min": 0.9823040597568412,
+    "max": 1.0161678360921158,
+    "sessions": [
+     0.982,
+     1.016,
+     0.995
+    ]
+   },
+   "best_published_by_session": [
+    "rlold",
+    "rlold",
+    "rlold"
+   ]
+  },
+  "t4|N512": {
+   "rl_over_q4_0": {
+    "median": 1.2137114404562517,
+    "min": 1.2033669908073366,
+    "max": 1.2338648043220453,
+    "sessions": [
+     1.203,
+     1.214,
+     1.234
+    ]
+   },
+   "rl_over_rlold": {
+    "median": 1.0029437824981928,
+    "min": 0.9866507659348834,
+    "max": 1.0044448345132917,
+    "sessions": [
+     1.003,
+     0.987,
+     1.004
+    ]
+   },
+   "rl_over_sh0": {
+    "median": 1.4502713613173799,
+    "min": 1.4452931837337,
+    "max": 1.4504885103602498,
+    "sessions": [
+     1.445,
+     1.45,
+     1.45
+    ]
+   },
+   "rl_over_best_published": {
+    "median": 1.0029437824981928,
+    "min": 0.9866507659348834,
+    "max": 1.0044448345132917,
+    "sessions": [
+     1.003,
+     0.987,
+     1.004
+    ]
+   },
+   "best_published_by_session": [
+    "rlold",
+    "rlold",
+    "rlold"
+   ]
+  },
+  "t6|N64": {
+   "rl_over_q4_0": {
+    "median": 1.1629475483547316,
+    "min": 1.0531458676903946,
+    "max": 1.1693093961133942,
+    "sessions": [
+     1.169,
+     1.163,
+     1.053
+    ]
+   },
+   "rl_over_rlold": {
+    "median": 1.3479694343235396,
+    "min": 1.2341581158840607,
+    "max": 1.6001539363380308,
+    "sessions": [
+     1.6,
+     1.348,
+     1.234
+    ]
+   },
+   "rl_over_sh0": {
+    "median": 1.613115628348091,
+    "min": 1.4222600004563815,
+    "max": 1.6269503881281235,
+    "sessions": [
+     1.613,
+     1.627,
+     1.422
+    ]
+   },
+   "rl_over_best_published": {
+    "median": 1.1629475483547316,
+    "min": 1.0531458676903946,
+    "max": 1.1693093961133942,
+    "sessions": [
+     1.169,
+     1.163,
+     1.053
+    ]
+   },
+   "best_published_by_session": [
+    "q4_0",
+    "q4_0",
+    "q4_0"
+   ]
+  },
+  "t6|N512": {
+   "rl_over_q4_0": {
+    "median": 1.1313441928852461,
+    "min": 1.0841697518168105,
+    "max": 1.2363546698493642,
+    "sessions": [
+     1.084,
+     1.131,
+     1.236
+    ]
+   },
+   "rl_over_rlold": {
+    "median": 0.948105585765973,
+    "min": 0.9028416300442894,
+    "max": 1.0305620261258792,
+    "sessions": [
+     0.903,
+     0.948,
+     1.031
+    ]
+   },
+   "rl_over_sh0": {
+    "median": 1.746288377077773,
+    "min": 1.6822369260882515,
+    "max": 1.8889476080097531,
+    "sessions": [
+     1.682,
+     1.746,
+     1.889
+    ]
+   },
+   "rl_over_best_published": {
+    "median": 0.948105585765973,
+    "min": 0.9028416300442894,
+    "max": 1.0305620261258792,
+    "sessions": [
+     0.903,
+     0.948,
+     1.031
+    ]
+   },
+   "best_published_by_session": [
+    "rlold",
+    "rlold",
+    "rlold"
+   ]
+  }
+ }
+}

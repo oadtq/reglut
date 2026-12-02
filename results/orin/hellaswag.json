@@ -1,0 +1,15 @@
+{
+ "label": "measured, Jetson Orin Nano, Falcon3-1B, HellaSwag validation first 400 tasks, acc_norm %, 6 threads; se = binomial standard error",
+ "acc": {
+  "q4": 41.75,
+  "reg16": 43.25,
+  "tq2": 43.0,
+  "vlut": 42.75
+ },
+ "se": {
+  "q4": 2.47,
+  "reg16": 2.48,
+  "tq2": 2.48,
+  "vlut": 2.47
+ }
+}

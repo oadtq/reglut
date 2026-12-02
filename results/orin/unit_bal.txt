@@ -1,0 +1,23 @@
+# Orin Nano, GT16, balanced split, tests/run_tests.sh 400 cases (current repo test), 2026-11-27
+seed 1
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=0 G5_LUT=1]
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=1 G5_LUT=1]
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=2 G5_LUT=1]
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=3 G5_LUT=1]
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=4 G5_LUT=1]
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=5 G5_LUT=1]
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=6 G5_LUT=1]
+PASS: 452 cases (88 expected-fallback), 0 failures  [G5_SHARE=7 G5_LUT=1]
+PASS: 452 cases (79 expected-fallback), 0 failures  [G5_SHARE=unset G5_LUT=2]
+ALL PASS
+seed 2
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=0 G5_LUT=1]
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=1 G5_LUT=1]
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=2 G5_LUT=1]
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=3 G5_LUT=1]
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=4 G5_LUT=1]
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=5 G5_LUT=1]
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=6 G5_LUT=1]
+PASS: 452 cases (75 expected-fallback), 0 failures  [G5_SHARE=7 G5_LUT=1]
+PASS: 452 cases (66 expected-fallback), 0 failures  [G5_SHARE=unset G5_LUT=2]
+ALL PASS

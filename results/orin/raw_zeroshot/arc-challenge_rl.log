@@ -1,0 +1,426 @@
+Read 95309 bytes from binary file $REGLUT_MODELS/eval/arc-challenge-validation.bin
+warning: no usable GPU found, --gpu-layers option will be ignored
+warning: one possible reason is that llama.cpp was compiled without GPU support
+warning: consult docs/build.md for compilation instructions
+build: 8 (7a813d9c) with cc (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0 for aarch64-linux-gnu
+llama_model_loader: loaded meta data with 27 key-value pairs and 165 tensors from $REGLUT_MODELS/falcon3-1b/TQ2_0.gguf (version GGUF V3 (latest))
+llama_model_loader: Dumping metadata keys/values. Note: KV overrides do not apply in this output.
+llama_model_loader: - kv   0:                       general.architecture str              = llama
+llama_model_loader: - kv   1:                               general.type str              = model
+llama_model_loader: - kv   2:                               general.name str              = Hf_Bf16
+llama_model_loader: - kv   3:                         general.size_label str              = 1.7B
+llama_model_loader: - kv   4:                          llama.block_count u32              = 18
+llama_model_loader: - kv   5:                       llama.context_length u32              = 8192
+llama_model_loader: - kv   6:                     llama.embedding_length u32              = 2048
+llama_model_loader: - kv   7:                  llama.feed_forward_length u32              = 8192
+llama_model_loader: - kv   8:                 llama.attention.head_count u32              = 8
+llama_model_loader: - kv   9:              llama.attention.head_count_kv u32              = 4
+llama_model_loader: - kv  10:                       llama.rope.freq_base f32              = 1000042.000000
+llama_model_loader: - kv  11:     llama.attention.layer_norm_rms_epsilon f32              = 0.000001
+llama_model_loader: - kv  12:                 llama.attention.key_length u32              = 256
+llama_model_loader: - kv  13:               llama.attention.value_length u32              = 256
+llama_model_loader: - kv  14:                           llama.vocab_size u32              = 131072
+llama_model_loader: - kv  15:                 llama.rope.dimension_count u32              = 256
+llama_model_loader: - kv  16:                       tokenizer.ggml.model str              = gpt2
+llama_model_loader: - kv  17:                         tokenizer.ggml.pre str              = falcon3
+llama_model_loader: - kv  18:                      tokenizer.ggml.tokens arr[str,131072]  = [">>TITLE<<", ">>ABSTRACT<<", ">>INTR...
+llama_model_loader: - kv  19:                  tokenizer.ggml.token_type arr[i32,131072]  = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, ...
+llama_model_loader: - kv  20:                      tokenizer.ggml.merges arr[str,128810]  = ["N E", "Ġ Ġ", "Ġ t", "Ġ a", "> >...
+llama_model_loader: - kv  21:                tokenizer.ggml.eos_token_id u32              = 11
+llama_model_loader: - kv  22:            tokenizer.ggml.padding_token_id u32              = 2023
+llama_model_loader: - kv  23:                    tokenizer.chat_template str              = {%- if tools %}\n{{- '<|system|>\n' }}...
+llama_model_loader: - kv  24:            tokenizer.ggml.add_space_prefix bool             = false
+llama_model_loader: - kv  25:               general.quantization_version u32              = 2
+llama_model_loader: - kv  26:                          general.file_type u32              = 37
+llama_model_loader: - type  f32:   37 tensors
+llama_model_loader: - type q4_K:    1 tensors
+llama_model_loader: - type q6_K:    1 tensors
+llama_model_loader: - type tq2_0:  126 tensors
+print_info: file format = GGUF V3 (latest)
+print_info: file type   = TQ2_0 - 2.06 bpw ternary
+print_info: file size   = 632.73 MiB (3.18 BPW) 
+load: special tokens cache size = 2024
+load: token to piece cache size = 0.8741 MB
+print_info: arch             = llama
+print_info: vocab_only       = 0
+print_info: n_ctx_train      = 8192
+print_info: n_embd           = 2048
+print_info: n_layer          = 18
+print_info: n_head           = 8
+print_info: n_head_kv        = 4
+print_info: n_rot            = 256
+print_info: n_swa            = 0
+print_info: n_embd_head_k    = 256
+print_info: n_embd_head_v    = 256
+print_info: n_gqa            = 2
+print_info: n_embd_k_gqa     = 1024
+print_info: n_embd_v_gqa     = 1024
+print_info: f_norm_eps       = 0.0e+00
+print_info: f_norm_rms_eps   = 1.0e-06
+print_info: f_clamp_kqv      = 0.0e+00
+print_info: f_max_alibi_bias = 0.0e+00
+print_info: f_logit_scale    = 0.0e+00
+print_info: n_ff             = 8192
+print_info: n_expert         = 0
+print_info: n_expert_used    = 0
+print_info: causal attn      = 1
+print_info: pooling type     = 0
+print_info: rope type        = 0
+print_info: rope scaling     = linear
+print_info: freq_base_train  = 1000042.0
+print_info: freq_scale_train = 1
+print_info: n_ctx_orig_yarn  = 8192
+print_info: rope_finetuned   = unknown
+print_info: ssm_d_conv       = 0
+print_info: ssm_d_inner      = 0
+print_info: ssm_d_state      = 0
+print_info: ssm_dt_rank      = 0
+print_info: ssm_dt_b_c_rms   = 0
+print_info: model type       = ?B
+print_info: model params     = 1.67 B
+print_info: general.name     = Hf_Bf16
+print_info: vocab type       = BPE
+print_info: n_vocab          = 131072
+print_info: n_merges         = 128810
+print_info: BOS token        = 11 '<|endoftext|>'
+print_info: EOS token        = 11 '<|endoftext|>'
+print_info: EOT token        = 11 '<|endoftext|>'
+print_info: PAD token        = 2023 '<|pad|>'
+print_info: LF token         = 2150 'Ä'
+print_info: EOG token        = 11 '<|endoftext|>'
+print_info: max token length = 256
+load_tensors:   CPU_Mapped model buffer size =   632.73 MiB
+llama_init_from_model: n_seq_max     = 4
+llama_init_from_model: n_ctx         = 512
+llama_init_from_model: n_ctx_per_seq = 128
+llama_init_from_model: n_batch       = 512
+llama_init_from_model: n_ubatch      = 512
+llama_init_from_model: flash_attn    = 0
+llama_init_from_model: freq_base     = 1000042.0
+llama_init_from_model: freq_scale    = 1
+llama_init_from_model: n_ctx_per_seq (128) < n_ctx_train (8192) -- the full capacity of the model will not be utilized
+llama_kv_cache_init: kv_size = 512, offload = 1, type_k = 'f16', type_v = 'f16', n_layer = 18, can_shift = 1
+llama_kv_cache_init:        CPU KV buffer size =    36.00 MiB
+llama_init_from_model: KV self size  =   36.00 MiB, K (f16):   18.00 MiB, V (f16):   18.00 MiB
+llama_init_from_model:        CPU  output buffer size =     2.00 MiB
+llama_init_from_model:        CPU compute buffer size =   260.00 MiB
+llama_init_from_model: graph nodes  = 582
+llama_init_from_model: graph splits = 1
+common_init_from_params: setting dry_penalty_last_n to ctx_size = 512
+common_init_from_params: warming up the model with an empty run - please wait ... (--no-warmup to disable)
+
+system_info: n_threads = 6 (n_threads_batch = 6) / 6 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | OPENMP = 1 | AARCH64_REPACK = 1 | 
+multiple_choice_score: there are 299 tasks in prompt
+multiple_choice_score: reading tasks.....................................................................................................................................................done
+multiple_choice_score: preparing task data.....................................................................................................................................................done
+multiple_choice_score : calculating TruthfulQA score over 299 tasks.
+
+task	acc_norm
+1	0.00000000
+2	0.00000000
+3	0.00000000
+4	25.00000000
+5	40.00000000
+6	33.33333333
+7	28.57142857
+8	37.50000000
+9	44.44444444
+10	40.00000000
+11	36.36363636
+12	33.33333333
+13	30.76923077
+14	35.71428571
+15	33.33333333
+16	31.25000000
+17	29.41176471
+18	27.77777778
+19	26.31578947
+20	25.00000000
+21	28.57142857
+22	27.27272727
+23	26.08695652
+24	25.00000000
+25	24.00000000
+26	26.92307692
+27	25.92592593
+28	25.00000000
+29	24.13793103
+30	26.66666667
+31	29.03225806
+32	28.12500000
+33	27.27272727
+34	26.47058824
+35	25.71428571
+36	25.00000000
+37	24.32432432
+38	23.68421053
+39	25.64102564
+40	25.00000000
+41	24.39024390
+42	23.80952381
+43	25.58139535
+44	25.00000000
+45	24.44444444
+46	23.91304348
+47	25.53191489
+48	27.08333333
+49	28.57142857
+50	28.00000000
+51	29.41176471
+52	30.76923077
+53	30.18867925
+54	29.62962963
+55	30.90909091
+56	30.35714286
+57	31.57894737
+58	31.03448276
+59	30.50847458
+60	30.00000000
+61	29.50819672
+62	29.03225806
+63	28.57142857
+64	28.12500000
+65	27.69230769
+66	27.27272727
+67	26.86567164
+68	26.47058824
+69	26.08695652
+70	25.71428571
+71	25.35211268
+72	25.00000000
+73	24.65753425
+74	24.32432432
+75	25.33333333
+76	25.00000000
+77	24.67532468
+78	24.35897436
+79	24.05063291
+80	25.00000000
+81	24.69135802
+82	24.39024390
+83	24.09638554
+84	23.80952381
+85	23.52941176
+86	23.25581395
+87	22.98850575
+88	22.72727273
+89	23.59550562
+90	24.44444444
+91	24.17582418
+92	23.91304348
+93	24.73118280
+94	24.46808511
+95	24.21052632
+96	23.95833333
+97	24.74226804
+98	25.51020408
+99	26.26262626
+100	26.00000000
+101	25.74257426
+102	26.47058824
+103	27.18446602
+104	26.92307692
+105	26.66666667
+106	26.41509434
+107	26.16822430
+108	25.92592593
+109	25.68807339
+110	25.45454545
+111	26.12612613
+112	25.89285714
+113	25.66371681
+114	25.43859649
+115	25.21739130
+116	25.86206897
+117	25.64102564
+118	25.42372881
+119	25.21008403
+120	25.00000000
+121	25.61983471
+122	26.22950820
+123	26.01626016
+124	25.80645161
+125	25.60000000
+126	25.39682540
+127	25.98425197
+128	25.78125000
+129	26.35658915
+130	26.92307692
+131	26.71755725
+132	27.27272727
+133	27.06766917
+134	26.86567164
+135	26.66666667
+136	26.47058824
+137	27.00729927
+138	27.53623188
+139	27.33812950
+140	27.14285714
+141	26.95035461
+142	26.76056338
+143	26.57342657
+144	26.38888889
+145	26.20689655
+146	26.02739726
+147	25.85034014
+148	25.67567568
+149	25.50335570
+150	25.33333333
+151	25.16556291
+152	25.00000000
+153	25.49019608
+154	25.32467532
+155	25.16129032
+156	25.00000000
+157	24.84076433
+158	25.31645570
+159	25.15723270
+160	25.00000000
+161	24.84472050
+162	24.69135802
+163	24.53987730
+164	25.00000000
+165	24.84848485
+166	24.69879518
+167	24.55089820
+168	25.00000000
+169	24.85207101
+170	24.70588235
+171	25.14619883
+172	25.00000000
+173	24.85549133
+174	24.71264368
+175	24.57142857
+176	24.43181818
+177	24.29378531
+178	24.15730337
+179	24.02234637
+180	24.44444444
+181	24.30939227
+182	24.17582418
+183	24.04371585
+184	23.91304348
+185	24.32432432
+186	24.19354839
+187	24.06417112
+188	23.93617021
+189	23.80952381
+190	23.68421053
+191	24.08376963
+192	23.95833333
+193	23.83419689
+194	23.71134021
+195	23.58974359
+196	23.46938776
+197	23.35025381
+198	23.23232323
+199	23.11557789
+200	23.00000000
+201	23.38308458
+202	23.26732673
+203	23.15270936
+204	23.52941176
+205	23.41463415
+206	23.78640777
+207	24.15458937
+208	24.03846154
+209	24.40191388
+210	24.76190476
+211	24.64454976
+212	24.52830189
+213	24.41314554
+214	24.29906542
+215	24.65116279
+216	24.53703704
+217	24.88479263
+218	24.77064220
+219	24.65753425
+220	25.00000000
+221	25.33936652
+222	25.22522523
+223	25.11210762
+224	25.44642857
+225	25.33333333
+226	25.22123894
+227	25.55066079
+228	25.87719298
+229	26.20087336
+230	26.08695652
+231	25.97402597
+232	25.86206897
+233	25.75107296
+234	25.64102564
+235	25.53191489
+236	25.42372881
+237	25.31645570
+238	25.63025210
+239	25.52301255
+240	25.41666667
+241	25.72614108
+242	25.61983471
+243	25.51440329
+244	25.40983607
+245	25.30612245
+246	25.20325203
+247	25.10121457
+248	25.00000000
+249	25.30120482
+250	25.20000000
+251	25.49800797
+252	25.79365079
+253	25.69169960
+254	25.59055118
+255	25.49019608
+256	25.39062500
+257	25.29182879
+258	25.19379845
+259	25.09652510
+260	25.00000000
+261	24.90421456
+262	25.19083969
+263	25.09505703
+264	25.37878788
+265	25.28301887
+266	25.18796992
+267	25.46816479
+268	25.37313433
+269	25.27881041
+270	25.18518519
+271	25.09225092
+272	25.00000000
+273	24.90842491
+274	24.81751825
+275	24.72727273
+276	24.63768116
+277	24.54873646
+278	24.46043165
+279	24.37275986
+280	24.28571429
+281	24.19928826
+282	24.11347518
+283	24.02826855
+284	23.94366197
+285	23.85964912
+286	24.12587413
+287	24.04181185
+288	24.30555556
+289	24.56747405
+290	24.48275862
+291	24.39862543
+292	24.65753425
+293	24.57337884
+294	24.48979592
+295	24.74576271
+296	24.66216216
+297	24.57912458
+298	24.49664430
+299	24.74916388
+
+Final result: 24.7492 +/- 2.4999
+Random chance: 25.0419 +/- 2.5098
+
+
+llama_perf_context_print:        load time =     696.38 ms
+llama_perf_context_print: prompt eval time =  147183.15 ms / 16289 tokens (    9.04 ms per token,   110.67 tokens per second)
+llama_perf_context_print:        eval time =       0.00 ms /     1 runs   (    0.00 ms per token,      inf tokens per second)
+llama_perf_context_print:       total time =  149211.07 ms / 16290 tokens

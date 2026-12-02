@@ -1,0 +1,77 @@
+diff --git a/ggml/src/ggml-cpu/CMakeLists.txt b/ggml/src/ggml-cpu/CMakeLists.txt
+index 8dafd010..a05da831 100644
+--- a/ggml/src/ggml-cpu/CMakeLists.txt
++++ b/ggml/src/ggml-cpu/CMakeLists.txt
+@@ -12,6 +12,7 @@ function(ggml_add_cpu_backend_variant_impl tag_name)
+         ggml-cpu/ggml-cpu-quants-vlut.h
+         ggml-cpu/ggml-cpu.c
+         ggml-cpu/ggml-cpu.cpp
++        ggml-cpu/g5-lut.cpp
+         ggml-cpu/ggml-cpu-aarch64.cpp
+         ggml-cpu/ggml-cpu-aarch64.h
+         ggml-cpu/ggml-cpu-hbm.cpp
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index fbd863ed..fb134e97 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -7056,6 +7056,11 @@ static const struct ggml_type_traits_vlut type_traits_vlut[GGML_TYPE_COUNT] = {
+ // Vec-LUT traits end
+ 
+ 
++int ggml_g5_enabled(void);
++int ggml_g5_min_n(void);
++int ggml_g5_mul_mat(int ith, int nth, const void *w, int M, int K, const float *src1, size_t nb11, int N, float *dst, size_t nb1, void *tp, const void *src1t);
++void ggml_g5_new_graph(void);
++
+ static void ggml_compute_forward_mul_mat(const struct ggml_compute_params *params, struct ggml_tensor *dst) {
+     const struct ggml_tensor *src0 = dst->src[0];
+     const struct ggml_tensor *src1 = dst->src[1];
+@@ -7087,6 +7092,15 @@ static void ggml_compute_forward_mul_mat(const struct ggml_compute_params *param
+ 
+ 
+ 
++    // g5 LUT research hook (g5-lut.cpp)
++    if (type == GGML_TYPE_TQ2_0 && src1->type == GGML_TYPE_F32 && ggml_g5_enabled() && ne11 >= ggml_g5_min_n() &&
++        ne02 == 1 && ne03 == 1 && ne12 == 1 && ne13 == 1 && ggml_is_contiguous(src0) && nb10 == sizeof(float)) {
++        if (ggml_g5_mul_mat(ith, nth, src0->data, (int)ne01, (int)ne00, (const float *)src1->data, nb11, (int)ne11,
++                            (float *)dst->data, nb1, (void *)params->threadpool, (const void *)src1)) {
++            return;
++        }
++    }
++
+     // All Vec-LUT GeMM codes here
+     // Currently use LUT for all GeMM/GeMV with Vec-LUT weights
+     // TODO: use LUT only for large GeMM, and add a GeMV fallback
+@@ -7119,7 +7133,7 @@ static void ggml_compute_forward_mul_mat(const struct ggml_compute_params *param
+                     int64_t i = i11 / TABLE_ENTRY_SIZE;
+                     int64_t j = i11 % TABLE_ENTRY_SIZE;
+                     quantize_row_i8_v_tile((float *)((char *)src1->data + i13 * nb13 + i12 * nb12 + i11 * nb11),
+-                                           (void *)(wdata + i * TABLE_ENTRY_SIZE + j), ne10, scale + i11);
++                                           (void *)(wdata + i * TABLE_ENTRY_SIZE * ne10 + j), ne10, scale + i11); // research fix: tile stride is 32*ne10
+                 }
+             }
+         }
+@@ -13039,6 +13053,15 @@ struct ggml_cplan ggml_graph_plan(const struct ggml_cgraph *cgraph, int n_thread
+     
+     // Allocate additional work size for Vec-LUT
+     work_size += TABLE_ENTRY_SIZE * 15000 * sizeof(int8_t);
++    // research fix: the fixed term above overflows for large batches (activations pad(ne11)*ne10 int8 + ne11 float scales)
++    for (int i = 0; i < cgraph->n_nodes; i++) {
++        const struct ggml_tensor *nd = cgraph->nodes[i];
++        if (nd->op == GGML_OP_MUL_MAT && type_traits_vlut[nd->src[0]->type].is_vlut_type) {
++            const int64_t n11 = nd->src[1]->ne[1];
++            const size_t need = (size_t)(n11 + TABLE_ENTRY_SIZE) * nd->src[1]->ne[0] + (size_t)n11 * sizeof(float) + 4096;
++            work_size = MAX(work_size, need + CACHE_LINE_SIZE * n_threads);
++        }
++    }
+     const size_t MAX_INPUT_LENGTH = 2048;
+     work_size += MAX_INPUT_LENGTH * sizeof(float);
+ 
+@@ -13301,6 +13324,7 @@ struct ggml_threadpool *ggml_threadpool_new(struct ggml_threadpool_params *tpp)
+ 
+ enum ggml_status ggml_graph_compute(struct ggml_cgraph *cgraph, struct ggml_cplan *cplan) {
+     ggml_cpu_init();
++    ggml_g5_new_graph();
+ 
+     GGML_ASSERT(cplan);
+     GGML_ASSERT(cplan->n_threads > 0);

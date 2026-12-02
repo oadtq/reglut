@@ -1,0 +1,23 @@
+{
+ "label": "calculated",
+ "ceiling_products_per_load": 40,
+ "vlut_products_per_load": 25.6,
+ "vlut_fraction_of_ceiling": 0.64,
+ "reglut_steady_products_per_load": 40,
+ "devices": {
+  "m1": {
+   "G_T": 24,
+   "reglut_with_flush": 36.92307692307692,
+   "lut_ceiling_products_per_cycle": 61.308,
+   "sdot_peak_products_per_cycle": 64.072,
+   "ceiling_ratio_lut_over_sdot": 0.9568610313397428
+  },
+  "orin": {
+   "G_T": 16,
+   "reglut_with_flush": 35.55555555555556,
+   "lut_ceiling_products_per_cycle": 36.378,
+   "sdot_peak_products_per_cycle": 32.0,
+   "ceiling_ratio_lut_over_sdot": 1.1368125
+  }
+ }
+}

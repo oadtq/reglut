@@ -1,0 +1,5 @@
+clock_GHz 3.659 vpdpbusd_per_s 6.859e+09 per_cycle 1.875
+clock_GHz 3.460 vpdpbusd_per_s 7.586e+09 per_cycle 2.193
+clock_GHz 4.107 vpdpbusd_per_s 8.555e+09 per_cycle 2.083
+clock_GHz 4.266 vpdpbusd_per_s 8.702e+09 per_cycle 2.040
+clock_GHz 4.337 vpdpbusd_per_s 8.621e+09 per_cycle 1.988

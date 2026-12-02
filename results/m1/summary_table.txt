@@ -1,0 +1,11 @@
+threads=1 (ms/forward, min; tq2 = same-session control; sdot/g5/vlut from the prototype run)
+   N |  tq2(ctl) | bitnet-I2S | bitnet-TL1(ub1) | T-MAC | tq2(proto) | sdot | g5 | vlut
+   1 |     32.1 |     54.1 |     32.5 |     25.3 |    32.8 |    32.4 |    32.9 |   455.2
+   8 |    173.6 |    342.1 |    261.4 |    112.9 |   177.1 |    83.8 |    76.3 |   476.4
+  16 |    333.9 |    668.5 |    522.0 |    212.6 |   337.5 |   154.0 |   138.7 |   507.1
+  64 |   1285.5 |   2638.3 |   2100.4 |    815.7 |  1310.6 |   577.2 |   522.6 |  1105.0
+threads=4 (ms/forward, min; tq2 = same-session control; sdot/g5/vlut from the prototype run)
+   N |  tq2(ctl) | bitnet-I2S | bitnet-TL1(ub1) | T-MAC | tq2(proto) | sdot | g5 | vlut
+   8 |     49.5 |     90.9 |     75.9 |     32.6 |    49.2 |    26.8 |    28.5 |   131.0
+  32 |    176.0 |    351.6 |    306.9 |    113.0 |   180.4 |    91.2 |    88.7 |   159.0
+  64 |    343.6 |    685.5 |    635.3 |    219.0 |   347.1 |   176.0 |   176.3 |   310.3

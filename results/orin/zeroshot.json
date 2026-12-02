@@ -1,0 +1,104 @@
+{
+ "label": "measured, orin, Falcon3-1B, llama-perplexity multiple-choice (ARC-Easy 570, ARC-Challenge 299, PIQA 1838) and WinoGrande (1267), full validation sets; data scripts/evalrows/get_zeroshot.py",
+ "threads": 6,
+ "acc": {
+  "arc-challenge": {
+   "q4_0": {
+    "acc": 22.7425,
+    "se": 2.4282
+   },
+   "rl": {
+    "acc": 24.7492,
+    "se": 2.4999
+   },
+   "tq2": {
+    "acc": 25.0836,
+    "se": 2.5112
+   },
+   "vlut4": {
+    "acc": 25.7525,
+    "se": 2.533
+   }
+  },
+  "arc-easy": {
+   "q4_0": {
+    "acc": 46.8421,
+    "se": 2.0919
+   },
+   "rl": {
+    "acc": 50.3509,
+    "se": 2.0961
+   },
+   "tq2": {
+    "acc": 49.4737,
+    "se": 2.096
+   },
+   "vlut4": {
+    "acc": 49.6491,
+    "se": 2.0961
+   }
+  },
+  "piqa": {
+   "q4_0": {
+    "acc": 65.1795,
+    "se": 1.1115
+   },
+   "rl": {
+    "acc": 64.5267,
+    "se": 1.1163
+   },
+   "tq2": {
+    "acc": 64.7987,
+    "se": 1.1143
+   },
+   "vlut4": {
+    "acc": 64.5811,
+    "se": 1.1159
+   }
+  },
+  "winogrande": {
+   "q4_0": {
+    "acc": 53.9069,
+    "se": 1.401
+   },
+   "rl": {
+    "acc": 53.749,
+    "se": 1.4013
+   },
+   "tq2": {
+    "acc": 53.1176,
+    "se": 1.4025
+   },
+   "vlut4": {
+    "acc": 53.5912,
+    "se": 1.4016
+   }
+  },
+  "hellaswag400": {
+   "q4_0": {
+    "acc": 41.75,
+    "se": 2.47
+   },
+   "rl": {
+    "acc": 43.25,
+    "se": 2.48
+   },
+   "tq2": {
+    "acc": 43.0,
+    "se": 2.48
+   },
+   "vlut4": {
+    "acc": 42.75,
+    "se": 2.47
+   }
+  }
+ },
+ "hellaswag400_larger_models": {},
+ "rl_minus_tq2": {
+  "arc-challenge": -0.33,
+  "arc-easy": 0.88,
+  "piqa": -0.27,
+  "winogrande": 0.63,
+  "hellaswag400": 0.25
+ }
+}

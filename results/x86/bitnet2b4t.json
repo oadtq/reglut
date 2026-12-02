@@ -1,0 +1,103 @@
+{
+ "label": "measured, i7-1265U under WSL2, 2 threads unpinned, 2026-11-27; BitNet b1.58 2B4T rev 276681394656; p512 llama-bench -fa off -r 3, value per session = median of samples_ts, 3 interleaved sessions; perplexity WikiText-2 c256 8 chunks 2T; i2s = bitnet.cpp build-relu2 with --override-kv tokenizer.ggml.pre=str:llama-bpe; q4_0 = patched vlut fork; scripts/x86/bitnet2b4t.sh",
+ "cells": {
+  "tq2": {
+   "p512_sessions": [
+    30.636,
+    36.13,
+    36.273
+   ],
+   "p512_median": 36.13,
+   "p512_min": 30.636,
+   "ppl_c256_8chunks": 18.7656
+  },
+  "rl8": {
+   "p512_sessions": [
+    55.055,
+    57.419,
+    56.882
+   ],
+   "p512_median": 56.882,
+   "p512_min": 55.055,
+   "ppl_c256_8chunks": 18.7175
+  },
+  "rl16": {
+   "p512_sessions": [
+    49.98,
+    50.337,
+    48.087
+   ],
+   "p512_median": 49.98,
+   "p512_min": 48.087,
+   "ppl_c256_8chunks": 18.7175
+  },
+  "vlut4": {
+   "p512_sessions": [
+    58.393,
+    59.127,
+    58.555
+   ],
+   "p512_median": 58.555,
+   "p512_min": 58.393,
+   "ppl_c256_8chunks": 18.7639
+  },
+  "i2s": {
+   "p512_sessions": [
+    46.668,
+    48.198,
+    46.808
+   ],
+   "p512_median": 46.808,
+   "p512_min": 46.668,
+   "ppl_c256_8chunks": 18.2502
+  },
+  "q4_0": {
+   "p512_sessions": [
+    23.825,
+    23.575,
+    23.552
+   ],
+   "p512_median": 23.575,
+   "p512_min": 23.552,
+   "ppl_c256_8chunks": 19.1953
+  }
+ },
+ "best_reglut_over": {
+  "vlut4": {
+   "sessions": [
+    0.943,
+    0.971,
+    0.971
+   ],
+   "median": 0.971
+  },
+  "i2s": {
+   "sessions": [
+    1.18,
+    1.191,
+    1.215
+   ],
+   "median": 1.191
+  },
+  "tq2": {
+   "sessions": [
+    1.797,
+    1.589,
+    1.568
+   ],
+   "median": 1.589
+  },
+  "q4_0": {
+   "sessions": [
+    2.311,
+    2.436,
+    2.415
+   ],
+   "median": 2.415
+  }
+ },
+ "notes": [
+  "tq2 s1 is a slow cold process (all 3 reps ~30.6)",
+  "token_embd q6_K in TQ2_0, I2_V_4, Q4_0"
+ ]
+}

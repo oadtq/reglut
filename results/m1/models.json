@@ -1,0 +1,293 @@
+{
+ "falcon3-1b": {
+  "bench": {
+   "1": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 11.904166,
+     "median_ms": 12.174860500000001,
+     "max_ms": 12.445555
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 11.8105,
+     "median_ms": 11.829,
+     "max_ms": 11.8475
+    },
+    "speedup_min": 1.0079307395961221,
+    "speedup_median": 1.0292383548905233
+   },
+   "8": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 49.113444,
+     "median_ms": 49.1192845,
+     "max_ms": 49.125125
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 28.176958,
+     "median_ms": 28.3357565,
+     "max_ms": 28.494555
+    },
+    "speedup_min": 1.7430357102423903,
+    "speedup_median": 1.7334735531059495
+   },
+   "64": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 346.404291,
+     "median_ms": 347.046701,
+     "max_ms": 347.689111
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 145.142069,
+     "median_ms": 146.19038849999998,
+     "max_ms": 147.238708
+    },
+    "speedup_min": 2.386656697032478,
+    "speedup_median": 2.3739365122488887
+   }
+  },
+  "ppl": {
+   "tq2": 8.5815,
+   "g5": 8.6082
+  }
+ },
+ "falcon3-3b": {
+  "bench": {
+   "1": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 20.431097,
+     "median_ms": 20.711701,
+     "max_ms": 20.992305
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 20.176138,
+     "median_ms": 20.2534995,
+     "max_ms": 20.330861
+    },
+    "speedup_min": 1.0126366601973082,
+    "speedup_median": 1.0226233249221943
+   },
+   "8": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 94.238597,
+     "median_ms": 94.97972899999999,
+     "max_ms": 95.720861
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 48.855749,
+     "median_ms": 49.5846035,
+     "max_ms": 50.313458
+    },
+    "speedup_min": 1.9289152029989345,
+    "speedup_median": 1.9155084904530897
+   },
+   "64": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 696.637263,
+     "median_ms": 699.0304925,
+     "max_ms": 701.423722
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 278.421819,
+     "median_ms": 278.7674025,
+     "max_ms": 279.112986
+    },
+    "speedup_min": 2.5020929232561326,
+    "speedup_median": 2.507576159303633
+   }
+  },
+  "ppl": {
+   "tq2": 7.1984,
+   "g5": 7.2331
+  }
+ },
+ "falcon3-7b": {
+  "bench": {
+   "1": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 43.51368,
+     "median_ms": 44.296937,
+     "max_ms": 45.080194
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 44.843708,
+     "median_ms": 45.0399095,
+     "max_ms": 45.236111
+    },
+    "speedup_min": 0.9703408112460281,
+    "speedup_median": 0.9835041298206871
+   },
+   "8": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 244.875041,
+     "median_ms": 245.7204855,
+     "max_ms": 246.56593
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 116.45268,
+     "median_ms": 127.61995100000001,
+     "max_ms": 138.787222
+    },
+    "speedup_min": 2.1027857924781124,
+    "speedup_median": 1.9254080852922437
+   },
+   "64": {
+    "tq2": {
+     "n": 2,
+     "min_ms": 1860.334083,
+     "median_ms": 1874.043722,
+     "max_ms": 1887.753361
+    },
+    "g5": {
+     "n": 2,
+     "min_ms": 698.292236,
+     "median_ms": 699.1477565,
+     "max_ms": 700.003277
+    },
+    "speedup_min": 2.664119672383125,
+    "speedup_median": 2.680468762971708
+   }
+  },
+  "ppl": {
+   "tq2": 6.4839,
+   "g5": 6.4789
+  }
+ },
+ "spec_falcon3_7b_target_1b_draft": {
+  "tq2": {
+   "runs": [
+    {
+     "file": "spec_tq2_s1_p0.err",
+     "tps": 8.038,
+     "n_predict": 130.0,
+     "n_drafted": 304.0,
+     "n_accept": 92.0
+    },
+    {
+     "file": "spec_tq2_s1_p1.err",
+     "tps": 9.759,
+     "n_predict": 132.0,
+     "n_drafted": 256.0,
+     "n_accept": 100.0
+    },
+    {
+     "file": "spec_tq2_s1_p2.err",
+     "tps": 6.964,
+     "n_predict": 129.0,
+     "n_drafted": 352.0,
+     "n_accept": 85.0
+    },
+    {
+     "file": "spec_tq2_s2_p0.err",
+     "tps": 8.099,
+     "n_predict": 130.0,
+     "n_drafted": 304.0,
+     "n_accept": 92.0
+    },
+    {
+     "file": "spec_tq2_s2_p1.err",
+     "tps": 9.721,
+     "n_predict": 132.0,
+     "n_drafted": 256.0,
+     "n_accept": 100.0
+    },
+    {
+     "file": "spec_tq2_s2_p2.err",
+     "tps": 6.974,
+     "n_predict": 129.0,
+     "n_drafted": 352.0,
+     "n_accept": 85.0
+    }
+   ],
+   "tps_median": 8.0685,
+   "tps_min": 6.964,
+   "accept_rate": 0.30372807017543857,
+   "tokens_per_target_step": 3.4298245614035086,
+   "plain_decode_tps_session_means": [
+    22.793927,
+    22.666795
+   ]
+  },
+  "g5": {
+   "runs": [
+    {
+     "file": "spec_g5_s1_p0.err",
+     "tps": 9.241,
+     "n_predict": 131.0,
+     "n_drafted": 328.0,
+     "n_accept": 90.0
+    },
+    {
+     "file": "spec_g5_s1_p1.err",
+     "tps": 8.999,
+     "n_predict": 129.0,
+     "n_drafted": 328.0,
+     "n_accept": 88.0
+    },
+    {
+     "file": "spec_g5_s1_p2.err",
+     "tps": 8.68,
+     "n_predict": 130.0,
+     "n_drafted": 344.0,
+     "n_accept": 87.0
+    },
+    {
+     "file": "spec_g5_s2_p0.err",
+     "tps": 9.227,
+     "n_predict": 131.0,
+     "n_drafted": 328.0,
+     "n_accept": 90.0
+    },
+    {
+     "file": "spec_g5_s2_p1.err",
+     "tps": 8.968,
+     "n_predict": 129.0,
+     "n_drafted": 328.0,
+     "n_accept": 88.0
+    },
+    {
+     "file": "spec_g5_s2_p2.err",
+     "tps": 8.516,
+     "n_predict": 130.0,
+     "n_drafted": 344.0,
+     "n_accept": 87.0
+    }
+   ],
+   "tps_median": 8.9835,
+   "tps_min": 8.516,
+   "accept_rate": 0.265,
+   "tokens_per_target_step": 3.12,
+   "plain_decode_tps_session_means": [
+    22.682125,
+    22.770616
+   ]
+  }
+ },
+ "_meta": {
+  "label": "measured",
+  "machine": "Apple M1 Pro, 4 threads, CPU only",
+  "kernel": "vlut fork 7a813d9c + reglut_neon; G5_LUT=1 G5_SHARE=3",
+  "bench": "llama-bench -p 1,8,64 -n 0 -t 4 -r 3, 2 sessions interleaved; values = ms per N-token pass, session means",
+  "hf_revisions": {
+   "Falcon3-3B-Instruct-1.58bit": "ff136ed71092bf3098578b7e48739fb664ca57c4",
+   "Falcon3-7B-Instruct-1.58bit": "84526f331403cd0ae66818d2a2da41aca072ba51",
+   "bitnet-b1.58-2B-4T": "04c3b9ad9361b824064a1f25ea60a8be9599b127 (not converted)"
+  },
+  "ppl": "llama-perplexity -c 256 --chunks 8 on ~/ternary_models/eval/text.txt",
+  "spec": "llama-speculative-simple, draft-max=draft-min=8, draft-p-min 0, greedy, 128 tokens, 3 prompts x 2 sessions"
+ }
+}

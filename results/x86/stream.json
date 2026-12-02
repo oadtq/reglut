@@ -1,0 +1,21 @@
+{
+ "label": "measured, i7-1265U WSL2, stream_mt read bandwidth (bench/stream_mt.cpp, -O3 -march=native), 512 MB buffer, best of 7 reps per session, 3 sessions, 20 s apart; WSL2 threads not truly pinned to physical cores",
+ "by_threads": {
+  "1": {
+   "median": 14.57,
+   "sessions": [
+    14.569,
+    16.409,
+    14.522
+   ]
+  },
+  "2": {
+   "median": 20.45,
+   "sessions": [
+    20.073,
+    20.452,
+    20.478
+   ]
+  }
+ }
+}

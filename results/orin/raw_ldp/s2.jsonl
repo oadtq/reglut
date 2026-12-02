@@ -1,0 +1,4 @@
+{"form":"vlut_block4_mem_partials","clock_ghz":1.5091,"products_per_cycle":39.574}
+{"form":"reglut_ldr_q_W8","footprint_kb":15.2,"clock_ghz":1.5091,"xfer128_per_cycle":0.8719,"lookup_instr_per_cycle":0.8719,"products_per_cycle_g5":34.878}
+{"form":"reglut_ldr_q_W8","footprint_kb":30.4,"clock_ghz":1.5091,"xfer128_per_cycle":0.9374,"lookup_instr_per_cycle":0.9374,"products_per_cycle_g5":37.495}
+{"form":"reglut_ld1x2_W16","footprint_kb":30.4,"clock_ghz":1.5091,"xfer128_per_cycle":0.9152,"lookup_instr_per_cycle":0.4576,"products_per_cycle_g5":36.609}

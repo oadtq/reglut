@@ -1,0 +1,73 @@
+{
+ "label": "measured, Apple M1 Pro (new unit), macOS 26.1, CPU only, 2026-11-27; WikiText-2 test (ggml-org/ci wikitext-2-raw-v1.zip, sha256 173c87a53759e020...), ctx 512, 80 chunks, 4T; HellaSwag klosax val_full, 400 tasks",
+ "configs": "tq2 = TQ2_0 stock, rl = reg-lut shared, sdot = hand SDOT, vlut4 = Vec-LUT I2_V_4, q4_0 = upstream llama.cpp Q4_0",
+ "wt2": {
+  "1b": {
+   "q4_0": {
+    "ppl": 16.4541,
+    "err": 0.35052
+   },
+   "rl": {
+    "ppl": 16.3065,
+    "err": 0.34584
+   },
+   "sdot": {
+    "ppl": 16.3065,
+    "err": 0.34584
+   },
+   "tq2": {
+    "ppl": 16.2922,
+    "err": 0.3457
+   },
+   "vlut4": {
+    "ppl": 16.3264,
+    "err": 0.34646
+   }
+  },
+  "3b": {
+   "q4_0": {
+    "ppl": 13.6129,
+    "err": 0.28055
+   },
+   "rl": {
+    "ppl": 13.3391,
+    "err": 0.26915
+   },
+   "tq2": {
+    "ppl": 13.2885,
+    "err": 0.2681
+   },
+   "vlut4": {
+    "ppl": 13.3266,
+    "err": 0.26886
+   }
+  },
+  "7b": {
+   "q4_0": {
+    "ppl": 11.773,
+    "err": 0.23726
+   },
+   "rl": {
+    "ppl": 11.7159,
+    "err": 0.23403
+   },
+   "tq2": {
+    "ppl": 11.6983,
+    "err": 0.23399
+   },
+   "vlut4": {
+    "ppl": 11.7118,
+    "err": 0.23392
+   }
+  }
+ },
+ "hellaswag400": {
+  "1b": {
+   "q4_0": 42.75,
+   "rl": 44.0,
+   "sdot": 44.0,
+   "tq2": 43.0,
+   "vlut4": 43.0
+  }
+ }
+}

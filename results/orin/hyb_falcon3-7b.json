@@ -1,0 +1,70 @@
+{
+ "label": "measured, Jetson Orin Nano 8GB, llama-bench -n 0 -r 3, CPU only; best = max tokens/s over sessions; model falcon3-7b",
+ "env": [
+  "ARMv8 Processor rev 1 (v8l)",
+  "# R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025",
+  "NV Power Mode: 15W",
+  "1510400",
+  "c++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+  "Linux 5.15.148-tegra aarch64",
+  " 01:10:40 up 4 days,  5:48,  0 users,  load average: 4,66, 4,00, 2,12"
+ ],
+ "tok_s": {
+  "6": {
+   "hyb": {
+    "512": {
+     "best": 33.28,
+     "median": 33.27,
+     "n_sessions": 2
+    }
+   },
+   "hybbal": {
+    "512": {
+     "best": 34.14,
+     "median": 34.1,
+     "n_sessions": 2
+    }
+   },
+   "vlut": {
+    "512": {
+     "best": 29.59,
+     "median": 29.58,
+     "n_sessions": 2
+    }
+   }
+  }
+ },
+ "ratios_best": {
+  "6": {
+   "hyb/hybbal": {
+    "512": 0.975
+   },
+   "hyb/vlut": {
+    "512": 1.125
+   }
+  }
+ },
+ "ratios_median": {
+  "6": {
+   "hyb/hybbal": {
+    "512": 0.976
+   },
+   "hyb/vlut": {
+    "512": 1.125
+   }
+  }
+ },
+ "gops_best": {
+  "6": {
+   "hyb": {
+    "512": NaN
+   },
+   "hybbal": {
+    "512": NaN
+   },
+   "vlut": {
+    "512": NaN
+   }
+  }
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "label": "measured, Jetson Orin Nano 8GB, 6 threads, 15 W, jetson_clocks",
+ "env": [
+  "ARMv8 Processor rev 1 (v8l)",
+  "# R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025",
+  "NV Power Mode: 15W",
+  "1510400",
+  "c++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+  "Linux 5.15.148-tegra aarch64",
+  " 09:16:58 up 13:54,  0 users,  load average: 5,52, 5,18, 3,32",
+  "draft_max 3 draft_min 3 p_min 0 threads 6"
+ ],
+ "tq2": {
+  "runs": [
+   {
+    "file": "spec_tq2_s1_p0.err",
+    "tps": 4.173,
+    "n_dec": 129.0,
+    "sec": 30.916,
+    "n_drafted": 168.0,
+    "n_accept": 73.0
+   },
+   {
+    "file": "spec_tq2_s1_p1.err",
+    "tps": 5.237,
+    "n_dec": 129.0,
+    "sec": 24.633,
+    "n_drafted": 132.0,
+    "n_accept": 85.0
+   },
+   {
+    "file": "spec_tq2_s1_p2.err",
+    "tps": 4.407,
+    "n_dec": 129.0,
+    "sec": 29.269,
+    "n_drafted": 159.0,
+    "n_accept": 76.0
+   },
+   {
+    "file": "spec_tq2_s2_p0.err",
+    "tps": 4.157,
+    "n_dec": 129.0,
+    "sec": 31.034,
+    "n_drafted": 168.0,
+    "n_accept": 73.0
+   },
+   {
+    "file": "spec_tq2_s2_p1.err",
+    "tps": 5.192,
+    "n_dec": 129.0,
+    "sec": 24.846,
+    "n_drafted": 132.0,
+    "n_accept": 85.0
+   },
+   {
+    "file": "spec_tq2_s2_p2.err",
+    "tps": 4.388,
+    "n_dec": 129.0,
+    "sec": 29.4,
+    "n_drafted": 159.0,
+    "n_accept": 76.0
+   }
+  ],
+  "spec_tps_pooled": 4.550318051946525,
+  "spec_tps_min": 4.157,
+  "spec_tps_max": 5.237,
+  "accept_rate": 0.5098,
+  "plain_decode_tps": [
+   8.12318,
+   8.105088
+  ],
+  "spec_over_plain": 0.561
+ },
+ "reg16": {
+  "runs": [
+   {
+    "file": "spec_reg16_s1_p0.err",
+    "tps": 5.997,
+    "n_dec": 130.0,
+    "sec": 21.679,
+    "n_drafted": 138.0,
+    "n_accept": 84.0
+   },
+   {
+    "file": "spec_reg16_s1_p1.err",
+    "tps": 5.283,
+    "n_dec": 130.0,
+    "sec": 24.609,
+    "n_drafted": 156.0,
+    "n_accept": 78.0
+   },
+   {
+    "file": "spec_reg16_s1_p2.err",
+    "tps": 5.492,
+    "n_dec": 131.0,
+    "sec": 23.852,
+    "n_drafted": 150.0,
+    "n_accept": 81.0
+   },
+   {
+    "file": "spec_reg16_s2_p0.err",
+    "tps": 5.853,
+    "n_dec": 130.0,
+    "sec": 22.213,
+    "n_drafted": 138.0,
+    "n_accept": 84.0
+   },
+   {
+    "file": "spec_reg16_s2_p1.err",
+    "tps": 5.359,
+    "n_dec": 130.0,
+    "sec": 24.258,
+    "n_drafted": 156.0,
+    "n_accept": 78.0
+   },
+   {
+    "file": "spec_reg16_s2_p2.err",
+    "tps": 5.558,
+    "n_dec": 131.0,
+    "sec": 23.571,
+    "n_drafted": 150.0,
+    "n_accept": 81.0
+   }
+  ],
+  "spec_tps_pooled": 5.578462284744118,
+  "spec_tps_min": 5.283,
+  "spec_tps_max": 5.997,
+  "accept_rate": 0.5473,
+  "plain_decode_tps": [
+   8.055141,
+   7.982569
+  ],
+  "spec_over_plain": 0.696
+ },
+ "reg16_over_tq2_spec": 1.226
+}

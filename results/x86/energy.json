@@ -1,0 +1,324 @@
+{
+ "label": "measured, i7-1265U under WSL2, 2 threads unpinned; package power and relative clock are Windows-side counters; Falcon3-1B p512; J/token = mean package W while the process ran (first 8 s and last 1 s dropped) / tokens/s",
+ "cells": {
+  "q4_0": {
+   "J_per_token": {
+    "median": 0.191,
+    "min": 0.19,
+    "max": 0.193,
+    "sessions": [
+     0.19,
+     0.193,
+     0.191
+    ]
+   },
+   "pkg_W": {
+    "median": 12.23,
+    "min": 12.14,
+    "max": 12.24,
+    "sessions": [
+     12.14,
+     12.24,
+     12.23
+    ]
+   },
+   "tok_s": {
+    "median": 63.897,
+    "min": 63.579,
+    "max": 64.056,
+    "sessions": [
+     64.056,
+     63.579,
+     63.897
+    ]
+   },
+   "rel_clock": {
+    "median": 146,
+    "min": 146,
+    "max": 147,
+    "sessions": [
+     146,
+     147,
+     146
+    ]
+   },
+   "power_samples": [
+    153,
+    156,
+    153
+   ]
+  },
+  "tq2": {
+   "J_per_token": {
+    "median": 0.177,
+    "min": 0.17,
+    "max": 0.178,
+    "sessions": [
+     0.177,
+     0.178,
+     0.17
+    ]
+   },
+   "pkg_W": {
+    "median": 12.36,
+    "min": 12.28,
+    "max": 12.37,
+    "sessions": [
+     12.28,
+     12.36,
+     12.37
+    ]
+   },
+   "tok_s": {
+    "median": 69.407,
+    "min": 69.24,
+    "max": 72.715,
+    "sessions": [
+     69.24,
+     69.407,
+     72.715
+    ]
+   },
+   "rel_clock": {
+    "median": 149,
+    "min": 146,
+    "max": 149,
+    "sessions": [
+     149,
+     149,
+     146
+    ]
+   },
+   "power_samples": [
+    139,
+    139,
+    135
+   ]
+  },
+  "rl16": {
+   "J_per_token": {
+    "median": 0.1,
+    "min": 0.096,
+    "max": 0.104,
+    "sessions": [
+     0.104,
+     0.1,
+     0.096
+    ]
+   },
+   "pkg_W": {
+    "median": 12.54,
+    "min": 12.45,
+    "max": 12.59,
+    "sessions": [
+     12.45,
+     12.54,
+     12.59
+    ]
+   },
+   "tok_s": {
+    "median": 125.882,
+    "min": 120.028,
+    "max": 131.669,
+    "sessions": [
+     120.028,
+     125.882,
+     131.669
+    ]
+   },
+   "rel_clock": {
+    "median": 155,
+    "min": 154,
+    "max": 156,
+    "sessions": [
+     154,
+     156,
+     155
+    ]
+   },
+   "power_samples": [
+    78,
+    75,
+    71
+   ]
+  },
+  "rl8": {
+   "J_per_token": {
+    "median": 0.114,
+    "min": 0.114,
+    "max": 0.115,
+    "sessions": [
+     0.115,
+     0.114,
+     0.114
+    ]
+   },
+   "pkg_W": {
+    "median": 12.6,
+    "min": 12.46,
+    "max": 12.63,
+    "sessions": [
+     12.63,
+     12.6,
+     12.46
+    ]
+   },
+   "tok_s": {
+    "median": 110.106,
+    "min": 109.631,
+    "max": 110.49,
+    "sessions": [
+     110.106,
+     110.49,
+     109.631
+    ]
+   },
+   "rel_clock": {
+    "median": 152,
+    "min": 151,
+    "max": 153,
+    "sessions": [
+     153,
+     152,
+     151
+    ]
+   },
+   "power_samples": [
+    85,
+    85,
+    86
+   ]
+  },
+  "vlut4": {
+   "J_per_token": {
+    "median": 0.111,
+    "min": 0.109,
+    "max": 0.113,
+    "sessions": [
+     0.113,
+     0.109,
+     0.111
+    ]
+   },
+   "pkg_W": {
+    "median": 12.45,
+    "min": 12.36,
+    "max": 12.54,
+    "sessions": [
+     12.36,
+     12.54,
+     12.45
+    ]
+   },
+   "tok_s": {
+    "median": 112.586,
+    "min": 109.493,
+    "max": 114.98,
+    "sessions": [
+     109.493,
+     114.98,
+     112.586
+    ]
+   },
+   "rel_clock": {
+    "median": 159,
+    "min": 158,
+    "max": 162,
+    "sessions": [
+     159,
+     162,
+     158
+    ]
+   },
+   "power_samples": [
+    86,
+    80,
+    85
+   ]
+  }
+ },
+ "ratios": {
+  "rl8_over_tq2_J": {
+   "median": 0.647,
+   "min": 0.64,
+   "max": 0.668,
+   "sessions": [
+    0.647,
+    0.64,
+    0.668
+   ]
+  },
+  "rl8_over_vlut4_J": {
+   "median": 1.028,
+   "min": 1.016,
+   "max": 1.046,
+   "sessions": [
+    1.016,
+    1.046,
+    1.028
+   ]
+  },
+  "rl8_over_q4_0_J": {
+   "median": 0.594,
+   "min": 0.592,
+   "max": 0.605,
+   "sessions": [
+    0.605,
+    0.592,
+    0.594
+   ]
+  },
+  "rl16_over_tq2_J": {
+   "median": 0.562,
+   "min": 0.559,
+   "max": 0.585,
+   "sessions": [
+    0.585,
+    0.559,
+    0.562
+   ]
+  },
+  "rl16_over_vlut4_J": {
+   "median": 0.913,
+   "min": 0.865,
+   "max": 0.919,
+   "sessions": [
+    0.919,
+    0.913,
+    0.865
+   ]
+  },
+  "rl16_over_q4_0_J": {
+   "median": 0.517,
+   "min": 0.5,
+   "max": 0.547,
+   "sessions": [
+    0.547,
+    0.517,
+    0.5
+   ]
+  }
+ },
+ "idle_pkg_W": {
+  "median": 4.81,
+  "min": 4.53,
+  "max": 6.21,
+  "sessions": [
+   6.21,
+   4.83,
+   5.24,
+   5.34,
+   5.01,
+   4.53,
+   5.17,
+   4.53,
+   4.65,
+   5.19,
+   4.64,
+   4.73,
+   4.63,
+   4.8,
+   4.81
+  ]
+ }
+}

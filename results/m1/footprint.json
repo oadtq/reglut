@@ -1,0 +1,147 @@
+{
+ "label": "measured, Apple M1 Pro (new unit), macOS 26.1, CPU only, 2026-11-27; Falcon3-1B, llama-bench -p 8 -n 0 -r 1 -t 4, /usr/bin/time -l",
+ "configs": {
+  "tq2": {
+   "max_rss_mib": 692.546875,
+   "peak_footprint_mib": 55.00238037109375,
+   "repack_s": null,
+   "wall_s": 0.31827211380004883,
+   "reps": 3
+  },
+  "vlut": {
+   "max_rss_mib": 686.15625,
+   "peak_footprint_mib": 57.09619140625,
+   "repack_s": null,
+   "wall_s": 0.4008350372314453,
+   "reps": 3
+  },
+  "reg": {
+   "max_rss_mib": 912.203125,
+   "peak_footprint_mib": 274.7998046875,
+   "repack_s": 1.5766677856445312,
+   "wall_s": 1.8430278301239014,
+   "reps": 3
+  },
+  "sdot": {
+   "max_rss_mib": 953.578125,
+   "peak_footprint_mib": 316.19049072265625,
+   "repack_s": 1.581157922744751,
+   "wall_s": 1.8454382419586182,
+   "reps": 3
+  }
+ },
+ "falcon3-7b": {
+  "conditions": "M1 new unit, 2026-11-28, footprint.py 3, 4T, CFGS=\"tq2 reg\"",
+  "runs": {
+   "tq2": [
+    {
+     "wall_s": 1.7175040245056152,
+     "repack_s": null,
+     "n_repack": 0,
+     "first_repack_at_s": null,
+     "max_rss_bytes": 2334490624,
+     "peak_footprint_bytes": 61773312
+    },
+    {
+     "wall_s": 0.8323850631713867,
+     "repack_s": null,
+     "n_repack": 0,
+     "first_repack_at_s": null,
+     "max_rss_bytes": 2337554432,
+     "peak_footprint_bytes": 61314560
+    },
+    {
+     "wall_s": 0.8351671695709229,
+     "repack_s": null,
+     "n_repack": 0,
+     "first_repack_at_s": null,
+     "max_rss_bytes": 2336423936,
+     "peak_footprint_bytes": 60167616
+    }
+   ],
+   "reg": [
+    {
+     "wall_s": 9.790745258331299,
+     "repack_s": 9.344756841659546,
+     "n_repack": 193,
+     "first_repack_at_s": 0.28844714164733887,
+     "max_rss_bytes": 3650256896,
+     "peak_footprint_bytes": 1374773632
+    },
+    {
+     "wall_s": 9.897187948226929,
+     "repack_s": 9.432729959487915,
+     "n_repack": 193,
+     "first_repack_at_s": 0.3164200782775879,
+     "max_rss_bytes": 3651371008,
+     "peak_footprint_bytes": 1375904128
+    },
+    {
+     "wall_s": 9.908430814743042,
+     "repack_s": 9.4511239528656,
+     "n_repack": 193,
+     "first_repack_at_s": 0.3066377639770508,
+     "max_rss_bytes": 3650191360,
+     "peak_footprint_bytes": 1374708096
+    }
+   ]
+  }
+ },
+ "bitnet2b4t": {
+  "conditions": "M1 new unit, 2026-11-28, footprint.py 3, 4T, CFGS=\"tq2 reg\"",
+  "runs": {
+   "tq2": [
+    {
+     "wall_s": 0.7723309993743896,
+     "repack_s": null,
+     "n_repack": 0,
+     "first_repack_at_s": null,
+     "max_rss_bytes": 894451712,
+     "peak_footprint_bytes": 81054400
+    },
+    {
+     "wall_s": 0.5273330211639404,
+     "repack_s": null,
+     "n_repack": 0,
+     "first_repack_at_s": null,
+     "max_rss_bytes": 898695168,
+     "peak_footprint_bytes": 82463488
+    },
+    {
+     "wall_s": 0.5276291370391846,
+     "repack_s": null,
+     "n_repack": 0,
+     "first_repack_at_s": null,
+     "max_rss_bytes": 896335872,
+     "peak_footprint_bytes": 80087744
+    }
+   ],
+   "reg": [
+    {
+     "wall_s": 3.329632043838501,
+     "repack_s": 2.8943071365356445,
+     "n_repack": 207,
+     "first_repack_at_s": 0.3599586486816406,
+     "max_rss_bytes": 1314488320,
+     "peak_footprint_bytes": 501337728
+    },
+    {
+     "wall_s": 3.3395800590515137,
+     "repack_s": 2.9149231910705566,
+     "n_repack": 207,
+     "first_repack_at_s": 0.34615278244018555,
+     "max_rss_bytes": 1312866304,
+     "peak_footprint_bytes": 499732160
+    },
+    {
+     "wall_s": 3.3177690505981445,
+     "repack_s": 2.8863492012023926,
+     "n_repack": 207,
+     "first_repack_at_s": 0.35558295249938965,
+     "max_rss_bytes": 1314668544,
+     "peak_footprint_bytes": 501517952
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,312 @@
+{
+ "7b": {
+  "rl16": {
+   "non_matmul": 675.7,
+   "down+qkv": 12727.5,
+   "attention": 1185.8,
+   "attn_out_proj": 1161.1,
+   "ffn_up+gate": 13090.2,
+   "other_matmul": 20.9,
+   "total": 28861.2
+  },
+  "rl8": {
+   "non_matmul": 775.8,
+   "down+qkv": 10723.5,
+   "attention": 1430.8,
+   "attn_out_proj": 1143.0,
+   "ffn_up+gate": 14367.1,
+   "other_matmul": 28.2,
+   "total": 28468.4
+  },
+  "vlut4": {
+   "non_matmul": 1858.5,
+   "down+qkv": 6775.4,
+   "attention": 1192.8,
+   "attn_out_proj": 863.5,
+   "ffn_up+gate": 10231.6,
+   "total": 20921.8
+  },
+  "rl16_over_vlut4": {
+   "non_matmul": 0.364,
+   "down+qkv": 1.878,
+   "attention": 0.994,
+   "attn_out_proj": 1.345,
+   "ffn_up+gate": 1.279,
+   "total": 1.379
+  },
+  "rl8_over_vlut4": {
+   "non_matmul": 0.417,
+   "down+qkv": 1.583,
+   "attention": 1.2,
+   "attn_out_proj": 1.324,
+   "ffn_up+gate": 1.404,
+   "total": 1.361
+  }
+ },
+ "3b": {
+  "rl16": {
+   "non_matmul": 409.6,
+   "down+qkv": 4779.3,
+   "attention": 947.7,
+   "attn_out_proj": 903.8,
+   "ffn_up+gate": 4169.6,
+   "other_matmul": 20.8,
+   "total": 11230.8
+  },
+  "rl8": {
+   "non_matmul": 382.0,
+   "down+qkv": 3708.8,
+   "attention": 988.4,
+   "attn_out_proj": 781.4,
+   "ffn_up+gate": 4009.9,
+   "other_matmul": 18.1,
+   "total": 9888.6
+  },
+  "vlut4": {
+   "non_matmul": 835.8,
+   "down+qkv": 3297.5,
+   "attention": 948.5,
+   "attn_out_proj": 665.3,
+   "ffn_up+gate": 3237.8,
+   "other_matmul": 18.3,
+   "total": 9003.2
+  },
+  "rl16_over_vlut4": {
+   "non_matmul": 0.49,
+   "down+qkv": 1.449,
+   "attention": 0.999,
+   "attn_out_proj": 1.358,
+   "ffn_up+gate": 1.288,
+   "other_matmul": 1.137,
+   "total": 1.247
+  },
+  "rl8_over_vlut4": {
+   "non_matmul": 0.457,
+   "down+qkv": 1.125,
+   "attention": 1.042,
+   "attn_out_proj": 1.175,
+   "ffn_up+gate": 1.238,
+   "other_matmul": 0.989,
+   "total": 1.098
+  }
+ },
+ "share7b": {
+  "median_ts_per_session": {
+   "rl16s": [
+    19.52,
+    20.63
+   ],
+   "vlut4": [
+    22.53,
+    23.01
+   ],
+   "rl16": [
+    19.15,
+    18.63
+   ],
+   "rl8": [
+    20.06,
+    20.41
+   ]
+  },
+  "over_vlut4": {
+   "rl16s": [
+    0.866,
+    0.897
+   ],
+   "vlut4": [
+    1.0,
+    1.0
+   ],
+   "rl16": [
+    0.85,
+    0.81
+   ],
+   "rl8": [
+    0.89,
+    0.887
+   ]
+  },
+  "label": "measured, 7B p512 2T, llama-bench -r 3, median samples_ts per session, 2 interleaved sessions; rl16s = G5_W=16 G5_GT=5 G5_SHARE=3"
+ },
+ "quant_share_7b": {
+  "rl16": {
+   "3072x3072": 0.25,
+   "1024x3072": 0.437,
+   "23040x3072": 0.045,
+   "3072x23040": 0.369,
+   "all": 0.213
+  },
+  "rl8": {
+   "3072x3072": 0.084,
+   "1024x3072": 0.0,
+   "23040x3072": 0.006,
+   "3072x23040": 0.138,
+   "all": 0.057
+  },
+  "label": "measured, G5_QPROF, 7B p512 2T, one run: activation-quantization time / reg-lut matmul time, per MxK shape"
+ },
+ "rc7b": {
+  "median_ts_per_session": {
+   "rl16c": [
+    22.13,
+    22.35
+   ],
+   "vlut4": [
+    21.98,
+    22.02
+   ],
+   "rl16s": [
+    22.81,
+    20.26
+   ],
+   "rl8c": [
+    18.13,
+    17.87
+   ]
+  },
+  "over_vlut4": {
+   "rl16c": [
+    1.007,
+    1.015
+   ],
+   "vlut4": [
+    1.0,
+    1.0
+   ],
+   "rl16s": [
+    1.038,
+    0.92
+   ],
+   "rl8c": [
+    0.825,
+    0.812
+   ]
+  },
+  "label": "measured, 7B p512 2T, llama-bench -r 3, median samples_ts per session; rl16c = G5_SHARE=3 G5_RC=2048, rl16x = G5_SHARE=3 G5_RSB=1048576, rl8c = rl8 + G5_RC=2048"
+ },
+ "cf7b": {
+  "median_ts_per_session": {
+   "rl16c": [
+    22.48,
+    19.77,
+    21.42
+   ],
+   "rl16s": [
+    16.45,
+    21.93,
+    20.76
+   ],
+   "vlut4": [
+    22.43,
+    22.32,
+    22.24
+   ]
+  },
+  "over_vlut4": {
+   "rl16c": [
+    1.002,
+    0.886,
+    0.963
+   ],
+   "rl16s": [
+    0.733,
+    0.983,
+    0.933
+   ],
+   "vlut4": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "label": "measured, 7B p512 2T, llama-bench -r 3, median samples_ts per session; rl16c = G5_SHARE=3 G5_RC=2048, rl16x = G5_SHARE=3 G5_RSB=1048576, rl8c = rl8 + G5_RC=2048"
+ },
+ "sw7b": {
+  "median_ts_per_session": {
+   "rl16x": [
+    19.78,
+    23.6,
+    21.3
+   ],
+   "rl16c": [
+    22.77,
+    24.27,
+    23.93
+   ],
+   "vlut4": [
+    23.06,
+    22.72,
+    23.4
+   ]
+  },
+  "over_vlut4": {
+   "rl16x": [
+    0.858,
+    1.039,
+    0.91
+   ],
+   "rl16c": [
+    0.987,
+    1.068,
+    1.023
+   ],
+   "vlut4": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "label": "measured, 7B p512 2T, llama-bench -r 3, median samples_ts per session; rl16c = G5_SHARE=3 G5_RC=2048, rl16x = G5_SHARE=3 G5_RSB=1048576, rl8c = rl8 + G5_RC=2048"
+ },
+ "lc7b": {
+  "median_ts_per_session": {
+   "rl16c": [
+    23.1,
+    24.38,
+    23.24,
+    22.8,
+    23.28
+   ],
+   "vlut4": [
+    22.26,
+    22.2,
+    23.53,
+    22.86,
+    22.84
+   ],
+   "rl16s": [
+    20.59,
+    20.05,
+    20.98,
+    21.38,
+    20.46
+   ]
+  },
+  "over_vlut4": {
+   "rl16c": [
+    1.038,
+    1.098,
+    0.988,
+    0.997,
+    1.019
+   ],
+   "vlut4": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rl16s": [
+    0.925,
+    0.903,
+    0.892,
+    0.935,
+    0.896
+   ]
+  },
+  "label": "measured, 7B p512 2T, llama-bench -r 3, median samples_ts per session; rl16c = G5_SHARE=3 G5_RC=2048, rl16x = G5_SHARE=3 G5_RSB=1048576, rl8c = rl8 + G5_RC=2048"
+ },
+ "label": "measured, i7-1265U WSL2, 2T, p512, one llama-bench run, last graph only (one 512-token rep, no warmup or repack), thread-0 wall time per node incl. barrier; diagnostic only"
+}

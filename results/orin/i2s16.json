@@ -1,0 +1,50 @@
+{
+ "label": "measured, Jetson Orin Nano 8GB, 15 W, jetson_clocks, 6 threads, Falcon3-1B, llama-bench -p 16 -n 0 -r 3 (I2_S with -fa off), 3 interleaved sessions (order reversed in session 2); hyb = reg-lut current kernel (build-hyb), tq2 = stock TQ2_0",
+ "tok_s": {
+  "hyb": {
+   "sessions": [
+    131.994238,
+    131.069808,
+    130.877404
+   ],
+   "min": 130.877404,
+   "median": 131.069808,
+   "gops_median": 296.9
+  },
+  "i2s": {
+   "sessions": [
+    68.266393,
+    68.154819,
+    68.161684
+   ],
+   "min": 68.154819,
+   "median": 68.161684,
+   "gops_median": 154.4
+  },
+  "i2sm": {
+   "sessions": [
+    68.821413,
+    67.630938,
+    53.938951
+   ],
+   "min": 53.938951,
+   "median": 67.630938,
+   "gops_median": 153.2
+  },
+  "tq2": {
+   "sessions": [
+    61.560517,
+    62.444081,
+    61.552155
+   ],
+   "min": 61.552155,
+   "median": 61.560517,
+   "gops_median": 139.4
+  }
+ },
+ "ratios": {
+  "hyb/i2s": 1.923,
+  "tq2/i2s": 0.903,
+  "i2sm/i2s": 0.992
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "label": "measured, Jetson Orin Nano, stream_mt v2 (threads spawned once, pinned to cores 0..T-1, main thread works), 512 MB, 7 reps, 3 sessions",
+ "gb_per_s_by_threads": {
+  "1": [
+   9.012,
+   9.018,
+   9.021
+  ],
+  "2": [
+   15.075,
+   15.119,
+   15.097
+  ],
+  "4": [
+   29.268,
+   29.281,
+   29.332
+  ],
+  "6": [
+   22.086,
+   22.094,
+   22.051
+  ]
+ }
+}

@@ -1,0 +1,253 @@
+{
+ "conditions": "M1 new unit, BitNet b1.58 2B4T, llama-bench -fa 0 -n 0, 4T, r=10 (N8) / 3, median samples_ts per session, median of 3 interleaved sessions (order reversed in s2), scripts/m1/bitnet2b4t.sh",
+ "cells": {
+  "N8|tq2": {
+   "sessions": [
+    93.75,
+    95.89,
+    95.68
+   ],
+   "median": 95.68,
+   "spread": 1.023
+  },
+  "N8|rl": {
+   "sessions": [
+    184.88,
+    189.07,
+    194.07
+   ],
+   "median": 189.07,
+   "spread": 1.05
+  },
+  "N8|vlut4": {
+   "sessions": [
+    50.95,
+    51.02,
+    50.85
+   ],
+   "median": 50.95,
+   "spread": 1.003
+  },
+  "N8|q4_0": {
+   "sessions": [
+    89.13,
+    89.71,
+    87.84
+   ],
+   "median": 89.13,
+   "spread": 1.021
+  },
+  "N8|i2s": {
+   "sessions": [
+    46.66,
+    46.8,
+    46.64
+   ],
+   "median": 46.66,
+   "spread": 1.003
+  },
+  "N8|sdot": {
+   "sessions": [
+    167.39,
+    168.54,
+    172.83
+   ],
+   "median": 168.54,
+   "spread": 1.032
+  },
+  "N64|tq2": {
+   "sessions": [
+    105.51,
+    103.73,
+    104.79
+   ],
+   "median": 104.79,
+   "spread": 1.017
+  },
+  "N64|rl": {
+   "sessions": [
+    275.22,
+    277.52,
+    276.04
+   ],
+   "median": 276.04,
+   "spread": 1.008
+  },
+  "N64|vlut4": {
+   "sessions": [
+    153.91,
+    152.18,
+    156.13
+   ],
+   "median": 153.91,
+   "spread": 1.026
+  },
+  "N64|q4_0": {
+   "sessions": [
+    97.98,
+    98.16,
+    98.67
+   ],
+   "median": 98.16,
+   "spread": 1.007
+  },
+  "N64|i2s": {
+   "sessions": [
+    49.48,
+    49.47,
+    49.49
+   ],
+   "median": 49.48,
+   "spread": 1.0
+  },
+  "N64|sdot": {
+   "sessions": [
+    203.0,
+    201.09,
+    201.29
+   ],
+   "median": 201.29,
+   "spread": 1.01
+  },
+  "N512|tq2": {
+   "sessions": [
+    99.79,
+    102.69,
+    102.79
+   ],
+   "median": 102.69,
+   "spread": 1.03
+  },
+  "N512|rl": {
+   "sessions": [
+    252.31,
+    253.06,
+    260.19
+   ],
+   "median": 253.06,
+   "spread": 1.031
+  },
+  "N512|vlut4": {
+   "sessions": [
+    164.25,
+    164.3,
+    161.77
+   ],
+   "median": 164.25,
+   "spread": 1.016
+  },
+  "N512|q4_0": {
+   "sessions": [
+    96.49,
+    96.46,
+    96.44
+   ],
+   "median": 96.46,
+   "spread": 1.0
+  },
+  "N512|i2s": {
+   "sessions": [
+    47.77,
+    47.73,
+    47.77
+   ],
+   "median": 47.77,
+   "spread": 1.001
+  },
+  "N512|sdot": {
+   "sessions": [
+    192.07,
+    191.26,
+    191.94
+   ],
+   "median": 191.94,
+   "spread": 1.004
+  }
+ },
+ "q4_0_upstream_rerun": {
+  "conditions": "upstream llama.cpp third_party/llamacpp_main/build-nokai for Q4_0 (fork Q4_0 lacks the repack, ~2x slower; the q4_0 cells above are the fork and not a baseline); tq2 and rl anchors in the same sessions; files q4up_*",
+  "cells": {
+   "N8|tq2": {
+    "sessions": [
+     94.48,
+     93.17,
+     93.97
+    ],
+    "median": 93.97,
+    "spread": 1.014
+   },
+   "N8|rl": {
+    "sessions": [
+     183.84,
+     186.58,
+     186.32
+    ],
+    "median": 186.32,
+    "spread": 1.015
+   },
+   "N8|q4up": {
+    "sessions": [
+     154.95,
+     152.13,
+     155.54
+    ],
+    "median": 154.95,
+    "spread": 1.022
+   },
+   "N64|tq2": {
+    "sessions": [
+     105.91,
+     105.76,
+     104.11
+    ],
+    "median": 105.76,
+    "spread": 1.017
+   },
+   "N64|rl": {
+    "sessions": [
+     280.37,
+     270.28,
+     275.62
+    ],
+    "median": 275.62,
+    "spread": 1.037
+   },
+   "N64|q4up": {
+    "sessions": [
+     190.71,
+     190.85,
+     190.75
+    ],
+    "median": 190.75,
+    "spread": 1.001
+   },
+   "N512|tq2": {
+    "sessions": [
+     103.13,
+     102.76,
+     102.97
+    ],
+    "median": 102.97,
+    "spread": 1.004
+   },
+   "N512|rl": {
+    "sessions": [
+     254.53,
+     251.55,
+     253.59
+    ],
+    "median": 253.59,
+    "spread": 1.012
+   },
+   "N512|q4up": {
+    "sessions": [
+     170.69,
+     170.69,
+     170.65
+    ],
+    "median": 170.69,
+    "spread": 1.0
+   }
+  }
+ }
+}

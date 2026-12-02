@@ -1,0 +1,16 @@
+0.00.351.144 W load: missing pre-tokenizer type, using: 'default'
+0.00.351.152 W load:                                             
+0.00.351.153 W load: ************************************        
+0.00.351.153 W load: GENERATION QUALITY WILL BE DEGRADED!        
+0.00.351.153 W load: CONSIDER REGENERATING THE MODEL             
+0.00.351.154 W load: ************************************        
+0.00.351.154 W load:                                             
+0.01.443.273 I 
+0.01.443.319 I system_info: n_threads = 4 (n_threads_batch = 4) / 8 | CPU : NEON = 1 | ARM_FMA = 1 | FP16_VA = 1 | DOTPROD = 1 | LLAMAFILE = 1 | REPACK = 1 | 
+0.01.443.371 I perplexity: tokenizing the input ..
+0.02.101.502 I perplexity: tokenization took 658.126 ms
+0.02.101.539 I perplexity: calculating perplexity over 8 chunks, n_ctx=256, batch_size=256, n_seq=1
+1.05.077.905 I perplexity: 62.98 seconds per pass - ETA 8.38 minutes
+[1]nan,[2]nan,[3]nan,[4]nan,[5]nan,[6]nan,[7]nan,[8]nan,
+8.26.397.697 E Unexpected negative standard deviation of log(prob)
+

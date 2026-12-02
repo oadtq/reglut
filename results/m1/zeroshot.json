@@ -1,0 +1,135 @@
+{
+ "label": "measured, m1, Falcon3-1B, llama-perplexity multiple-choice (ARC-Easy 570, ARC-Challenge 299, PIQA 1838) and WinoGrande (1267), full validation sets; data scripts/evalrows/get_zeroshot.py",
+ "threads": 4,
+ "acc": {
+  "arc-challenge": {
+   "i2s": {
+    "acc": 25.0836,
+    "se": 2.5112
+   },
+   "q4_0": {
+    "acc": 22.408,
+    "se": 2.4155
+   },
+   "rl": {
+    "acc": 26.4214,
+    "se": 2.5541
+   },
+   "tq2": {
+    "acc": 24.7492,
+    "se": 2.4999
+   },
+   "vlut4": {
+    "acc": 26.087,
+    "se": 2.5437
+   }
+  },
+  "arc-easy": {
+   "i2s": {
+    "acc": 48.7719,
+    "se": 2.0955
+   },
+   "q4_0": {
+    "acc": 46.6667,
+    "se": 2.0914
+   },
+   "rl": {
+    "acc": 49.6491,
+    "se": 2.0961
+   },
+   "tq2": {
+    "acc": 49.8246,
+    "se": 2.0961
+   },
+   "vlut4": {
+    "acc": 49.1228,
+    "se": 2.0958
+   }
+  },
+  "piqa": {
+   "i2s": {
+    "acc": 64.9075,
+    "se": 1.1135
+   },
+   "q4_0": {
+    "acc": 65.1251,
+    "se": 1.1119
+   },
+   "rl": {
+    "acc": 64.7443,
+    "se": 1.1147
+   },
+   "tq2": {
+    "acc": 64.5267,
+    "se": 1.1163
+   },
+   "vlut4": {
+    "acc": 64.2546,
+    "se": 1.1182
+   }
+  },
+  "winogrande": {
+   "i2s": {
+    "acc": 53.6701,
+    "se": 1.4015
+   },
+   "q4_0": {
+    "acc": 53.6701,
+    "se": 1.4015
+   },
+   "rl": {
+    "acc": 53.9858,
+    "se": 1.4008
+   },
+   "tq2": {
+    "acc": 54.6172,
+    "se": 1.3992
+   },
+   "vlut4": {
+    "acc": 53.8279,
+    "se": 1.4011
+   }
+  },
+  "hellaswag400": {
+   "q4_0": {
+    "acc": 42.75
+   },
+   "rl": {
+    "acc": 44.0
+   },
+   "sdot": {
+    "acc": 44.0
+   },
+   "tq2": {
+    "acc": 43.0
+   },
+   "vlut4": {
+    "acc": 43.0
+   },
+   "i2s": {
+    "acc": 43.75
+   }
+  }
+ },
+ "hellaswag400_larger_models": {
+  "hellaswag400_3b": {
+   "tq2": 51.25,
+   "rl": 50.5,
+   "vlut4": 51.0,
+   "q4_0": 49.0
+  },
+  "hellaswag400_7b": {
+   "tq2": 57.75,
+   "rl": 59.25,
+   "vlut4": 58.0,
+   "q4_0": 57.0
+  }
+ },
+ "rl_minus_tq2": {
+  "arc-challenge": 1.67,
+  "arc-easy": -0.18,
+  "piqa": 0.22,
+  "winogrande": -0.63,
+  "hellaswag400": 1.0
+ }
+}

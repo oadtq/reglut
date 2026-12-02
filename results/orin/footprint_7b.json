@@ -1,0 +1,109 @@
+{
+ "label": "measured, Jetson Orin Nano, Falcon3-7B, GT16 build with balanced split for reg/sdot, 6 threads, 3 reps; max RSS from GNU time -v; repack time from the kernel's own log",
+ "raw": {
+  "tq2": [
+   {
+    "wall_s": 2.628559112548828,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 2329493504,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 2.5978143215179443,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 2328281088,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 2.5905725955963135,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 2329284608,
+    "peak_footprint_bytes": null
+   }
+  ],
+  "vlut": [
+   {
+    "wall_s": 4.275357484817505,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 2278617088,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 3.0162315368652344,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 2279129088,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 2.8971564769744873,
+    "repack_s": null,
+    "n_repack": 0,
+    "first_repack_at_s": null,
+    "max_rss_bytes": 2280607744,
+    "peak_footprint_bytes": null
+   }
+  ],
+  "reg": [
+   {
+    "wall_s": 21.13287901878357,
+    "repack_s": 19.42462730407715,
+    "n_repack": 193,
+    "first_repack_at_s": 0.8794441223144531,
+    "max_rss_bytes": 3636678656,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 21.080347537994385,
+    "repack_s": 19.3937246799469,
+    "n_repack": 193,
+    "first_repack_at_s": 0.8800973892211914,
+    "max_rss_bytes": 3638333440,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 20.747771501541138,
+    "repack_s": 19.125848531723022,
+    "n_repack": 193,
+    "first_repack_at_s": 0.8825390338897705,
+    "max_rss_bytes": 3640176640,
+    "peak_footprint_bytes": null
+   }
+  ],
+  "sdot": [
+   {
+    "wall_s": 16.702736377716064,
+    "repack_s": 14.90705156326294,
+    "n_repack": 193,
+    "first_repack_at_s": 0.8788068294525146,
+    "max_rss_bytes": 3943378944,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 16.37971806526184,
+    "repack_s": 14.706578731536865,
+    "n_repack": 193,
+    "first_repack_at_s": 0.869774341583252,
+    "max_rss_bytes": 3942809600,
+    "peak_footprint_bytes": null
+   },
+   {
+    "wall_s": 16.208600759506226,
+    "repack_s": 14.564383029937744,
+    "n_repack": 193,
+    "first_repack_at_s": 0.8701989650726318,
+    "max_rss_bytes": 3944837120,
+    "peak_footprint_bytes": null
+   }
+  ]
+ }
+}

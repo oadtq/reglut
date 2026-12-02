@@ -1,0 +1,436 @@
+{
+ "bn_i2s_patched": {
+  "T1": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 18.338957,
+    "median_ts": 18.167441,
+    "min_ts": 17.470927,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 23.082902,
+    "median_ts": 22.941786,
+    "min_ts": 22.399157,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 23.44148,
+    "median_ts": 23.336718,
+    "min_ts": 23.101178,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 23.595467,
+    "median_ts": 23.33101,
+    "min_ts": 22.565606,
+    "label": "measured"
+   }
+  },
+  "T4": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 66.817036,
+    "median_ts": 64.353291,
+    "min_ts": 62.13145,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 87.89062,
+    "median_ts": 86.429998,
+    "min_ts": 81.895073,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 89.92617,
+    "median_ts": 88.99879,
+    "min_ts": 82.78617,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 91.595598,
+    "median_ts": 90.491488,
+    "min_ts": 88.355144,
+    "label": "measured"
+   }
+  }
+ },
+ "bn_i2s_stock": {
+  "T1": {
+   "N1": {
+    "n_sessions": 2,
+    "max_ts": 1.900612,
+    "median_ts": 1.8938875,
+    "min_ts": 1.887163,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 2,
+    "max_ts": 1.986811,
+    "median_ts": 1.9793395,
+    "min_ts": 1.971868,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 2,
+    "max_ts": 1.998375,
+    "median_ts": 1.990245,
+    "min_ts": 1.982115,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 2,
+    "max_ts": 1.994045,
+    "median_ts": 1.993843,
+    "min_ts": 1.993641,
+    "label": "measured"
+   }
+  },
+  "T4": {
+   "N1": {
+    "n_sessions": 2,
+    "max_ts": 7.350061,
+    "median_ts": 6.803298,
+    "min_ts": 6.256535,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 2,
+    "max_ts": 7.731655,
+    "median_ts": 7.6251115,
+    "min_ts": 7.518568,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 2,
+    "max_ts": 7.836648,
+    "median_ts": 7.712906,
+    "min_ts": 7.589164,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 2,
+    "max_ts": 7.844407,
+    "median_ts": 7.8049825,
+    "min_ts": 7.765558,
+    "label": "measured"
+   }
+  }
+ },
+ "bn_tl1": {
+  "T1": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 30.223264,
+    "median_ts": 30.037145,
+    "min_ts": 29.601349,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 30.259236,
+    "median_ts": 30.11869,
+    "min_ts": 29.500674,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 30.133544,
+    "median_ts": 30.133039,
+    "min_ts": 29.783545,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 30.184096,
+    "median_ts": 30.147506,
+    "min_ts": 28.810248,
+    "label": "measured"
+   }
+  },
+  "T4": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 102.19649,
+    "median_ts": 101.38503,
+    "min_ts": 98.404343,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 102.903432,
+    "median_ts": 100.809915,
+    "min_ts": 99.276493,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 99.498473,
+    "median_ts": 99.148319,
+    "min_ts": 96.451453,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 101.221745,
+    "median_ts": 95.365191,
+    "min_ts": 88.282515,
+    "label": "measured"
+   }
+  }
+ },
+ "kai_q4": {
+  "T1": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 32.625691,
+    "median_ts": 32.138809,
+    "min_ts": 30.299671,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 75.841777,
+    "median_ts": 75.375435,
+    "min_ts": 75.323743,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 83.597185,
+    "median_ts": 82.634914,
+    "min_ts": 81.589555,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 86.894461,
+    "median_ts": 86.70195,
+    "min_ts": 86.435686,
+    "label": "measured"
+   }
+  },
+  "T4": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 78.45385,
+    "median_ts": 78.052363,
+    "min_ts": 67.751942,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 267.791722,
+    "median_ts": 266.947675,
+    "min_ts": 250.621183,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 289.808879,
+    "median_ts": 284.256995,
+    "min_ts": 280.558767,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 325.306599,
+    "median_ts": 324.864472,
+    "min_ts": 318.640088,
+    "label": "measured"
+   }
+  }
+ },
+ "kai_tq2": {
+  "T1": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 30.309861,
+    "median_ts": 30.210488,
+    "min_ts": 29.979296,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 45.674063,
+    "median_ts": 44.802605,
+    "min_ts": 44.708301,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 47.277905,
+    "median_ts": 47.163497,
+    "min_ts": 46.536194,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 49.017381,
+    "median_ts": 48.949112,
+    "min_ts": 46.284344,
+    "label": "measured"
+   }
+  },
+  "T4": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 91.649278,
+    "median_ts": 87.049983,
+    "min_ts": 29.7752,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 165.715403,
+    "median_ts": 163.817837,
+    "min_ts": 68.88515,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 178.660837,
+    "median_ts": 174.615866,
+    "min_ts": 97.634174,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 187.887686,
+    "median_ts": 182.500037,
+    "min_ts": 83.221032,
+    "label": "measured"
+   }
+  }
+ },
+ "nokai_q4": {
+  "T1": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 34.727019,
+    "median_ts": 34.086387,
+    "min_ts": 32.463234,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 79.041602,
+    "median_ts": 78.76892,
+    "min_ts": 78.330352,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 96.484818,
+    "median_ts": 95.684176,
+    "min_ts": 95.517515,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 101.000964,
+    "median_ts": 100.418546,
+    "min_ts": 99.469682,
+    "label": "measured"
+   }
+  },
+  "T4": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 91.031241,
+    "median_ts": 86.997923,
+    "min_ts": 47.408034,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 290.760736,
+    "median_ts": 284.857606,
+    "min_ts": 209.982873,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 350.145366,
+    "median_ts": 343.95378,
+    "min_ts": 273.747967,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 381.469278,
+    "median_ts": 372.85687,
+    "min_ts": 323.551907,
+    "label": "measured"
+   }
+  }
+ },
+ "nokai_tq2": {
+  "T1": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 32.263554,
+    "median_ts": 32.229464,
+    "min_ts": 30.889638,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 46.110157,
+    "median_ts": 45.947317,
+    "min_ts": 45.099818,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 47.932402,
+    "median_ts": 47.224002,
+    "min_ts": 43.421364,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 49.324542,
+    "median_ts": 48.807527,
+    "min_ts": 48.746328,
+    "label": "measured"
+   }
+  },
+  "T4": {
+   "N1": {
+    "n_sessions": 3,
+    "max_ts": 94.92302,
+    "median_ts": 92.091903,
+    "min_ts": 89.851207,
+    "label": "measured"
+   },
+   "N8": {
+    "n_sessions": 3,
+    "max_ts": 165.374161,
+    "median_ts": 162.023117,
+    "min_ts": 161.556545,
+    "label": "measured"
+   },
+   "N16": {
+    "n_sessions": 3,
+    "max_ts": 179.746846,
+    "median_ts": 177.049502,
+    "min_ts": 174.305427,
+    "label": "measured"
+   },
+   "N64": {
+    "n_sessions": 3,
+    "max_ts": 186.80612,
+    "median_ts": 185.026252,
+    "min_ts": 184.379292,
+    "label": "measured"
+   }
+  }
+ }
+}

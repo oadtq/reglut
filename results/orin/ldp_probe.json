@@ -1,0 +1,53 @@
+{
+ "label": "measured, 1 thread, bench/ldp_probe_neon.cpp, best of 5 reps per session",
+ "products_per_cycle": {
+  "vlut_block4_mem_partials": {
+   "min": 39.56,
+   "median": 39.574,
+   "max": 39.646,
+   "sessions": 3
+  },
+  "reglut_ldr_q_W8_15KB": {
+   "min": 34.527,
+   "median": 34.786,
+   "max": 34.878,
+   "sessions": 6
+  },
+  "reglut_ldr_q_W8_30KB": {
+   "min": 36.998,
+   "median": 37.2915,
+   "max": 37.495,
+   "sessions": 6
+  },
+  "reglut_ld1x2_W16_30KB": {
+   "min": 36.229,
+   "median": 36.4235,
+   "max": 36.609,
+   "sessions": 6
+  },
+  "vlut_block4_mem_partials_nc128": {
+   "min": 39.578,
+   "median": 39.605,
+   "max": 39.646,
+   "sessions": 3
+  },
+  "vlut_block4_mem_partials_nc1024": {
+   "min": 34.994,
+   "median": 35.009,
+   "max": 35.015,
+   "sessions": 3
+  },
+  "vlut_block4_mem_partials_nc2048": {
+   "min": 34.528,
+   "median": 34.59,
+   "max": 34.603,
+   "sessions": 3
+  },
+  "vlut_block4_mem_partials_nc8192": {
+   "min": 34.422,
+   "median": 34.434,
+   "max": 34.5,
+   "sessions": 3
+  }
+ }
+}

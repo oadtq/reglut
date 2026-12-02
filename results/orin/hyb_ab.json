@@ -1,0 +1,68 @@
+{
+ "label": "measured, Jetson Orin Nano 8GB, llama-bench -n 0 -r 3, CPU only; best = max tokens/s over sessions; model falcon3-1b",
+ "env": [
+  "ARMv8 Processor rev 1 (v8l)",
+  "# R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025",
+  "NV Power Mode: 15W",
+  "1510400",
+  "c++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+  "Linux 5.15.148-tegra aarch64",
+  " 02:12:31 up 4 days,  6:49,  0 users,  load average: 3,51, 4,17, 4,35"
+ ],
+ "tok_s": {
+  "6": {
+   "hyb": {
+    "64": {
+     "best": 201.27,
+     "median": 197.31,
+     "n_sessions": 4
+    },
+    "512": {
+     "best": 184.4,
+     "median": 183.68,
+     "n_sessions": 4
+    }
+   },
+   "hybbal": {
+    "64": {
+     "best": 198.5,
+     "median": 196.82,
+     "n_sessions": 4
+    },
+    "512": {
+     "best": 184.34,
+     "median": 183.02,
+     "n_sessions": 4
+    }
+   }
+  }
+ },
+ "ratios_best": {
+  "6": {
+   "hyb/hybbal": {
+    "64": 1.014,
+    "512": 1.0
+   }
+  }
+ },
+ "ratios_median": {
+  "6": {
+   "hyb/hybbal": {
+    "64": 1.002,
+    "512": 1.004
+   }
+  }
+ },
+ "gops_best": {
+  "6": {
+   "hyb": {
+    "64": 455.9,
+    "512": 417.7
+   },
+   "hybbal": {
+    "64": 449.6,
+    "512": 417.5
+   }
+  }
+ }
+}

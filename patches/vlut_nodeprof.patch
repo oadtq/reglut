@@ -1,0 +1,51 @@
+Opt-in per-node wall-time profiler (env G5_NODEPROF=1) for the Vec-LUT fork; apply after vlut_fork_x86_hook.patch and vlut_local_fixes.patch.
+Used by scripts/x86/raw/nodeprof/run.sh, scripts/x86/fig14.sh and summarized by scripts/x86/nodeprof.py, scripts/x86/fig14.py.
+
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index dad92b73..17144e36 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -13051,6 +13074,25 @@ struct ggml_cplan ggml_graph_plan(const struct ggml_cgraph *cgraph, int n_thread
+     return cplan;
+ }
+ 
++// Opt-in per-node wall-time profile (env G5_NODEPROF=1): thread 0 times each node including its barrier and
++// sums by op name + tensor name with the layer suffix stripped; printed to stderr at exit. Off by default.
++#include <time.h>
++#define G5NP_MAX 256
++static struct { char key[96]; double ns; long n; } g5np[G5NP_MAX];
++static int g5np_cnt = 0, g5np_on = -1;
++static void g5np_dump(void) {
++    double tot = 0; for (int i = 0; i < g5np_cnt; i++) tot += g5np[i].ns;
++    for (int i = 0; i < g5np_cnt; i++)
++        fprintf(stderr, "g5np %-48s %10.1f ms %6.2f%% n=%ld\n", g5np[i].key, g5np[i].ns / 1e6, 100 * g5np[i].ns / tot, g5np[i].n);
++}
++static void g5np_add(const struct ggml_tensor *t, double ns) {
++    char k[96]; int L = snprintf(k, sizeof k, "%s|%s", ggml_op_name(t->op), t->name);
++    for (int i = L - 1; i > 0; i--) { if (k[i] >= '0' && k[i] <= '9') continue; if (k[i] == '-') k[i] = 0; break; }
++    for (int i = 0; i < g5np_cnt; i++) if (!strcmp(g5np[i].key, k)) { g5np[i].ns += ns; g5np[i].n++; return; }
++    if (g5np_cnt < G5NP_MAX) { strcpy(g5np[g5np_cnt].key, k); g5np[g5np_cnt].ns = ns; g5np[g5np_cnt].n = 1; g5np_cnt++; }
++}
++static double g5np_now(void) { struct timespec ts; clock_gettime(CLOCK_MONOTONIC, &ts); return ts.tv_sec * 1e9 + ts.tv_nsec; }
++
+ static thread_ret_t ggml_graph_compute_thread(void *data) {
+     struct ggml_compute_state *state = (struct ggml_compute_state *)data;
+     struct ggml_threadpool *tp = state->threadpool;
+@@ -13070,6 +13112,9 @@ static thread_ret_t ggml_graph_compute_thread(void *data) {
+ 
+     for (int node_n = 0; node_n < cgraph->n_nodes && !tp->abort; node_n++) {
+         struct ggml_tensor *node = cgraph->nodes[node_n];
++        if (g5np_on < 0 && state->ith == 0) { g5np_on = getenv("G5_NODEPROF") != NULL; if (g5np_on) atexit(g5np_dump); }
++        if (g5np_on && state->ith == 0 && node_n == 0 && cgraph->n_nodes > 64) g5np_cnt = 0;  // keep only the last full graph
++        const double g5t0 = (g5np_on && state->ith == 0) ? g5np_now() : 0;
+ 
+         ggml_compute_forward(&params, node);
+ 
+@@ -13079,6 +13124,7 @@ static thread_ret_t ggml_graph_compute_thread(void *data) {
+         }
+ 
+         ggml_barrier(state->threadpool);
++        if (g5np_on && state->ith == 0) g5np_add(node, g5np_now() - g5t0);
+     }
+ 
+     return 0;

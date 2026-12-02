@@ -1,0 +1,19 @@
+# G5_LUT=1 llama-cli -m TQ2_0.gguf -n 40 --temp 0 -no-cnv -t 4 (greedy)
+## The capital of France is
+The capital of France is Paris. Paris is a city in the north of France, and it is known for its beautiful architecture, art, and history. It is also famous for its fashion and cuisine. Paris is a very
+
+
+## Water boils at a temperature of
+Water boils at a temperature of 100°C at standard atmospheric pressure. This is a fundamental property of water, and it is what makes it a suitable solvent for many chemical reactions. However, it is also what makes it a challenge
+
+
+## def fibonacci(n):
+def fibonacci(n): 
+    if n <= 0:
+        return 0
+    elif n == 1:
+        return 1
+    else:
+        return fibonacci(n-1) + fibonacci(n-2
+
+

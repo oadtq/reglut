@@ -1,0 +1,97 @@
+{
+ "label": "measured, Jetson Orin Nano, stream_mt read bandwidth, 512 MB buffer, 7 reps, 3 sessions",
+ "by_threads": {
+  "1": [
+   {
+    "probe": "stream_mt",
+    "threads": 1,
+    "mb": 512,
+    "gb_per_s": 9.018,
+    "chk": 0
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 1,
+    "mb": 512,
+    "gb_per_s": 9.029,
+    "chk": 0
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 1,
+    "mb": 512,
+    "gb_per_s": 9.035,
+    "chk": 0
+   }
+  ],
+  "2": [
+   {
+    "probe": "stream_mt",
+    "threads": 2,
+    "mb": 512,
+    "gb_per_s": 15.768,
+    "chk": 0
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 2,
+    "mb": 512,
+    "gb_per_s": 16.801,
+    "chk": 0
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 2,
+    "mb": 512,
+    "gb_per_s": 17.433,
+    "chk": 0
+   }
+  ],
+  "4": [
+   {
+    "probe": "stream_mt",
+    "threads": 4,
+    "mb": 512,
+    "gb_per_s": 28.881,
+    "chk": 0
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 4,
+    "mb": 512,
+    "gb_per_s": 26.369,
+    "chk": 0
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 4,
+    "mb": 512,
+    "gb_per_s": 23.675,
+    "chk": 0
+   }
+  ],
+  "6": [
+   {
+    "probe": "stream_mt",
+    "threads": 6,
+    "mb": 512,
+    "gb_per_s": 21.984,
+    "chk": 248
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 6,
+    "mb": 512,
+    "gb_per_s": 22.027,
+    "chk": 248
+   },
+   {
+    "probe": "stream_mt",
+    "threads": 6,
+    "mb": 512,
+    "gb_per_s": 21.986,
+    "chk": 248
+   }
+  ]
+ }
+}

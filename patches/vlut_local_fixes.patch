@@ -1,0 +1,207 @@
+diff --git a/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.c b/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.c
+index 99f43196..3f9be40a 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.c
++++ b/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.c
+@@ -14,6 +14,17 @@
+ #include "ggml-impl.h"
+ 
+ 
++
++// LOCAL PROFILING PATCH (reg-lut): runtime ablation mask from env VLUT_ABL.
++// bit0 skip table precompute, bit1 skip lookup+accumulate (int16), bit2 skip int16->int32 flush (+memset),
++// bit3 skip final scale/store, bit4 skip activation quantization (in ggml-cpu.c). Outputs are garbage when set.
++#include <stdlib.h>
++int vlut_abl_mask(void) {
++    static int m = -1;
++    if (m < 0) { const char *e = getenv("VLUT_ABL"); m = e ? atoi(e) : 0; }
++    return m;
++}
++
+ #define UNUSED GGML_UNUSED
+ #define eps 1e-5
+ 
+@@ -1166,6 +1177,7 @@ void ggml_gemm_i2v2_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+ 
+ void ggml_gemm_i2v4_i8v_lut(int ith, int nth, int n, float *restrict s, size_t bs, const void *restrict vx,
+                             const void *restrict vy, int nr, int nc) {
++    const int abl = vlut_abl_mask();
+     UNUSED(ith);
+     UNUSED(nth);
+ 
+@@ -1202,22 +1214,22 @@ void ggml_gemm_i2v4_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+         for (int g = 0; g < group_count; g++) {
+             int pack_cnt = group_size / 4 / tile_size;
+             for (int i = 0; i < pack_cnt; i++) {
+-                MAKE_TABLES_I2S_BLOCK4(g);
++                if (!(abl & 1)) MAKE_TABLES_I2S_BLOCK4(g);
+                 const uint8_t *restrict x_block = (const uint8_t *)vx + (g * group_size / 4 + i * tile_size) * bs;
+-                ADD_TABLE_ENTRIES_BLOCK4(nc);
++                if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK4(nc);
+             }
+-            ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
++            if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
+             memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+         }
+         // group remain
+         if (group_size_remain > 0) {
+             int pack_cnt = group_size_remain / 4 / tile_size;
+             for (int i = 0; i < pack_cnt; i++) {
+-                MAKE_TABLES_I2S_BLOCK4(group_count);
++                if (!(abl & 1)) MAKE_TABLES_I2S_BLOCK4(group_count);
+                 const uint8_t *restrict x_block = (const uint8_t *)vx + (group_count * group_size / 4 + i * tile_size) * bs;
+-                ADD_TABLE_ENTRIES_BLOCK4(nc);
++                if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK4(nc);
+             }
+-            ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
++            if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
+             memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+         }
+     }
+@@ -1229,22 +1241,22 @@ void ggml_gemm_i2v4_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+         for (int g = 0; g < group_count; g++) {
+             int pack_cnt = group_size / 4 / tile_size;
+             for (int i = 0; i < pack_cnt; i++) {
+-                MAKE_TABLES_I2S_BLOCK4(g);
++                if (!(abl & 1)) MAKE_TABLES_I2S_BLOCK4(g);
+                 const uint8_t *restrict x_block = (const uint8_t *)vx + (g * group_size / 4 + i * tile_size) * bs;
+-                ADD_TABLE_ENTRIES_BLOCK4(nc);
++                if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK4(nc);
+             }
+-            ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
++            if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
+             memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+         }
+         // group remain
+         if (group_size_remain > 0) {
+             int pack_cnt = group_size_remain / 4 / tile_size;
+             for (int i = 0; i < pack_cnt; i++) {
+-                MAKE_TABLES_I2S_BLOCK4(group_count);
++                if (!(abl & 1)) MAKE_TABLES_I2S_BLOCK4(group_count);
+                 const uint8_t *restrict x_block = (const uint8_t *)vx + (group_count * group_size / 4 + i * tile_size) * bs;
+-                ADD_TABLE_ENTRIES_BLOCK4(nc);
++                if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK4(nc);
+             }
+-            ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
++            if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
+             memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+         }
+     }
+@@ -1255,7 +1267,7 @@ void ggml_gemm_i2v4_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+         const float scale = sc[r];
+         float *restrict sr = s + r * bs;
+         const int32_t *restrict ss2r = sum_i32 + r * nc;
+-        for (int c = 0; c < nc; c++) {
++        if (!(abl & 8)) for (int c = 0; c < nc; c++) {
+             sr[c] = ss2r[c] * scale;
+         }
+     }
+@@ -1627,6 +1639,7 @@ void ggml_gemm_i1v_i8v_lut(int ith, int nth, int n, float *restrict s, size_t bs
+ // Note: we assume all threads have the same nc here. otherwise, it may cause out-of-bounds errors in the look-up
+ void ggml_gemm_i1v2_i8v_lut(int ith, int nth, int n, float *restrict s, size_t bs, const void *restrict vx,
+                             const void *restrict vy, int nr, int nc) {
++    const int abl = vlut_abl_mask();
+     UNUSED(nth);
+     
+     // nr: src1->ne[1], nc: src0->ne[1]
+@@ -1660,20 +1673,20 @@ void ggml_gemm_i1v2_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+         for (int g = 0; g < group_count; g++) {
+             int pack_cnt = group_size / 5 / tile_size;
+             for (int i = 0; i < pack_cnt; i++) {
+-                MAKE_TABLES_I1_58S_BLOCK2(g);
++                if (!(abl & 1)) MAKE_TABLES_I1_58S_BLOCK2(g);
+                 const uint8_t *restrict x_block = (const uint8_t *)vx + (g * group_size / 5 + i * tile_size) * bs;
+-                ADD_TABLE_ENTRIES_BLOCK2(nc);
++                if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK2(nc);
+             }
+-            ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
++            if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
+             memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+         }
+ 
+         // group remain
+         int pack_cnt = blck_num / tile_size;
+         for (int i = 0; i < pack_cnt; i++) {
+-            MAKE_TABLES_I1_58S_BLOCK2(group_count);
++            if (!(abl & 1)) MAKE_TABLES_I1_58S_BLOCK2(group_count);
+             const uint8_t *restrict x_block = (const uint8_t *)vx + (group_count * group_size / 5 + i * tile_size) * bs;
+-            ADD_TABLE_ENTRIES_BLOCK2(nc);
++            if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK2(nc);
+         }
+         memset(table0, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE);
+         memset(table1, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE);
+@@ -1682,7 +1695,7 @@ void ggml_gemm_i1v2_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+             const uint8_t *restrict x_block = (const uint8_t *)vx + (group_count * group_size / 5 + blck_num + i) * bs - ith * nc;
+             ADD_TABLE_ENTRIES_BLOCK(nc, x_block, table0, sum_i16);
+         }
+-        ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
++        if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, TABLE_ENTRY_SIZE, t);
+         memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+     }
+ 
+@@ -1695,20 +1708,20 @@ void ggml_gemm_i1v2_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+         for (int g = 0; g < group_count; g++) {
+             int pack_cnt = group_size / 5 / tile_size;
+             for (int i = 0; i < pack_cnt; i++) {
+-                MAKE_TABLES_I1_58S_BLOCK2(g);
++                if (!(abl & 1)) MAKE_TABLES_I1_58S_BLOCK2(g);
+                 const uint8_t *restrict x_block = (const uint8_t *)vx + (g * group_size / 5 + i * tile_size) * bs;
+-                ADD_TABLE_ENTRIES_BLOCK2(nc);
++                if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK2(nc);
+             }
+-            ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
++            if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
+             memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+         }
+ 
+         // group remain
+         int pack_cnt = blck_num / tile_size;
+         for (int i = 0; i < pack_cnt; i++) {
+-            MAKE_TABLES_I1_58S_BLOCK2(group_count);
++            if (!(abl & 1)) MAKE_TABLES_I1_58S_BLOCK2(group_count);
+             const uint8_t *restrict x_block = (const uint8_t *)vx + (group_count * group_size / 5 + i * tile_size) * bs;
+-            ADD_TABLE_ENTRIES_BLOCK2(nc);
++            if (!(abl & 2)) ADD_TABLE_ENTRIES_BLOCK2(nc);
+         }
+         memset(table0, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE);
+         memset(table1, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE);
+@@ -1717,7 +1730,7 @@ void ggml_gemm_i1v2_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+             const uint8_t *restrict x_block = (const uint8_t *)vx + (group_count * group_size / 5 + blck_num + i) * bs - ith * nc;
+             ADD_TABLE_ENTRIES_BLOCK(nc, x_block, table0, sum_i16);
+         }
+-        ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
++        if (!(abl & 4)) ACCUMULATE_TABLE_TRANS(sum_i16, sum_i32, nc, entry_tile_remain, entry_tile_count);
+         memset(sum_i16, 0, sizeof(int16_t) * TABLE_ENTRY_SIZE * nc);
+     }
+ 
+@@ -1727,7 +1740,7 @@ void ggml_gemm_i1v2_i8v_lut(int ith, int nth, int n, float *restrict s, size_t b
+         const float scale = sc[r];
+         float *restrict sr = s + r * bs;
+         const int32_t *restrict ss2r = sum_i32 + r * nc;
+-        for (int c = 0; c < nc; c++) {
++        if (!(abl & 8)) for (int c = 0; c < nc; c++) {
+             sr[c] = ss2r[c] * scale;
+         }
+     }
+diff --git a/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.h b/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.h
+index 6e5dae05..a523ecda 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.h
++++ b/ggml/src/ggml-cpu/ggml-cpu-quants-vlut.h
+@@ -19,3 +19,5 @@ void ggml_gemm_i2v16_i8v_lut(int ith, int nth, int n, float* GGML_RESTRICT s, si
+ void ggml_gemm_i1v_i8v_lut(int ith, int nth, int n, float* GGML_RESTRICT s, size_t bs, const void* GGML_RESTRICT vx, const void* GGML_RESTRICT vy, int nr, int nc);
+ void ggml_gemm_i1v2_i8v_lut(int ith, int nth, int n, float* GGML_RESTRICT s, size_t bs, const void* GGML_RESTRICT vx, const void* GGML_RESTRICT vy, int nr, int nc);
+ void ggml_gemm_i1v4_i8v_lut(int ith, int nth, int n, float* GGML_RESTRICT s, size_t bs, const void* GGML_RESTRICT vx, const void* GGML_RESTRICT vy, int nr, int nc);
++
++int vlut_abl_mask(void);
+diff --git a/ggml/src/ggml-cpu/ggml-cpu.c b/ggml/src/ggml-cpu/ggml-cpu.c
+index dad92b73..fbd863ed 100644
+--- a/ggml/src/ggml-cpu/ggml-cpu.c
++++ b/ggml/src/ggml-cpu/ggml-cpu.c
+@@ -7115,7 +7115,7 @@ static void ggml_compute_forward_mul_mat(const struct ggml_compute_params *param
+             for (int64_t i12 = 0; i12 < ne12; ++i12) {
+                 const size_t wdata_size = ((ne11 % TABLE_ENTRY_SIZE) ? ne11 + TABLE_ENTRY_SIZE - (ne11 % TABLE_ENTRY_SIZE): ne11) * ne10;
+                 float *scale = (float *)(wdata + wdata_size);
+-                for (int64_t i11 = ith; i11 < ne11; i11 += nth) {
++                for (int64_t i11 = ith; i11 < ne11 && !(vlut_abl_mask() & 16); i11 += nth) {
+                     int64_t i = i11 / TABLE_ENTRY_SIZE;
+                     int64_t j = i11 % TABLE_ENTRY_SIZE;
+                     quantize_row_i8_v_tile((float *)((char *)src1->data + i13 * nb13 + i12 * nb12 + i11 * nb11),

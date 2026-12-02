@@ -1,0 +1,98 @@
+diff --git a/convert_hf_to_gguf.py b/convert_hf_to_gguf.py
+index 4dc9837a..73c62213 100755
+--- a/convert_hf_to_gguf.py
++++ b/convert_hf_to_gguf.py
+@@ -1876,15 +1876,21 @@ class DeciModel(Model):
+         super().prepare_tensors()
+ 
+ 
+-@Model.register("BitnetForCausalLM")
++@Model.register("BitnetForCausalLM", "BitNetForCausalLM")
+ class BitnetModel(Model):
+     model_arch = gguf.MODEL_ARCH.BITNET
+ 
+     def set_vocab(self):
+-        self._set_vocab_sentencepiece()
++        # 1bitLLM checkpoints ship a SentencePiece model; BitNet b1.58 2B4T uses the Llama 3 BPE tokenizer
++        if (self.dir_model / "tokenizer.model").is_file():
++            self._set_vocab_sentencepiece()
++        else:
++            self._set_vocab_gpt2()
+ 
+     def set_gguf_parameters(self):
+         super().set_gguf_parameters()
++        if self.hparams.get("hidden_act") == "relu2":
++            self.gguf_writer.add_bool("bitnet.ffn_relu_sqr", True)
+         self.gguf_writer.add_rope_scaling_type(gguf.RopeScalingType.LINEAR)
+         self.gguf_writer.add_rope_scaling_factor(1.0)
+ 
+diff --git a/gguf-py/gguf/tensor_mapping.py b/gguf-py/gguf/tensor_mapping.py
+index 617791e2..e28ed32a 100644
+--- a/gguf-py/gguf/tensor_mapping.py
++++ b/gguf-py/gguf/tensor_mapping.py
+@@ -596,10 +596,12 @@ class TensorNameMap:
+ 
+         MODEL_TENSOR.ATTN_SUB_NORM: (
+             "model.layers.{bid}.self_attn.inner_attn_ln",  # bitnet
++            "model.layers.{bid}.self_attn.attn_sub_norm",  # bitnet b1.58 2B4T
+         ),
+ 
+         MODEL_TENSOR.FFN_SUB_NORM: (
+             "model.layers.{bid}.mlp.ffn_layernorm",  # bitnet
++            "model.layers.{bid}.mlp.ffn_sub_norm",  # bitnet b1.58 2B4T
+         ),
+ 
+         MODEL_TENSOR.DEC_ATTN_NORM: (
+diff --git a/src/llama-hparams.h b/src/llama-hparams.h
+index 1fe45410..8b2f4059 100644
+--- a/src/llama-hparams.h
++++ b/src/llama-hparams.h
+@@ -26,6 +26,7 @@ struct llama_hparams_convnext {
+ 
+ struct llama_hparams {
+     bool vocab_only;
++    bool ffn_relu_sqr = false; // BitNet b1.58 2B4T uses squared ReLU in the FFN
+     bool rope_finetuned;
+     bool use_par_res;
+     bool swin_norm;
+diff --git a/src/llama-model-loader.cpp b/src/llama-model-loader.cpp
+index 75073bf6..7c85caf9 100644
+--- a/src/llama-model-loader.cpp
++++ b/src/llama-model-loader.cpp
+@@ -374,6 +374,7 @@ namespace GGUFMeta {
+     }
+ 
+     template bool llama_model_loader::get_key<bool>       (enum llm_kv kid, bool & result,        bool required);
++    template bool llama_model_loader::get_key<bool>       (const std::string & key, bool & result, bool required);
+     template bool llama_model_loader::get_key<float>      (enum llm_kv kid, float & result,       bool required);
+     template bool llama_model_loader::get_key<uint32_t>   (enum llm_kv kid, uint32_t & result,    bool required);
+     template bool llama_model_loader::get_key<std::string>(enum llm_kv kid, std::string & result, bool required);
+diff --git a/src/llama-model.cpp b/src/llama-model.cpp
+index b4a4da4a..b8add196 100644
+--- a/src/llama-model.cpp
++++ b/src/llama-model.cpp
+@@ -1101,9 +1101,11 @@ void llama_model::load_hparams(llama_model_loader & ml) {
+         case LLM_ARCH_BITNET:
+             {
+                 ml.get_key(LLM_KV_ATTENTION_LAYERNORM_RMS_EPS, hparams.f_norm_rms_eps);
++                ml.get_key("bitnet.ffn_relu_sqr", hparams.ffn_relu_sqr, false);
+ 
+                 switch (hparams.n_layer) {
+                     case 26: type = LLM_TYPE_3B; break;
++                    case 30: type = LLM_TYPE_2B; break;
+                     default: type = LLM_TYPE_UNKNOWN;
+                 }
+             } break;
+diff --git a/src/llama.cpp b/src/llama.cpp
+index 8332db99..66ea78e1 100644
+--- a/src/llama.cpp
++++ b/src/llama.cpp
+@@ -6897,7 +6897,7 @@ struct llm_build_context {
+                     model.layers[il].ffn_gate, NULL, model.layers[il].ffn_gate_scale,
+                     NULL,                      NULL, NULL,
+                     NULL,
+-                    LLM_FFN_SILU, LLM_FFN_PAR, cb, il);
++                    hparams.ffn_relu_sqr ? LLM_FFN_RELU_SQR : LLM_FFN_SILU, LLM_FFN_PAR, cb, il);
+             cb(cur, "ffn_sub_out", il);
+ 
+             cur = llm_build_norm(ctx0, cur, hparams,

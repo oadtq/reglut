@@ -1,0 +1,19 @@
+{
+ "label": "measured, i7-1265U WSL2, 2T, Falcon3-1B, llama-bench -p 8 -r 20, G5_NODEPROF (last graph only, thread-0 wall time per node incl. barrier), fraction of node time; median of 3 runs; reg-lut G5_W=8 G5_GT=10",
+ "share0": {
+  "attention": 0.015,
+  "lm_head": 0.162,
+  "other": 0.014,
+  "ternary": 0.798,
+  "total_ms": 70.3,
+  "tps": 116.7
+ },
+ "share3": {
+  "attention": 0.018,
+  "lm_head": 0.185,
+  "other": 0.016,
+  "ternary": 0.783,
+  "total_ms": 61.6,
+  "tps": 128.7
+ }
+}

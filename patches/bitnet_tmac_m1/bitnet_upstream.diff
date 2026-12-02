@@ -1,0 +1,172 @@
+diff --git a/include/kernel_config.ini b/include/kernel_config.ini
+index 46468bf..b9fb094 100644
+--- a/include/kernel_config.ini
++++ b/include/kernel_config.ini
+@@ -1,21 +1,28 @@
+ [Kernels_0]
+-m = 3200
+-k = 8640
+-bm = 160
+-bk = 96
++m = 8192
++k = 2048
++bm = 256
++bk = 128
+ bmm = 32
+ 
+ [Kernels_1]
+-m = 3200
+-k = 3200
+-bm = 320
+-bk = 96
+-bmm = 32
++m = 2048
++k = 8192
++bm = 128
++bk = 64
++bmm = 64
+ 
+ [Kernels_2]
+-m = 8640
+-k = 3200
+-bm = 320
+-bk = 96
++m = 1024
++k = 2048
++bm = 256
++bk = 128
+ bmm = 32
+ 
++[Kernels_3]
++m = 2048
++k = 2048
++bm = 128
++bk = 64
++bmm = 64
++
+diff --git a/src/ggml-bitnet-lut.cpp b/src/ggml-bitnet-lut.cpp
+index 676351d..3f1c30a 100644
+--- a/src/ggml-bitnet-lut.cpp
++++ b/src/ggml-bitnet-lut.cpp
+@@ -66,7 +66,7 @@ size_t ggml_bitnet_mul_mat_get_wsize(const struct ggml_tensor * src0, const stru
+     const size_t ne11 = src1->ne[1];
+     const int bits = ggml_bitnet_get_type_bits(src0->type);
+ 
+-    size_t wsize = ne10 * ne11 * 15 * sizeof(int8_t) + 1 * ne11 * 2 * sizeof(bitnet_float_type);
++    size_t wsize = ne10 * ne11 * 16 * sizeof(int8_t)  /* LOCAL FIX: LUT is 16*K bytes (was 15, overran lut_scales) */ + 1 * ne11 * 2 * sizeof(bitnet_float_type);
+     if (sizeof(bitnet_float_type) == 2) {
+         wsize += std::max(ne10, ne01) * ne11 * sizeof(bitnet_float_type);
+     }
+@@ -105,31 +105,27 @@ void ggml_bitnet_mul_mat(const struct ggml_compute_params * params, struct ggml_
+     const size_t wsize_per_thread = ggml_bitnet_mul_mat_get_wsize(src0, src1, dst);
+ 
+     int8_t  * qlut  = (int8_t  *)(wdata);
+-    bitnet_float_type * lut_scales = (bitnet_float_type *)(qlut + ne10 * ne11 * 15);
++    bitnet_float_type * lut_scales = (bitnet_float_type *)(qlut + ne10 * ne11 * 16);
+     bitnet_float_type * lut_biases = (bitnet_float_type *)(lut_scales + ne11);
+ 
++    // LOCAL FIX: upstream calls undefined ggml_bitnet_mul_mat_task_{init,compute};
++    // drive the generated ggml_preprocessor / ggml_qgemm_lut (one BM-row tile per call) instead.
+     if (ith == 0) {
+-        ggml_bitnet_mul_mat_task_init(
+-            (void *)((char *)src1->data),
+-            (void *)qlut,
+-            (void *)lut_scales,
+-            (void *)lut_biases,
+-            ne10, ne00, ne11, bits);
++        ggml_preprocessor((int)ne01, (int)ne00, (void *)src1->data, (void *)lut_scales, (void *)qlut);
+     }
+-
+-    // barrier
+     if (nth > 1) {
+         ggml_barrier(params->threadpool);
+     }
+-
+-    ggml_bitnet_mul_mat_task_compute(
+-        (void *)extra->qweights,
+-        (void *)extra->scales,
+-        (void *)qlut,
+-        (void *)lut_scales,
+-        (void *)lut_biases,
+-        (void *)((char *)dst->data),
+-        ne10, ne00, ne11, bits);
++    {
++        const int n_tile = extra->n_tile_num;
++        const int bm = (int)(ne01 / n_tile);
++        for (int t = ith; t < n_tile; t += nth) {
++            ggml_qgemm_lut((int)ne01, (int)ne00,
++                (void *)(extra->qweights + (size_t)t * bm * ne00 / 4),
++                (void *)qlut, (void *)extra->scales, (void *)lut_scales,
++                (void *)((bitnet_float_type *)dst->data + (size_t)t * bm));
++        }
++    }
+ }
+ 
+ #endif
+diff --git a/utils/codegen_tl1.py b/utils/codegen_tl1.py
+index 4c2e7dd..3520609 100644
+--- a/utils/codegen_tl1.py
++++ b/utils/codegen_tl1.py
+@@ -321,7 +321,7 @@ void preprocessor_k(void* B, void* LUT_Scales, void* QLUT) {{\n\
+ def gen_transform_code(kernel_shape):
+     kernel_code = "\n\
+ void ggml_bitnet_transform_tensor(struct ggml_tensor * tensor) {\n\
+-    if (!(is_type_supported(tensor->type) && tensor->backend == GGML_BACKEND_TYPE_CPU && tensor->extra == nullptr)) {\n\
++    if (!(is_type_supported(tensor->type) && tensor->extra == nullptr)) {\n\
+         return;\n\
+     }\n\
+ \n\
+@@ -378,7 +378,11 @@ if __name__ == "__main__":
+         "Llama3-8B-1.58-100B-tokens"        : [[14336, 4096],
+                                                [4096, 14336],
+                                                [1024, 4096],
+-                                               [4096, 4096]] 
++                                               [4096, 4096]],
++        "Falcon3-1B-Instruct-1.58bit"       : [[8192, 2048],
++                                               [2048, 8192],
++                                               [1024, 2048],
++                                               [2048, 2048]]
+     }
+     
+     parser = argparse.ArgumentParser(description='gen impl')
+diff --git a/utils/convert-hf-to-gguf-bitnet.py b/utils/convert-hf-to-gguf-bitnet.py
+index b11e831..b1aaa97 100644
+--- a/utils/convert-hf-to-gguf-bitnet.py
++++ b/utils/convert-hf-to-gguf-bitnet.py
+@@ -866,11 +866,20 @@ class LlamaModel(Model):
+ 
+                 i2_scale = None
+                 if self.ftype != gguf.GGMLQuantizationType.F32 and extra_f16 and not extra_f32:
+-                    if self.ftype == gguf.GGMLQuantizationType.TL1 and suit_i2:
++                    if self.ftype == gguf.GGMLQuantizationType.I2_S and suit_i2:
++                        # LOCAL FIX: LlamaModel (Falcon3) had no I2_S branch; data here is t/weight_scale, so
++                        # the first nonzero |w| = 1/weight_scale = the scale the C quantize_i2_s would pick
++                        data = quantize_to_i2_s(data)
++                        data_qtype = gguf.GGMLQuantizationType.I2_S
++                    elif self.ftype == gguf.GGMLQuantizationType.TL1 and suit_i2:
+                         data, i2_scale = transform_to_tl1(data)
+                         assert data.dtype == np.uint8
+                         assert i2_scale.dtype == np.float32
+                         data_qtype = gguf.GGMLQuantizationType.TL1
++                        # LOCAL FIX: the runtime (ggml_bitnet_transform_tensor, ggml_nbytes) expects the f32 scale
++                        # appended to the packed data (+32 bytes), not a separate *_scale tensor
++                        data = np.concatenate([data.reshape(-1), np.frombuffer(np.float32(i2_scale).tobytes() + b'\0' * 28, dtype=np.uint8)])
++                        i2_scale = None
+                     elif self.ftype == gguf.GGMLQuantizationType.TL2 and suit_i2:
+                         data, i2_scale = transform_to_tl2(data)
+                         assert data.dtype == np.uint8
+@@ -894,6 +903,14 @@ class LlamaModel(Model):
+                         data_qtype = gguf.GGMLQuantizationType.F32
+ 
+                 shape = data_shape
++                # LOCAL ADDITION: DONOR_GGUF=<path> replaces token_embd/output with the donor's tensors (same bytes
++                # and quant type), so every format under test shares identical non-ternary tensors
++                import os as _os
++                if _os.environ.get("DONOR_GGUF") and new_name in ("token_embd.weight", "output.weight"):
++                    if not hasattr(self, "_donor"):
++                        self._donor = {t.name: t for t in gguf.GGUFReader(_os.environ["DONOR_GGUF"]).tensors}
++                    dt = self._donor[new_name]
++                    data, data_qtype, shape = np.asarray(dt.data), dt.tensor_type, [int(x) for x in reversed(dt.shape)]
+                 # shape = gguf.quant_shape_from_byte_shape(data.shape, data_qtype) if data.dtype == np.uint8 else data.shape
+                 # reverse shape to make it similar to the internal ggml dimension order
+                 shape_str = f"{{{', '.join(str(n) for n in reversed(shape))}}}"

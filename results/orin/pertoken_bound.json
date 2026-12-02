@@ -1,0 +1,13 @@
+{
+ "label": "calculated: ceiling for any method that runs N tokens as N single-token forwards (bitnet.cpp TL1, T-MAC) on Jetson Orin Nano, Falcon3-1B",
+ "bytes_per_token_GB": 0.517,
+ "note": "TQ2_0.gguf 668.2 MB minus token embedding (131072 x 2048 q4_K = 151 MB, one row read per token)",
+ "best_bandwidth_GB_s": 29.3,
+ "ceiling_tok_s": 56.7,
+ "reg_lut_gt16_6T_tok_s": {
+  "N4": 62.3,
+  "N8": 114.2,
+  "N64": 147.0,
+  "N512": 184.3
+ }
+}

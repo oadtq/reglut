@@ -1,0 +1,129 @@
+{
+ "label": "measured, i7-1265U under WSL2, 2 threads unpinned; package power and relative clock are Windows-side counters; prefill of 512 tokens, tokens/s",
+ "cells": {
+  "q4_0": {
+   "median": 29.322,
+   "min": 29.277,
+   "max": 29.451,
+   "sessions": [
+    29.451,
+    29.322,
+    29.277
+   ],
+   "pkg_W": 12.6,
+   "rel_clock": 148
+  },
+  "tq2": {
+   "median": 34.007,
+   "min": 33.937,
+   "max": 35.8,
+   "sessions": [
+    34.007,
+    33.937,
+    35.8
+   ],
+   "pkg_W": 13.2,
+   "rel_clock": 153
+  },
+  "rl16": {
+   "median": 66.001,
+   "min": 61.496,
+   "max": 68.103,
+   "sessions": [
+    61.496,
+    68.103,
+    66.001
+   ],
+   "pkg_W": 14.5,
+   "rel_clock": 171
+  },
+  "i2s": {
+   "median": 44.104,
+   "min": 43.997,
+   "max": 46.005,
+   "sessions": [
+    46.005,
+    44.104,
+    43.997
+   ],
+   "pkg_W": 13.5,
+   "rel_clock": 153
+  },
+  "rl8": {
+   "median": 53.809,
+   "min": 52.521,
+   "max": 54.191,
+   "sessions": [
+    52.521,
+    53.809,
+    54.191
+   ],
+   "pkg_W": 14.1,
+   "rel_clock": 167
+  },
+  "vlut4": {
+   "median": 56.693,
+   "min": 54.909,
+   "max": 56.809,
+   "sessions": [
+    56.693,
+    56.809,
+    54.909
+   ],
+   "pkg_W": 13.7,
+   "rel_clock": 167
+  }
+ },
+ "ratios": {
+  "best_reglut_over_tq2": {
+   "median": 1.844,
+   "min": 1.808,
+   "max": 2.007,
+   "sessions": [
+    1.808,
+    2.007,
+    1.844
+   ]
+  },
+  "best_reglut_over_vlut4": {
+   "median": 1.199,
+   "min": 1.085,
+   "max": 1.202,
+   "sessions": [
+    1.085,
+    1.199,
+    1.202
+   ]
+  },
+  "best_reglut_over_i2s": {
+   "median": 1.5,
+   "min": 1.337,
+   "max": 1.544,
+   "sessions": [
+    1.337,
+    1.544,
+    1.5
+   ]
+  },
+  "best_reglut_over_q4_0": {
+   "median": 2.254,
+   "min": 2.088,
+   "max": 2.323,
+   "sessions": [
+    2.088,
+    2.323,
+    2.254
+   ]
+  },
+  "best_reglut_over_best_published": {
+   "median": 1.199,
+   "min": 1.085,
+   "max": 1.202,
+   "sessions": [
+    1.085,
+    1.199,
+    1.202
+   ]
+  }
+ }
+}

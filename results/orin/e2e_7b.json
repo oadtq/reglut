@@ -1,0 +1,120 @@
+{
+ "label": "measured, Jetson Orin Nano 8GB, llama-bench -n 0 -r 3, CPU only; best = max tokens/s over sessions; model falcon3-1b",
+ "env": [
+  "ARMv8 Processor rev 1 (v8l)",
+  "# R36 (release), REVISION: 4.3, GCID: 38968081, BOARD: generic, EABI: aarch64, DATE: Wed Jan  8 01:49:37 UTC 2025",
+  "NV Power Mode: 15W",
+  "1510400",
+  "c++ (Ubuntu 11.4.0-1ubuntu1~22.04) 11.4.0",
+  "Linux 5.15.148-tegra aarch64",
+  " 00:37:44 up  5:15,  0 users,  load average: 5,34, 5,02, 3,71"
+ ],
+ "tok_s": {
+  "6": {
+   "q4": {
+    "1": {
+     "best": 5.81,
+     "median": 5.62,
+     "n_sessions": 2
+    },
+    "8": {
+     "best": 18.74,
+     "median": 18.61,
+     "n_sessions": 2
+    },
+    "64": {
+     "best": 23.67,
+     "median": 23.64,
+     "n_sessions": 2
+    },
+    "512": {
+     "best": 23.69,
+     "median": 23.64,
+     "n_sessions": 2
+    }
+   },
+   "reg16": {
+    "1": {
+     "best": 8.22,
+     "median": 8.2,
+     "n_sessions": 2
+    },
+    "8": {
+     "best": 25.46,
+     "median": 24.26,
+     "n_sessions": 2
+    },
+    "64": {
+     "best": 27.15,
+     "median": 27.14,
+     "n_sessions": 2
+    },
+    "512": {
+     "best": 33.96,
+     "median": 33.82,
+     "n_sessions": 2
+    }
+   },
+   "tq2": {
+    "1": {
+     "best": 8.25,
+     "median": 8.24,
+     "n_sessions": 2
+    },
+    "8": {
+     "best": 11.1,
+     "median": 11.09,
+     "n_sessions": 2
+    },
+    "64": {
+     "best": 11.56,
+     "median": 11.5,
+     "n_sessions": 2
+    },
+    "512": {
+     "best": 11.5,
+     "median": 11.49,
+     "n_sessions": 2
+    }
+   }
+  }
+ },
+ "ratios_best": {
+  "6": {
+   "reg16/q4": {
+    "1": 1.414,
+    "8": 1.359,
+    "64": 1.147,
+    "512": 1.433
+   },
+   "reg16/tq2": {
+    "1": 0.997,
+    "8": 2.295,
+    "64": 2.348,
+    "512": 2.953
+   }
+  }
+ },
+ "gops_best": {
+  "6": {
+   "q4": {
+    "1": 13.2,
+    "8": 42.5,
+    "64": 53.6,
+    "512": 53.7
+   },
+   "reg16": {
+    "1": 18.6,
+    "8": 57.7,
+    "64": 61.5,
+    "512": 76.9
+   },
+   "tq2": {
+    "1": 18.7,
+    "8": 25.1,
+    "64": 26.2,
+    "512": 26.0
+   }
+  }
+ }
+}
