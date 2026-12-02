@@ -1102,3 +1102,6 @@ Source: `results/8elite/phone_summary.json` (sections `session5_falcon1b` and `s
   - T6 N16 only: TQ2_0 127.6, Vec-LUT 136.1.
 - Ratios (calculated): Q4_0 without/with i8mm is 0.80–0.87 across all cells. RegLUT over Q4_0 without i8mm at N512 is 1.12 at T1 and 1.19 at T6. RegLUT over Q4_0 with i8mm at N64 is 1.02 at T1 and 1.02 at T6.
 - BitNet b1.58 2B4T prefill, p512 T6 (measured): RegLUT 151.2, Q4_0 149.4, Vec-LUT 122.0, TQ2_0 67.6. RegLUT over Q4_0 is 1.01, within noise.
+- Session 7, Falcon3-3B and 7B, p512 T6, 2 interleaved sessions, median (measured, `results/8elite/phone_summary.json` key `session7_falcon3b7b`, raw `scripts/android/raw/s7`). Q4_0 and I2_V_4 were requantized on the phone from TQ2_0; sha256 matches the Mac files.
+  - 3B: RegLUT 144.2, Q4_0 (i8mm) 151.8, Q4_0 (no i8mm) 120.7, Vec-LUT 121.4, TQ2_0 61.7. RegLUT over them (calculated): 0.95, 1.19, 1.19, 2.34.
+  - 7B: RegLUT 55.2, Q4_0 (i8mm) 54.3, Q4_0 (no i8mm) 42.7, Vec-LUT 48.6, TQ2_0 23.3. RegLUT over them (calculated): 1.02 (tie, inside the spread), 1.29, 1.14, 2.37.

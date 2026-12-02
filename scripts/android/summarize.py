@@ -57,6 +57,7 @@ def cells_of(pat):
         xs = list(v.values()); v['median'] = round(st.median(xs), 2); v['min'] = round(min(xs), 2); v['max'] = round(max(xs), 2)
     return dict(sorted(c.items()))
 s5, s6 = cells_of(RAW / 's5' / '*_t*_s*.csv'), cells_of(RAW / 's6' / '*_t*_s*.csv')
+s7 = cells_of(RAW / 's7' / '*_t*_s*.csv')  # session 7: Falcon3-3B (f3*) and 7B (f7*), p512 T6
 
 
 def ppl(f):
@@ -79,6 +80,7 @@ out = {
     'session5_falcon1b': {'kernels': {'q4': 'Q4_0 main 56eea9e, i8mm build', 'q4n': 'Q4_0 main 56eea9e, armv8.2-a+dotprod+fp16 (no i8mm)',
                                       'reg': 'RegLUT GT16 G5_SHARE=3 G5_DYN=1', 'tq2': 'TQ2_0 (fork)', 'vlut': 'Vec-LUT I2_V_4'}, 'cells': s5},
     'session6_bitnet2b4t': {'kernels': 'all from the patched fork 7a813d9c (b2q4 = Q4_0 with G5_LUT=0)', 'cells': s6},
+    'session7_falcon3b7b': {'kernels': 'same as session 5; f3 = Falcon3-3B, f7 = Falcon3-7B; Q4_0 and I2_V_4 requantized on the phone from TQ2_0 (sha256 matches the Mac files)', 'cells': s7},
     'ppl_wikitext2_10chunks_c512': {'tq2_t4': ppl(RAW / 'dyn' / 'ppl_tq2.log'), 'reg_t8': ppl(RAW / 's3' / 'ppl_reg_t8.log'),
                                     'q4_t8': ppl(RAW / 's4' / 'ppl_q4_t8.log')},
 }
