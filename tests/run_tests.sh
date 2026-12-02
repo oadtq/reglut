@@ -16,6 +16,7 @@ rc=0
 run() { ./build/test_reglut "$NC" "$SEED" > build/out.txt; st=$?; tail -n 4 build/out.txt; return $st; }  # keep the test's own exit status
 for v in $VARS; do (export G5_LUT=1 G5_SHARE=$v; run) || rc=1; done
 [ "$SDOT" = 1 ] && { (export G5_LUT=2; run) || rc=1; }
+[ "$(uname -m)" = x86_64 ] && [ "$SDOT" = 1 ] && { (export G5_LUT=2 G5_SDOT_NV=1; run) || rc=1; }  # same dot kernel without VNNI
 case "$(uname -m)" in arm64|aarch64) (export G5_LUT=2 G5_SHARE=1; run) || rc=1 ;; esac  # NEON SDOT with shared quantization
 [ $rc = 0 ] && echo "ALL PASS" || echo "SOME FAILED"
 exit $rc

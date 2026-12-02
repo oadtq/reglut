@@ -15,7 +15,11 @@
 #ifdef __linux__
 #include <pthread.h>
 #include <sched.h>
+#ifdef __ANDROID__
+static void pin(int c) { cpu_set_t s; CPU_ZERO(&s); CPU_SET(c, &s); sched_setaffinity(0, sizeof(s), &s); }
+#else
 static void pin(int c) { cpu_set_t s; CPU_ZERO(&s); CPU_SET(c, &s); pthread_setaffinity_np(pthread_self(), sizeof(s), &s); }
+#endif
 static const char* PINNED = "true";
 #else
 static void pin(int) {}

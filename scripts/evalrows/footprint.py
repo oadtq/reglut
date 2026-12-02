@@ -9,7 +9,8 @@ import platform, subprocess, time, os, re, sys, json
 H = os.path.dirname(os.path.abspath(__file__)); B = H + '/../../third_party/vlut/' + (os.environ.get('BDIR') or ('build-gt16' if os.environ.get('GT16') else 'build-tools')) + '/bin'; D = os.path.expanduser(os.environ.get('D') or '~/ternary_models/' + os.environ.get('MODEL', 'falcon3-1b'))
 LOCK = os.environ.get('BENCHLOCK', H + '/../benchlock.py'); OD = H + '/raw/' + os.environ.get('OUT', 'foot'); os.makedirs(OD, exist_ok=True)
 MAC = platform.system() == 'Darwin'; TFLAG = '-l' if MAC else '-v'; T = os.environ.get('THREADS', '4')
-cfgs = {'tq2': ('TQ2_0', {'G5_LUT': '0'}), 'vlut': ('I2_V_4', {'G5_LUT': '0'}), 'reg': ('TQ2_0', {'G5_LUT': '1', 'G5_SHARE': '3'}), 'sdot': ('TQ2_0', {'G5_LUT': '2'})}
+cfgs = {'tq2': ('TQ2_0', {'G5_LUT': '0'}), 'vlut': ('I2_V_4', {'G5_LUT': '0'}), 'reg': ('TQ2_0', {'G5_LUT': '1', 'G5_SHARE': '3'}), 'sdot': ('TQ2_0', {'G5_LUT': '2'}),
+        'drop': ('TQ2_0', {'G5_LUT': '1', 'G5_SHARE': '3', 'G5_DROP': '1', 'G5_MIN_N': '1'})}  # drop: run with BDIR=build-drop
 reps = int(sys.argv[1]) if len(sys.argv) > 1 else 3
 out = {}
 for rep in range(reps):

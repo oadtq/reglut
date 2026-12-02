@@ -1,0 +1,30 @@
+s1 ghz 4.607 probe rmw threads 1 buf_kb 32 bytes_per_cycle_per_thread_median 56.82
+s1 ghz 4.607 probe rmw threads 2 buf_kb 32 bytes_per_cycle_per_thread_median 53.89
+s1 ghz 4.607 probe rmw threads 1 buf_kb 196 bytes_per_cycle_per_thread_median 34.34
+s1 ghz 4.607 probe rmw threads 2 buf_kb 196 bytes_per_cycle_per_thread_median 31.97
+s1 ghz 4.607 probe rmw threads 1 buf_kb 590 bytes_per_cycle_per_thread_median 32.75
+s1 ghz 4.607 probe rmw threads 2 buf_kb 590 bytes_per_cycle_per_thread_median 31.71
+s1 ghz 4.607 probe rmw threads 1 buf_kb 2048 bytes_per_cycle_per_thread_median 13.83
+s1 ghz 4.607 probe rmw threads 2 buf_kb 2048 bytes_per_cycle_per_thread_median 12.57
+s1 ghz 4.607 probe lookup threads 1 lookups_per_ns_per_thread_median 4.070
+s1 ghz 4.607 probe lookup threads 2 lookups_per_ns_per_thread_median 3.583
+s2 ghz 4.625 probe rmw threads 1 buf_kb 32 bytes_per_cycle_per_thread_median 65.77
+s2 ghz 4.625 probe rmw threads 2 buf_kb 32 bytes_per_cycle_per_thread_median 65.22
+s2 ghz 4.625 probe rmw threads 1 buf_kb 196 bytes_per_cycle_per_thread_median 33.89
+s2 ghz 4.625 probe rmw threads 2 buf_kb 196 bytes_per_cycle_per_thread_median 33.40
+s2 ghz 4.625 probe rmw threads 1 buf_kb 590 bytes_per_cycle_per_thread_median 30.34
+s2 ghz 4.625 probe rmw threads 2 buf_kb 590 bytes_per_cycle_per_thread_median 32.55
+s2 ghz 4.625 probe rmw threads 1 buf_kb 2048 bytes_per_cycle_per_thread_median 12.54
+s2 ghz 4.625 probe rmw threads 2 buf_kb 2048 bytes_per_cycle_per_thread_median 12.53
+s2 ghz 4.625 probe lookup threads 1 lookups_per_ns_per_thread_median 3.576
+s2 ghz 4.625 probe lookup threads 2 lookups_per_ns_per_thread_median 3.510
+s3 ghz 4.541 probe rmw threads 1 buf_kb 32 bytes_per_cycle_per_thread_median 68.26
+s3 ghz 4.541 probe rmw threads 2 buf_kb 32 bytes_per_cycle_per_thread_median 66.86
+s3 ghz 4.541 probe rmw threads 1 buf_kb 196 bytes_per_cycle_per_thread_median 34.09
+s3 ghz 4.541 probe rmw threads 2 buf_kb 196 bytes_per_cycle_per_thread_median 31.21
+s3 ghz 4.541 probe rmw threads 1 buf_kb 590 bytes_per_cycle_per_thread_median 28.55
+s3 ghz 4.541 probe rmw threads 2 buf_kb 590 bytes_per_cycle_per_thread_median 27.19
+s3 ghz 4.541 probe rmw threads 1 buf_kb 2048 bytes_per_cycle_per_thread_median 14.04
+s3 ghz 4.541 probe rmw threads 2 buf_kb 2048 bytes_per_cycle_per_thread_median 12.51
+s3 ghz 4.541 probe lookup threads 1 lookups_per_ns_per_thread_median 3.981
+s3 ghz 4.541 probe lookup threads 2 lookups_per_ns_per_thread_median 3.549

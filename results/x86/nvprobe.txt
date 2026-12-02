@@ -1,0 +1,10 @@
+clock_GHz 4.419 nvstep_per_s 4.08e+09 per_cycle 0.923
+clock_GHz 4.233 nvstep_per_s 4.078e+09 per_cycle 0.963
+clock_GHz 4.619 nvstep_per_s 4.304e+09 per_cycle 0.932
+clock_GHz 4.561 nvstep_per_s 4.116e+09 per_cycle 0.903
+clock_GHz 4.453 nvstep_per_s 4.127e+09 per_cycle 0.927
+clock_GHz 4.558 nvstep_per_s 4.321e+09 per_cycle 0.948
+clock_GHz 4.568 nvstep_per_s 4.128e+09 per_cycle 0.904
+clock_GHz 4.675 nvstep_per_s 4.048e+09 per_cycle 0.866
+clock_GHz 4.711 nvstep_per_s 4.124e+09 per_cycle 0.875
+clock_GHz 4.507 nvstep_per_s 4.11e+09 per_cycle 0.912

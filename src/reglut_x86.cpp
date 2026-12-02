@@ -249,11 +249,11 @@ inline int32_t hsum(__m256i v) {
     s = _mm_add_epi32(s, _mm_shuffle_epi32(s, 0xb1));
     return _mm_cvtsi128_si32(s);
 }
-template <int RR, int NT>
+template <int RR, int NT, bool NV>
 __attribute__((target("avxvnni"))) inline void sdot_blk(const uint8_t* __restrict Wp, size_t ws, const int8_t* __restrict XT, size_t xs, int K, int32_t* out) {
     __m256i acc[RR][NT];
     for (int r = 0; r < RR; r++) for (int n = 0; n < NT; n++) acc[r][n] = _mm256_setzero_si256();
-    const __m256i m3 = _mm256_set1_epi8(3);
+    const __m256i m3 = _mm256_set1_epi8(3), one16 = _mm256_set1_epi16(1);
     for (int k = 0; k < K; k += 128) {
         __m256i p[RR];
         for (int r = 0; r < RR; r++) p[r] = _mm256_loadu_si256((const __m256i*)(Wp + r * ws + k / 4));
@@ -266,20 +266,23 @@ __attribute__((target("avxvnni"))) inline void sdot_blk(const uint8_t* __restric
             for (int n = 0; n < NT; n++) {
                 __m256i a = _mm256_loadu_si256((const __m256i*)(XT + n * xs + k + 32 * s));
 #pragma GCC unroll 8
-                for (int r = 0; r < RR; r++) acc[r][n] = _mm256_dpbusd_avx_epi32(acc[r][n], w[r], a);
+                for (int r = 0; r < RR; r++) {
+                    if (NV) acc[r][n] = _mm256_add_epi32(acc[r][n], _mm256_madd_epi16(_mm256_maddubs_epi16(w[r], a), one16));  // AVX2 only: no VNNI
+                    else acc[r][n] = _mm256_dpbusd_avx_epi32(acc[r][n], w[r], a);
+                }
             }
         }
     }
     for (int r = 0; r < RR; r++) for (int n = 0; n < NT; n++) out[r * NT + n] = hsum(acc[r][n]);
 }
-template <int RR, int NT>
+template <int RR, int NT, bool NV = false>
 __attribute__((target("avxvnni"))) void sdot_run(SPacked* p, int ith, int nth, int M, int K, int N, int NP, const int8_t* XT, const int32_t* S, const float* xs, float* dst, size_t nb1) {
     const int rbs = M / RR;
     const int rb0 = (int)((long)rbs * ith / nth), rb1 = (int)((long)rbs * (ith + 1) / nth);
     int32_t o[RR * NT];
     for (int tg = 0; tg < NP; tg += NT)
         for (int rb = rb0; rb < rb1; rb++) {
-            sdot_blk<RR, NT>(p->w.data() + (size_t)rb * RR * p->ws, p->ws, XT + (size_t)tg * K, K, K, o);
+            sdot_blk<RR, NT, NV>(p->w.data() + (size_t)rb * RR * p->ws, p->ws, XT + (size_t)tg * K, K, K, o);
             for (int r = 0; r < RR; r++) {
                 const int row = rb * RR + r;
                 for (int n = tg; n < std::min(N, tg + NT); n++)
@@ -293,6 +296,8 @@ int sdot_mul_mat(int ith, int nth, const void* wd, int M, int K, const float* sr
     static int var = -1;
     if (var < 0) { const char* e = getenv("G5_SDOT_VAR"); var = e ? atoi(e) : 0; }
     const int NT = var == 1 ? 4 : var == 2 ? 2 : 4;
+    static int nv = -1;
+    if (nv < 0) { const char* e = getenv("G5_SDOT_NV"); nv = e ? atoi(e) : 0; }
     const int NP = (N + 7) / 8 * 8;
     thread_local std::vector<int8_t> XT;
     thread_local std::vector<float> xs;
@@ -309,6 +314,7 @@ int sdot_mul_mat(int ith, int nth, const void* wd, int M, int K, const float* sr
     (void)NT;
     if (var == 1) sdot_run<4, 4>(p, ith, nth, M, K, N, NP, XT.data(), S.data(), xs.data(), dst, nb1);
     else if (var == 2) sdot_run<4, 2>(p, ith, nth, M, K, N, NP, XT.data(), S.data(), xs.data(), dst, nb1);
+    else if (nv) sdot_run<2, 4, true>(p, ith, nth, M, K, N, NP, XT.data(), S.data(), xs.data(), dst, nb1);  // G5_SDOT_NV=1: same kernel without VNNI
     else sdot_run<2, 4>(p, ith, nth, M, K, N, NP, XT.data(), S.data(), xs.data(), dst, nb1);
     return 1;
 }

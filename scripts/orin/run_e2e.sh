@@ -16,7 +16,7 @@
 # Config order is reversed on even sessions. Env: MODEL (default falcon3-1b), OUT (raw subdir), NS (llama-bench -p list), CFGS.
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; R="$HERE/../.."; F=$R/third_party/vlut/build-tools/bin; Q=$R/third_party/llamacpp_main/build/bin
-G=$R/third_party/vlut/build-gt16/bin; H2=$R/third_party/vlut/build-hyb/bin; I=$R/third_party/bitnet_main/build-i2s/bin; D=~/ternary_models/${MODEL:-falcon3-1b}; O="$HERE/raw/${OUT:-e2e}"; mkdir -p "$O"; LOCK="python3 $R/scripts/benchlock.py"
+G=$R/third_party/vlut/build-gt16/bin; H2=$R/third_party/vlut/build-hyb/bin; I=$R/third_party/bitnet_main/build-i2s/bin; D=${REGLUT_MODELS:-$HOME/ternary_models}/${MODEL:-falcon3-1b}; O="$HERE/raw/${OUT:-e2e}"; mkdir -p "$O"; LOCK="python3 $R/scripts/benchlock.py"
 S=${1:-3}; TS=${2:-"1 6"}; NS=${NS:-1,8,16,64,512}
 "$R/bench/env.sh" > "$O/env.txt"
 CFGS=${CFGS:-"tq2 reg sdot vlut q4"}
@@ -29,6 +29,8 @@ for s in $(seq 1 "$S"); do ORD=$CFGS; [ $((s % 2)) = 0 ] && ORD=$(echo $CFGS | t
     regbal) B=$R/third_party/vlut/build-bal/bin; M=TQ2_0; E="G5_LUT=1 G5_SHARE=3";;
     sdotbal) B=$R/third_party/vlut/build-bal/bin; M=TQ2_0; E="G5_LUT=2";;
     hyb) B=$R/third_party/vlut/build-hyb/bin; M=TQ2_0; E="G5_LUT=1 G5_SHARE=3";;
+    drop) B=$R/third_party/vlut/build-drop/bin; M=TQ2_0; E="G5_LUT=1 G5_SHARE=3 G5_DROP=1 G5_MIN_N=1";;  # TQ2_0 pages released after repack, every N through reg-lut
+    tmac) B=$R/third_party/tmac/3rdparty/llama.cpp/build-falcon3/bin; M=TQ2_0; E="X=0";;  # T-MAC no-TVM build, M1-tuned kernels (scripts/orin/setup_tmac.sh)
     hybbal) B=$R/third_party/vlut/build-hyb/bin; M=TQ2_0; E="G5_LUT=1 G5_SHARE=3 G5_BALANCE_X100=100";;
     s0) B=$F; M=TQ2_0; E="G5_LUT=0";; s1) B=$F; M=TQ2_0; E="G5_LUT=1 G5_SHARE=0";;
     s2) B=$H2; M=TQ2_0; E="G5_LUT=1 G5_SHARE=0";; s3) B=$H2; M=TQ2_0; E="G5_LUT=1 G5_SHARE=1";;
@@ -38,6 +40,6 @@ for s in $(seq 1 "$S"); do ORD=$CFGS; [ $((s % 2)) = 0 ] && ORD=$(echo $CFGS | t
     i2sm) B=$R/third_party/bitnet/build-i2s/bin; M=ggml-model-i2_s; E="X=0"; A="-fa off";;  # M1 tree (bitnet 0b341e5 + our NEON I2_S patch)
   esac
   [ -x "$B/llama-bench" ] && [ -f "$D/$M.gguf" ] || { echo "skip $k (missing binary or $M.gguf)" >&2; continue; }
-  env $E $LOCK "$B/llama-bench" -m "$D/$M.gguf" -p "$NS" -n 0 -t "$t" -r 3 -o csv $A > "$O/s${s}_t${t}_$k.csv" 2> "$O/s${s}_t${t}_$k.err"
+  env $E $LOCK "$B/llama-bench" -m "$D/$M.gguf" -p "$NS" ${NGEN:--n 0} -t "$t" -r 3 -o csv $A > "$O/s${s}_t${t}_$k.csv" 2> "$O/s${s}_t${t}_$k.err"
   echo "session $s threads $t $k rc=$?" >&2
 done; done; done

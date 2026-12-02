@@ -35,8 +35,16 @@
 14. **Much of reg-lut's 4-thread lead over a dot kernel comes from sharing quantization, not from the table.** On the M1, reg-lut is 1.31× an unshared hand SDOT kernel at 4T N ≥ 64 but only 1.08–1.09× one that shares quantization, and 0.95× at N = 8. At 1 thread the lead is 1.14–1.17× (unshared) and 1.08–1.11× (shared). The shared SDOT path also gained a vectorized quantizer and reuse across matrices, not separated from sharing. The paper's kernel claim against dot products should be stated per thread count, with the shared control.
 15. **RegLUT's 1-thread gain over Vec-LUT is where the partial sums live, not the load count.** Vec-LUT keeps int16 partial sums in memory per row. At real layer sizes they leave L1 and its lookup loop slows 13% (M1 and Orin), and a separate widening pass costs time: on the Orin the lookups of both kernels take the same time, and Vec-LUT's flush plus quantization exceed the whole gap. Probes of an inner loop must use the real working-set size.
 
+- 2026-12-02 (i7): the reg-lut cost is not only lookups. At every table tile it flushes a W-wide 32-bit accumulator per row. For W16 at real matrix heights that accumulator sits in L2, not L1, and the flush is priced by L2 bandwidth (~33 B/cycle). This roughly doubles W16's per-lookup cost at GT 5 and is why the probe-only model missed on the i7. Larger GT amortises the flush until the table leaves L1 (~GT 12 for W16).
+
+- Adding a measured cost (L2 flush, true clock) can make a model worse when an earlier wrong input was quietly absorbing a different missing cost. On both boards the open gap is how time grows with tile size (GT), not memory traffic.
+
+- **Tile size changes the cache, not just the arithmetic (2026-12-02).** A bigger tile saves table builds, but once the table passes L1 every lookup gets slower (Orin: 1.43× from 61 KB to 91 KB). The model priced all lookups at one L1 rate, so it called the bigger tile faster when it is slower. Probe the rate at the footprint you will actually run.
+
+- **A probe of the access pattern alone overstates the slowdown (2026-12-02).** Once the table spills L1, Orin lookups in the probe slow by up to 2.4×, but the full kernel slows less. Other work hides part of the extra latency. The probe gets the direction right, but the size needs an overlap term.
+
 16. **On the Snapdragon 8 Elite the limit at 8 threads is the chip, not the kernel split (2026-12-02).**
-    - With 8 threads over two clusters (2 prime cores + 6 performance cores), reg-lut's lookup path scales 2.75× from 1 thread, and the rest of the model, with the lookup skipped, scales only 2.26×.
+    - With 8 threads over two clusters (2 prime cores + 6 performance cores), reg-lut's lookup time (full minus skip-lookup, calculated) scales 3.14× from 1 thread, and the rest of the model, with the lookup skipped, scales only 2.26×.
     - Q4_0's i8mm path scales better (to 449–491 tok/s against reg-lut's 327–355 at 512-token prompts).
     - On one cluster, reg-lut matches Q4_0 (p512 within 5–12%, p64 a tie or win, p8 1.07–1.10× at 1–2 threads).
     - TQ2_0 decode beats Q4_0 (1.27× at 8 threads) while using 0.66× the memory.

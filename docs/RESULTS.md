@@ -922,7 +922,7 @@ Falcon3-1B, 6T, 15 W, jetson_clocks, `llama-bench -p 16 -n 0 -r 3` (I2_S with `-
 
 - reg-lut / I2_S 1.92, TQ2_0 / I2_S 0.90; the two I2_S builds agree (0.99; i2sm session 3 dropped to 53.9, cause not found).
 - T-MAC and TL1 on the Orin: not run; the 5.15 bound caps any single-token-pass method at 56.7 tok/s = 128 GOPS (calculated, `results/orin/pertoken_bound.json`). Table 6 shows "≤ 128 (bound)".
-- Correctness: Orin I2_S WikiText-2 perplexity (512 × 80 chunks, 6T) was still running at commit time; compare with M1 I2_S 16.3378.
+- Correctness (M, 2026-12-01, Orin, 6T): Falcon3-1B I2_S WikiText-2 test, ctx 512, 80 chunks, PPL = 16.3286 ± 0.3463 on both bitnet.cpp builds (main and the pinned build). M1 I2_S gave 16.3378; the difference is inside the error bar, so the Orin I2_S kernel is correct.
 
 ## 4. Things that did not work (keep them out of the paper's claims)
 
@@ -980,6 +980,16 @@ T2 (cpu6-7): reg16 231 vs Q4 257. T6 (cpu0-5): reg16 294 vs Q4 341.
 Probes: lookup 1.46-1.51/cycle @4.30 GHz; STREAM 73 GB/s (1T), 67 GB/s (8T).
 PPL (10 chunks, c512): TQ2_0 16.6357; reg-lut run cut off when the device went offline, so bit-exactness on Android is not yet checked.
 
+## x86 two-build kernel test (i7, wsl-dev, 2026-12-02)
+
+Measured. Standalone kernel bench (`bench/kernel_bench_x86.cpp`, g++ -O2 -march=native -ffp-contract=off). The hand dot kernel 2×4 with VNNI and without it (`G5_SDOT_NV=1`, vpmaddubsw + vpmaddwd + vpaddd, unit tests pass). reg-lut W16 GT5 and W8 GT10 shared. 3 interleaved sessions × 7 reps, median of session medians. Session spread: median 12%, max 96% (one cell). Per-cell ms: `results/x86/twobuild_meas.json`.
+
+- dot/rl16 time ratio: VNNI 0.35–0.48 at N = 8, 0.64–0.81 at N ≥ 64. No-VNNI 0.66–0.83 at N = 8, 1.18–1.48 at N ≥ 64. Removing VNNI makes reg-lut W16 the faster kernel at N ≥ 64 in all 12 cells.
+- Measured no-VNNI/VNNI slowdown: 1.80 [1.65, 2.00]. The probe rate ratio says 2.23 (vpdpbusd 2.04/cycle, no-VNNI step 0.915/cycle).
+- Probe-only model, pre-registered (PREDICTIONS 2026-12-02): ratio error max 130%, median 70%. Null (ratio 1): 190% / 30%. Plain roofline: 127% / 75%. **The model fails the pass bar.**
+- Absolute pred/meas, median over 18 cells: VNNI dot 0.71, no-VNNI dot 0.91, rl16 0.47, rl8 0.73. Calculated. The model is optimistic for every kernel, and most for rl16, so the ratio error comes mainly from the LUT side.
+- Critic check (2026-12-02): medians and error table reproduce within 1%; GMAC/s uses the real N for every config, so no padding bias. Machine is an i7-1265U (2 P + 8 E cores, hidden by WSL). Runs were not pinned; pinned rl16 3072² N64 1T took 4.2–4.3 ms on fast cores (5.2 ms on one E-core) vs 4.29 ms unpinned, so core placement does not explain rl16 being 2.1× slower than predicted. Clock vs 3.93 GHz and 2T hyperthread sharing unchecked; a clock error would shift all kernels equally. The miss stands and sits in the LUT-side model.
+
 ### 8 Elite, dynamic split (G5_DYN), QDC session 2, 2026-12-02 [measured]
 Falcon3-1B, llama-bench prefill tok/s (median of 3 reps). Build: NDK, -DREGLUT_GT; reg-lut = G5_LUT=1 G5_SHARE=3. Raw files: scripts/android/raw/dyn/.
 Sweep at T8 (p64 / p512): GT16 DYN1 280/394, DYN2 276/378, DYN4 260/362; GT20 257/356, 277/356, 265/333; GT24 234/319, 246/318, 245/304. Best: GT16 DYN=1. Static split (session 1) was 283/334.
@@ -992,6 +1002,57 @@ Interleaved comparison, 2 sessions (orders were reversed), p8/p64/p512, session 
 | 8 (all) | 210/231/211 \| 206/225/204 | 82/259/265 \| 80/255/254 | 36/287/355 \| 42/320/348 | 353/534/491 \| 352/532/488 |
 reg-lut / Q4_0, p512 [calculated]: T1 0.93, T2 0.88, T6 0.95, T8 0.71. At p8, reg-lut beats Q4_0 at T1 (1.22) but collapses at T6/T8 (36-68 tok/s): with N=8 there is one tile, and DYN=1 gives one work unit, so one thread does all of it. Session spread is under 10% except reg-lut p64 T8 (11%).
 Perplexity on the device (wiki.test.raw, c512, 10 chunks, -t 4) [measured]: TQ2_0 16.6357 ± 1.030, reg-lut DYN1 16.6319 ± 1.028. These are within noise; the gap comes from reg-lut's own activation quantization, as on the Mac.
+
+### Why reg-lut W16 is slower than predicted on the i7 (diagnosis, 2026-12-02)
+
+- Measured: cycles per lookup from the bench's own ns/lookup field × 3.93 GHz. rl16 1.9–4.8, model 1.34. rl8 1.3–2.5, model 1.18.
+- Measured: GT sweep, 3072×3072 and 9216×3072, N = 64, 1T pinned to cpu 0, median of 7 (raw in this section's command; `G5_GT` = 1, 2, 3, 5, 8, 12, 20). ns/lookup falls as a + b/GT. M = 3072: W16 1.605 → 0.475 ns from GT 1 to 12; W8 0.896 → 0.341.
+  - Calculated: the per-tile flush costs b ≈ 1.23 ns (≈ 4.8 cycles) for W16 and ≈ 0.61 ns (≈ 2.4 cycles) for W8. This is 2:1, the same ratio as the accumulator bytes per row (W × 4 B, read and written).
+  - Past GT 12, W16 gets slower again (0.764 at GT 20): its table, GT × 243 × 32 B = 155 KB, no longer fits the 48 KB L1.
+- Measured, independent probe (`scripts/x86/l2rmw.cpp`, `results/x86/l2rmw.txt`): 256-bit read-modify-write runs at 67 B/cycle in L1 (32 KB) and 31–35 B/cycle at 96–590 KB (L2).
+  - Calculated: the W16 accumulator is M × 16 × 4 B = 196 KB at M = 3072, so it lives in L2. One row's flush moves 128 B, which is ≈ 3.9 cycles at 33 B/cycle. That is about 80% of the measured 4.8.
+  - The model prices the flush as 8/GT L1 uops (≈ 1.6 uops at GT 5) and has no L2 term.
+- Also found: the same probe's dependent-add clock reads 4.61 GHz single-core, against F_MIX 3.93 GHz used by the model. A wrong clock shifts every kernel equally, so it does not explain the reg-lut/dot gap, but it does change every absolute cycle count above by up to 17%.
+- Status: an explanation found after the test, not a validated fix. Adding an L2 flush term priced from this probe would change the model after seeing the data. It needs a fresh pre-registered test on cells not yet measured.
+
+## x86 model revision 2, fresh-cell test (i7, 2026-12-02)
+
+Measured on 36 reg-lut cells never timed before (`results/x86/l2_meas.json`, raw `l2_raw.txt`): 2048×8192, 8192×2048 and 4096×4096; N = 32 / 128; 1T on cpu 0, 2T on cpus 0 and 2; W16 GT3, W16 GT8 and W8 GT5, plus the VNNI dot kernel. 3 sessions × 7 reps, median of session medians, session spread median 7%. The predictions were frozen first (`results/x86/l2_pred.json`, PREDICTIONS 2026-12-02).
+
+- Absolute reg-lut time error (calculated): the revised model (with the L2 flush term) has max 50% and median 15%. The old model has max 62% and median 44%. The revised model is closer on 34 of 36 cells.
+- dot/reg-lut ratio error: revised max 38%, median 15%; null (ratio 1) max 87%, median 59%. **Beats the null by 2.3× on max error, so it passes the THEORY item 6 bar on this test.**
+- W16 GT8 beats GT3 in all 12 cells, as predicted.
+- The remaining error is in the 2T cells. 34 of 36 reg-lut cells, and the dot kernel, gain only 1.30–1.87× from 1T to 2T on this 15 W chip (dot 2T prediction errors up to 43%). The exceptions are W16 GT3 and GT8 at 8192×2048 N32, at 2.05× and 2.25×. The model assumes linear core scaling. At 1T alone: max 31%, median 11%. At 2T: max 50%, median 30%.
+- Roofline baseline, added after the critic check (calculated; W16 cells only, because the roofline has no W8 form): dot/reg-lut ratio error is 120% max and 66% median for the roofline, against 36% and 10% for the revised model. Unlike the two-build test, the model separates from the roofline here.
+- Critic check: the medians and every error number reproduce. cpus 0 and 2 are distinct physical cores. The L2 term reads only the probe file. Pre-registration is plausible but not provable: the prediction file was written at 02:30 UTC and the raw file last written at 02:40 UTC, but the raw lines carry no timestamps. Future runs should stamp each line.
+
+## Fresh-cell tests of the ARM model revision and x86 revision 3 (2026-12-02)
+
+Probes (measured): `results/orin/probe/l2rmw_scale.txt` (`scripts/arm/l2rmw_neon.cpp`, cores 2/3, 3 sessions): Orin 1.51 GHz; accumulator read-modify-write 25.6 bytes/cycle at 1T (128 KB–1 MB), 24.3 (512 KB) and 21.0 (1 MB) per thread at 2T; L1 lookup rate at 2T = 1.02× of 1T per thread. `results/x86/scale2t.txt` (`scripts/x86/scale2t.cpp`, cpus 0/2): i7 4.61 GHz single-core; per-thread lookup rate at 2T = 0.89 of 1T; L2 RMW 153 / 147 bytes/ns at 1T / 2T.
+
+Orin (calculated vs measured; `model/predict_arm_l2.py`, raw `results/orin/arm_l2_raw.txt`, `bench_r3`, g++ 11.4 -O3 -mcpu=native; 2560×6912, 6912×2560, 5120×5120 × N 8/16/64 × T 1/2 × tile 16/24 groups, median of 3 sessions × 5 reps): revised max abs. error 21%, median 13%; old variant A 23% / 12%; lookup roofline 33% / 23%. G16 cells mostly over-predicted (−6% to +21%, 17 of 18 over), G24 all under-predicted (−7% to −21%): measured G24 is 1.19× slower than G16; the model predicts 0.93×. The L2 term did not improve accuracy.
+
+i7 (`model/predict_x86_r3.py`, raw `results/x86/r3_raw.txt`; 2560×6400, 6400×2560, 5120×5120 × N 32/128 × T 1/2 × W16 GT3, W16 GT8, W8 GT5): revision 3 max 48%, median 23%; revision 2 on the same cells 47% / 18%. 1T median 16% (r3) vs 10% (r2); 2T median 28% for both; all 12 W16 2T cells run slower than predicted (by 11–48%). Dot/reg-lut ratio: r3 max 28% vs null 93%.
+
+Critic (separate agent): pre-registration timestamps precede all raw lines and hashes match; all numbers recomputed and confirmed; one range corrected (above). The measured clock lowering 1T accuracy is consistent with revision 2's low clock standing in for an unmodelled cost (inference, not identified).
+
+## Lookup rate vs table footprint (post-hoc diagnosis of the GT error, 2026-12-02)
+
+Measured, single pinned core, 2 runs × 7 reps, median. Probe walks the reg-lut access pattern (per row block, 16 random lookups into each of GT groups of 243 entries). Sources: `scripts/arm/tabfoot_neon.cpp` → `results/orin/probe/tabfoot.txt` (g++ -O3 -mcpu=native, core 2); `scripts/x86/tabfoot.cpp` → `results/x86/tabfoot.txt` (g++ -O3 -mavx2, cpu 0).
+
+| Board | Table KB (GT) | lookups/ns |
+|---|---|---|
+| Orin (16 B rows, L1D 64 KB) | 15–46 (GT 4–12) | 1.65–1.70 |
+| | 60.8 (GT 16) | 1.59 |
+| | 75.9 (GT 20) | 1.28 |
+| | 91.1 (GT 24) | 1.11 |
+| | 121.5 / 182.2 (GT 32 / 48) | 0.92 / 0.69 |
+| i7 (32 B rows, L1D 48 KB) | 22.8–30.4 (GT 3–4) | 3.26–3.38 |
+| | 38.0–45.6 (GT 5–6) | 2.59–2.75 |
+| | 60.8 (GT 8) | 2.37–2.41 |
+| | 91.1 (GT 12) | 2.04–2.09 |
+
+Calculated: Orin G24 lookups run 1.43× slower than G16 (1.59 / 1.11); the model prices both at one L1 rate and predicts G24 at 0.93× the G16 time, measured 1.19×. Scaling the model's G24/G16 ratio by 1.43 gives 1.33×: direction fixed, size overshoots (other kernel costs do not slow down). On the i7, W16 GT8 lookups run 1.39× slower than GT3 (3.33 / 2.39), while the model's R_IDX comes from a 32 KB table — consistent with the W16 GT8 cells being the largest under-predictions. Post-hoc: not a test. Any model that uses footprint-dependent rates must be pre-registered on fresh cells.
 
 ### 8 Elite, QDC session 3, 2026-12-02 [measured]
 Two interleaved sessions in reversed order with a 10 s cooldown. Falcon3-1B. reg-lut is GT16 DYN1 with the few-tile split-K fallback. Prefill is p8/p64/p512 and decode is tg128, all in tok/s, given as s1 / s2. Raw files: `scripts/android/raw/s3/`.
@@ -1009,7 +1070,14 @@ Two interleaved sessions in reversed order with a 10 s cooldown. Falcon3-1B. reg
 - p64 at T6: reg-lut 315 vs Q4_0 309, a tie or a small win.
 - **Phase ablation (G5_ABL), p512, 1 run each.** full / skip-build / skip-lookup: T1 124/137/368, T6 277/302/851, T8 344/378/832.
   - Lookup share of the time (calculated): 0.66 at T1.
-  - Scaling T1→T8: full 2.8×, lookup path (skip-build) 2.75×, everything except lookup (skip-lookup) 2.26×.
+  - Scaling T1→T8: full 2.8×, skip-build run 2.75×, lookup time (full minus skip-lookup, calculated) 3.14×, everything except lookup (skip-lookup) 2.26×.
   - So both the lookup and the remaining work (quantization and other model ops) scale poorly across the two clusters. The other model ops at T8 run at 832 tok/s, which caps the reg-lut T8 ceiling.
 - Perplexity at -t 8 (10 chunks): reg-lut 16.6319, identical to the reg-lut T1 run on the device.
 
+## Footprint-aware model revisions, fresh cells (2026-12-02)
+
+Pre-registered at 2026-12-02T03:07:42Z (PREDICTIONS). The first timing line is at 03:09:24Z. Raw data: `results/orin/arm_fp_raw.txt` and `results/x86/r4_raw.txt`. Measured medians: `results/orin/arm_fp_meas.json` and `results/x86/r4_meas.json`. Each cell is the median of per-session medians over 3 sessions. Scoring: `model/predict_arm_fp.py score` and `model/predict_x86_r4.py score`. Numbers were recomputed independently by a critic agent.
+
+- **Orin** (54 cells, G16/G32/G48, all correct): the table-footprint revision has max error 42% and median 23%. The previous revision had 47% / 26%, and the roofline 54% / 37%. It picks the fastest tile in 18 of 18 groups; the previous revision predicted bigger tiles faster in every group. Measured: G32 runs 1.30–1.53× the G16 time and G48 1.50–1.91× (corrected 2026-12-02 from a paper-script recompute). The model still over-predicts: G16 by about +20% (+10% at 2 threads) and G48 by +18% to +42%. The probe's slowdown (G48 2.41×) overstates the kernel's slowdown.
+- **i7** (40 of 60 cells): revision 4 has max error 37% and median 17%. Revision 3 had 52% / 28%. Median at 1 thread: 12.8% vs 21%. At 2 threads: 28% vs 33%. It picks the fastest W16 tile in 5 of 8 groups (one of them a tie). The 4480×4480 shape produced no output. A manual rerun printed "kernel refused", but the run itself kept no stderr. Revision 4 predicts about 14% above revision 3 on both the missing shape and the timed shapes, so leaving that shape out should not tilt the comparison between the two.
+- **Session drift:** the median drift is small (Orin +0.3%, i7 +1.5%, session 3 vs session 1), but single cells range from −25% to +58%. i7 times are printed to 0.1 ms, which is about 2% resolution on the ~5 ms cells.

@@ -1,0 +1,16 @@
+GT 4 table_kb 15.2 lookups_per_ns_median 1.696
+GT 8 table_kb 30.4 lookups_per_ns_median 1.661
+GT 12 table_kb 45.6 lookups_per_ns_median 1.656
+GT 16 table_kb 60.8 lookups_per_ns_median 1.593
+GT 20 table_kb 75.9 lookups_per_ns_median 1.288
+GT 24 table_kb 91.1 lookups_per_ns_median 1.111
+GT 32 table_kb 121.5 lookups_per_ns_median 0.916
+GT 48 table_kb 182.2 lookups_per_ns_median 0.697
+GT 4 table_kb 15.2 lookups_per_ns_median 1.667
+GT 8 table_kb 30.4 lookups_per_ns_median 1.658
+GT 12 table_kb 45.6 lookups_per_ns_median 1.652
+GT 16 table_kb 60.8 lookups_per_ns_median 1.592
+GT 20 table_kb 75.9 lookups_per_ns_median 1.275
+GT 24 table_kb 91.1 lookups_per_ns_median 1.109
+GT 32 table_kb 121.5 lookups_per_ns_median 0.917
+GT 48 table_kb 182.2 lookups_per_ns_median 0.678

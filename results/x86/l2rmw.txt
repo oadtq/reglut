@@ -1,0 +1,10 @@
+ghz 4.613 buf_kb 32 rmw_bytes_per_cycle_median 67.32 min 58.83 max 68.43
+ghz 4.613 buf_kb 96 rmw_bytes_per_cycle_median 30.21 min 28.63 max 34.62
+ghz 4.613 buf_kb 196 rmw_bytes_per_cycle_median 34.69 min 33.98 max 34.88
+ghz 4.613 buf_kb 392 rmw_bytes_per_cycle_median 34.56 min 34.44 max 34.80
+ghz 4.613 buf_kb 590 rmw_bytes_per_cycle_median 34.67 min 33.94 max 34.86
+ghz 4.606 buf_kb 32 rmw_bytes_per_cycle_median 68.24 min 66.66 max 68.65
+ghz 4.606 buf_kb 96 rmw_bytes_per_cycle_median 30.65 min 29.15 max 34.88
+ghz 4.606 buf_kb 196 rmw_bytes_per_cycle_median 30.64 min 30.47 max 34.67
+ghz 4.606 buf_kb 392 rmw_bytes_per_cycle_median 34.80 min 33.49 max 35.06
+ghz 4.606 buf_kb 590 rmw_bytes_per_cycle_median 34.55 min 32.98 max 34.89
