@@ -5,6 +5,7 @@
 # results (results/m1/twobuild_summary.json), then extrapolated to N = 16, 64 (tests the N-scaling only).  Null model: ratio = 1.
 # Usage: python3 throughput_model_arm.py [m1|orin]   (writes results/<dev>/arm_model.json; if results/<dev>/twobuild_N_summary.json exists also prints errors)
 #   m1:   probes from results/m1/probe/probe_neon_s*.jsonl (committed), variant B fitted on results/m1/twobuild_summary.json.
+#   8elite: probes from results/8elite/probe/probe_neon_s*.jsonl (QDC session 5); held-out like the Orin.
 #   orin: probes from results/orin/probe/probe_neon_s*.jsonl (committed, a few KB); held-out, so variant A only (no fitted efficiency).
 import glob, json, math, os, sys, statistics as st
 H = os.path.dirname(os.path.abspath(__file__)); R = os.path.join(H, '..')
@@ -22,7 +23,8 @@ BW = med(lambda r: r['variant'] == 'read_1T_128MB', 'gb_per_s') * 1e9           
 U = 4 * RATE_IDX
 # vector ALU pipes, load pipes: assumed from public microarchitecture descriptions.
 # M1 Firestorm: 4 x 128-bit vector, 3 loads (SDOT probe confirms VEC = 4).  Cortex-A78AE (Orin): 2 x 128-bit ASIMD pipes, 2 load pipes (Arm A78 TRM / optimization guide).
-VEC, LD = {'m1': (4, 3), 'orin': (2, 2)}[DEV]
+# Oryon (Snapdragon 8 Elite, added 2026-12-02 before its kernel runs): 4 x 128-bit vector (smoke SDOT probe 4.0/cycle), 4 loads (assumed, public descriptions).
+VEC, LD = {'m1': (4, 3), 'orin': (2, 2), '8elite': (4, 4)}[DEV]
 ceil = lambda n, t: t * math.ceil(n / t)
 GT, PF = 24, 1 / 16     # LUT tile geometry of lut5_R16_G24 (flush every GT groups; one prefetch per 16 lookups); see kernel_bench_neon.cpp
 BUILD_UOPS = 516        # per (group, 8-token tile) table build: 243 stores + ~270 adds (calculated from the kernel source)

@@ -1090,3 +1090,15 @@ Third interleaved session of the session-3 matrix (Falcon3-1B, same binaries, ke
 - Decode tg128 T8: TQ2_0 82.5 vs Q4_0 61.6 (1.34×, calculated).
 - Scaling T1→T8 p512 (calculated, medians): RegLUT 2.40×, Q4_0 3.03×.
 - Q4_0 perplexity T8, 10 chunks c=512: 16.70 ± 1.04.
+
+## Snapdragon 8 Elite, QDC sessions 5–6 (2026-12-02)
+Source: `results/8elite/phone_summary.json` (sections `session5_falcon1b` and `session6_bitnet2b4t`), `results/8elite/twobuild_N_summary.json` and `results/8elite/arm_model.json`. Runs used llama-bench -r 3 with taskset T1=80 and T6=3f. Each value is the median of 2 interleaved sessions; the sessions agree within about 2%. All tok/s values are measured; all ratios are calculated.
+- Probes (measured): clock 4.07 GHz; indexed lookup 1.55 per cycle; SDOT 4.00 per cycle; smlal pair 1.82 per cycle; 1T DRAM 74 GB/s.
+- Hand kernels, dot/LUT time (measured, 3 sessions, 1T, cpu7). SDOT: 4096² 1.07–1.09, 14336×4096 1.13, 4096×14336 1.14–1.15. No-SDOT: 1.93–2.05, 2.14–2.16, 1.91–1.94.
+- Model error on the held-out N=16 and N=64 cells (calculated, max/median). Variant C: SDOT 5%/2%, no-SDOT 17%/11%. Variant A: 20%/16% and 9%/4%. Null model: 13%/11% and 54%/50%.
+- Falcon3-1B prefill, tok/s at N=8/16/64/512:
+  - T1: Q4_0 (i8mm) 118.4/152.2/160.4/148.3. Q4_0 without i8mm 103.5/125.6/131.0/121.8. RegLUT 126.6/147.5/163.6/136.9.
+  - T6: Q4_0 (i8mm) 231.4/305.4/308.1/303.8. Q4_0 without i8mm 200.4/247.8/250.0/244.5. RegLUT 226.5/261.0/312.9/291.3.
+  - T6 N16 only: TQ2_0 127.6, Vec-LUT 136.1.
+- Ratios (calculated): Q4_0 without/with i8mm is 0.80–0.87 across all cells. RegLUT over Q4_0 without i8mm at N512 is 1.12 at T1 and 1.19 at T6. RegLUT over Q4_0 with i8mm at N64 is 1.02 at T1 and 1.02 at T6.
+- BitNet b1.58 2B4T prefill, p512 T6 (measured): RegLUT 151.2, Q4_0 149.4, Vec-LUT 122.0, TQ2_0 67.6. RegLUT over Q4_0 is 1.01, within noise.

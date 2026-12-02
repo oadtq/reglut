@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Summarize the Snapdragon 8 Elite (QDC) llama-bench runs into results/8elite/phone_summary.json.
 
-Sessions: raw/s3/*_s1.csv, *_s2.csv (QDC session 3) and raw/s4/*_s3.csv (QDC session 4), same matrix.
+Sessions: raw/s3/*_s1.csv, *_s2.csv (QDC session 3) and raw/s4/*_s3.csv (QDC session 4), same matrix; raw/s5 and raw/s6 (sessions 5, 6) kept separately.
 Each cell keeps every repetition-average tok/s per session, the per-session values, their median and min.
 All values are measured (llama-bench avg_ts); ratios computed later are calculated.
 Usage: python3 scripts/android/summarize.py   (from the reglut repo root)"""
@@ -46,6 +46,19 @@ for f in sorted(glob.glob(str(RAW / 's3' / 'abl*_t*_sp.csv'))):
             abl[f't{m.group(2)}|abl{m.group(1)}'] = round(float(r['avg_ts']), 2)
 
 
+# session 5 (QDC, 2 interleaved sessions): Q4_0 with/without i8mm vs reg-lut, Falcon3-1B; session 6: BitNet b1.58 2B4T p512 T6
+def cells_of(pat):
+    c = {}
+    for f in sorted(glob.glob(str(pat))):
+        m = re.match(r'(\w+?)_t(\d)_s(\d)\.csv', os.path.basename(f))
+        for r in rows(f):
+            c.setdefault(f't{m.group(2)}|N{r["n_prompt"]}|{m.group(1)}', {})[f's{m.group(3)}'] = float(r['avg_ts'])
+    for v in c.values():
+        xs = list(v.values()); v['median'] = round(st.median(xs), 2); v['min'] = round(min(xs), 2); v['max'] = round(max(xs), 2)
+    return dict(sorted(c.items()))
+s5, s6 = cells_of(RAW / 's5' / '*_t*_s*.csv'), cells_of(RAW / 's6' / '*_t*_s*.csv')
+
+
 def ppl(f):
     if not os.path.exists(f): return None
     m = re.search(r'Final estimate: PPL = ([\d.]+) \+/- ([\d.]+)', open(f).read())
@@ -63,6 +76,9 @@ out = {
     'cells': dict(sorted(cells.items())),
     't8_N8_repeats_s4': rep,
     'ablation_p512_s3': abl,
+    'session5_falcon1b': {'kernels': {'q4': 'Q4_0 main 56eea9e, i8mm build', 'q4n': 'Q4_0 main 56eea9e, armv8.2-a+dotprod+fp16 (no i8mm)',
+                                      'reg': 'RegLUT GT16 G5_SHARE=3 G5_DYN=1', 'tq2': 'TQ2_0 (fork)', 'vlut': 'Vec-LUT I2_V_4'}, 'cells': s5},
+    'session6_bitnet2b4t': {'kernels': 'all from the patched fork 7a813d9c (b2q4 = Q4_0 with G5_LUT=0)', 'cells': s6},
     'ppl_wikitext2_10chunks_c512': {'tq2_t4': ppl(RAW / 'dyn' / 'ppl_tq2.log'), 'reg_t8': ppl(RAW / 's3' / 'ppl_reg_t8.log'),
                                     'q4_t8': ppl(RAW / 's4' / 'ppl_q4_t8.log')},
 }
