@@ -1081,3 +1081,12 @@ Pre-registered at 2026-12-02T03:07:42Z (PREDICTIONS). The first timing line is a
 - **Orin** (54 cells, G16/G32/G48, all correct): the table-footprint revision has max error 42% and median 23%. The previous revision had 47% / 26%, and the roofline 54% / 37%. It picks the fastest tile in 18 of 18 groups; the previous revision predicted bigger tiles faster in every group. Measured: G32 runs 1.30–1.53× the G16 time and G48 1.50–1.91× (corrected 2026-12-02 from a paper-script recompute). The model still over-predicts: G16 by about +20% (+10% at 2 threads) and G48 by +18% to +42%. The probe's slowdown (G48 2.41×) overstates the kernel's slowdown.
 - **i7** (40 of 60 cells): revision 4 has max error 37% and median 17%. Revision 3 had 52% / 28%. Median at 1 thread: 12.8% vs 21%. At 2 threads: 28% vs 33%. It picks the fastest W16 tile in 5 of 8 groups (one of them a tie). The 4480×4480 shape produced no output. A manual rerun printed "kernel refused", but the run itself kept no stderr. Revision 4 predicts about 14% above revision 3 on both the missing shape and the timed shapes, so leaving that shape out should not tilt the comparison between the two.
 - **Session drift:** the median drift is small (Orin +0.3%, i7 +1.5%, session 3 vs session 1), but single cells range from −25% to +58%. i7 times are printed to 0.1 ms, which is about 2% resolution on the ~5 ms cells.
+
+### 8 Elite, QDC session 4, 2026-12-02 [measured]
+Third interleaved session of the session-3 matrix (Falcon3-1B, same binaries, kernel order as session 1), on a new booking. Raw in `scripts/android/raw/s4/`; medians over 3 sessions in `results/8elite/phone_summary.json` (`python3 scripts/android/summarize.py`).
+- Medians, tok/s, p512 T1/T2/T6/T8: RegLUT 136/222/286/327; Q4_0 (i8mm) 148/252/305/448; Vec-LUT 109/172/240/243; TQ2_0 59/97/129/202.
+- RegLUT/Q4_0 (calculated): N=8 1.03/1.06/0.99/0.19; N=64 1.01/0.96/1.02/0.49; N=512 0.92/0.88/0.94/0.73.
+- T8 N=8 RegLUT: sessions 130/67/65, repeats 76/74/93 — the most variable cell; median 67 is below Vec-LUT (81) and TQ2_0 (206). On one cluster RegLUT is the fastest ternary kernel in every cell.
+- Decode tg128 T8: TQ2_0 82.5 vs Q4_0 61.6 (1.34×, calculated).
+- Scaling T1→T8 p512 (calculated, medians): RegLUT 2.40×, Q4_0 3.03×.
+- Q4_0 perplexity T8, 10 chunks c=512: 16.70 ± 1.04.
